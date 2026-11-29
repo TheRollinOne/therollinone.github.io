@@ -87,6 +87,10 @@
             <span class="btn-main">Weapon</span>
             <span class="btn-sub">Arsenal</span>
           </a>
+          <a class="nav-btn" href="conditions_new.html#conditions">
+            <span class="btn-main">Rules</span>
+            <span class="btn-sub">Reference</span>
+          </a>
         </div>
     </div>
   </div>
@@ -115,9 +119,9 @@
 
   function setHeroImage(theme){
     const file = themeImages[theme] || themeImages.gold;
-    heroImage.style.backgroundImage = `url('../pictures/${file}')`;
+    heroImage.style.backgroundImage = `url('pictures/${file}')`;
     const titleFile = themeTitles[theme] || themeTitles.gold;
-    heroTitle.style.backgroundImage = `url('../pictures/${titleFile}')`;
+    heroTitle.style.backgroundImage = `url('pictures/${titleFile}')`;
   }
 
   initThemeToggle(setHeroImage);

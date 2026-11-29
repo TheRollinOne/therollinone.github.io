@@ -832,7 +832,7 @@ function wireSearchInput({inputEl, wrapEl, clearIconEl, onQuery, render}){
 
 // Wires the single-button theme toggle (a round swatch button that opens a
 // small popup of Gold/Blue/Green/Orange choices). Call once per page after
-// #themeToggle exists in the DOM. onThemeChange (optional) fires after each
+// Call once after [data-theme-toggle] exists in the DOM. onThemeChange (optional) fires after each
 // theme switch, e.g. index.html uses it to also swap the hero image.
 function initThemeToggle(onThemeChange){
   const wrap = document.getElementById('themeToggle');
@@ -849,6 +849,7 @@ function initThemeToggle(onThemeChange){
     popup.hidden = true;
     btn.setAttribute('aria-expanded', 'false');
   }
+
   function applyTheme(theme){
     if (theme === 'gold') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', theme);
@@ -860,6 +861,7 @@ function initThemeToggle(onThemeChange){
     e.stopPropagation();
     if (popup.hidden) openPopup(); else closePopup();
   });
+
   swatches.forEach(s => {
     s.addEventListener('click', () => {
       const theme = s.dataset.themeChoice;
@@ -869,14 +871,12 @@ function initThemeToggle(onThemeChange){
       btn.focus();
     });
   });
+
   document.addEventListener('click', (e) => {
     if (!wrap.contains(e.target)) closePopup();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !popup.hidden){
-      closePopup();
-      btn.focus();
-    }
+    if (e.key === 'Escape') closePopup();
   });
 
   const savedTheme = localStorage.getItem('theme') || 'gold';

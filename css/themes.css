@@ -22,7 +22,7 @@
    Adding a theme
      1. Add a block below defining all eight tokens.
      2. Add its swatch rule in theme-toggle.css.
-     3. Add the matching option in includes/theme-toggle.html.
+     3. Add the matching option in Section_shared/includes/theme-toggle.html.
      4. (Optional) add a sidebar-art image rule in base.css.
    ========================================================================== */
 

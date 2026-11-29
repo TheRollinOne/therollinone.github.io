@@ -5,7 +5,7 @@
 
    To add a new theme or change an existing swatch's color, this is the
    ONLY file to touch: add/edit a `.theme-swatch[data-theme-choice="..."]`
-   rule below, add the matching option in includes/theme-toggle.html, and
+   rule below, add the matching option in Section_shared/includes/theme-toggle.html, and
    define the theme's palette in themes.css. Nothing else references
    these colors.
 
@@ -73,6 +73,7 @@
 .theme-toggle-popup[hidden] {
   display: none;
 }
+
 
 
 /* ==========================================================================
