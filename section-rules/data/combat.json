@@ -1,0 +1,1442 @@
+{
+  "name": "How Combat Works",
+  "description": "In the untamed regions of the world, where monstrous creatures reign supreme, a sharp sword and a sturdy shield speak louder than words. Combat plays a significant role in the game and the rules below outline this process.\n\nIn the game, combat is structured into a series of rounds and turns. Each round corresponds to approximately 6 seconds in the game world. Within a round, every participant involved in the battle gets a chance to take a turn. The order of these turns is established at the start of a combat encounter when everyone rolls for initiative. After each participant has had their turn, the battle proceeds to the next round until a side has emerged victorious.",
+  "rules": [
+    {
+      "name": "Initiative",
+      "description": "At the start of a combat, each combatant makes an Initiative check. They roll a d20 and apply their initiative bonus to the roll. Characters act in order, from the highest to the lowest result. In every round that follows, the characters act in the same order. Each combatant begins combat Flat-Footed until they act for the first time.\n\nIf two or more combatants have the same Initiative check result, the combatants who are tied act in order of total initiative modifier. If there is still a tie, the tied characters should roll to determine which one goes first.\n\nEven if you can't take actions, you retain your initiative score for the duration of the encounter.",
+      "sub_rules": [
+        {
+          "name": "Special Initiative Actions",
+          "description": "You can use the Delay action or the Ready action to change your initiative (see Combat Actions).",
+          "sub_rules": []
+        },
+        {
+          "name": "The Surprise Round",
+          "description": "When a combat starts, if some but not all of the combatants are aware of their opponents, a surprise round happens before regular rounds begin.",
+          "sub_rules": [
+            {
+              "name": "Determining Awareness",
+              "description": "To determine awareness of each creature, roll opposed checks. In most cases, like for an ambush, it is a Perception vs Stealth skill check. The check could also be Sense Motive vs Deception to properly access that the opposing group is about to become hostile. Other checks are possible depending on the situation.\n\nIn initiative order, combatants who started the battle aware of their opponents each take 2 actions and free actions during the surprise round. Combatants who are unaware at the start of battle don't get to act in the surprise round.",
+              "sub_rules": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "name": "Combat Actions",
+      "table": ">>Combat Action / Cost / Description\nActivate an Item | 1+ | Call forth the effect of an item by properly activating it\nAid Another | Reaction | DC 10 + character level to give +2 Conviction on ally's future check\nAttack | 1 | Attack with a weapon, an unarmed attack or a natural weapon\nAttack of Opportunity[1] | Reaction | Make a melee attack against a target who provoked an Attack of Opportunity\nAvert Gaze | 1 | +4 Conviction against visual abilities, -4 Conviction on attack rolls\nCast a Spell | 1 to 3 | Cast a spell you have prepared or in your repertoire\nChange Grip | Free | Remove a hand from a two-handed weapon or grasp it with both hands\nCharge | 2* or 3 | You move in a straight line, then attack with +2 Conviction. Suffer -2 penalty to AC\nCombat Maneuver | 1 | Attempt a combat maneuver (bull rush, disarm, grapple, overrun, reposition, etc.)\nCommand a Creature | 1 to 3 | You issue an order to an animal, an animal companion or a summoned creature\nCounterspell[1] | Reaction | Try to interrupt a spell as it is being casted\nCrawl | 1 | Move 5 feet while prone\nDelay | Free | Select this when your turn begins to postpone your turn later in the round\nDismiss an Effect | 1 | End one spell or magic item effect\nDodge | 2 | You gain a +4 bonus to AC and +4 Conviction on Reflex saves\nDrag | 1 | Drag a willing or helpless creature for half your Speed\nDrop Prone | 1 | Fall prone\nEscape | 1 | Attempt to get free when grabbed, restrained, or immobilized (Acrobatics/Athletics)\nFeint | 1 | Leave an opponent Flat-Footed against your next melee attack\nGrab an Edge | Reaction | Try to catch something to stop a fall\nInteract/Manipulate | 1 | Grab an object, open a door, draw an item, drink a potion, etc.\nLower Spell Resistance | 1 | Lower your SR until the beginning of your next turn\nMetamagic[1] | 1 | Modify some of the characteristics of your next spell\nMount / Dismount | 1 | Get on or off an allied animal bigger than you to ride it\nMove | 1 | Move up to your Speed\nParry[2] | 1 | Position your weapon defensively, gaining a +1 bonus to AC\nRaise a Shield | 1 | Put up a shield to gain a bonus to AC\nReady | 2 | Prepare to take a single/free action as a reaction with a given trigger\nRedirect a Spell[3] | 1 | Redirect a spell to a new target or a new area\nRelease | Free | Release something you're holding with one or two hands\nRun | 3 | Move 5 times your Speed (4 times with heavy armor or heavy load). You suffer a -4 penalty to AC and -4 Conviction to Reflex saving throws\nSeek | 1 | You try to perceive a creature, a concealed object or a trap\nStand | 1 | You stand up from prone and move up to half your Speed\nStep | 1 | Move 5 feet without triggering reactions (exception: Readied action)\nTake Cover | 1 | You position yourself and increase your degree of cover by 1 step\nUse a Feat | Varies | Some feats let you take special actions or modify combat actions\nUse a Skill | Varies | Actions related to skills that you can use in combat\nUse Special Ability | Varies | Extraordinary ability, spell-like ability or supernatural ability",
+      "notes": [
+        "[1] This action is only available if you have the appropriate feat. See the combat action description for more details.",
+        "[2] This action is only available if you are wielding a weapon with the Parry trait.",
+        "[3] This action is only available if you are maintaining a spell that allows you to move it around."
+      ]
+    },
+    {
+      "name": "Combat Maneuvers",
+      "table": ">>Combat Maneuvers / Skills / Descriptions\nBull Rush | Athletics | Push an opponent straight back without doing any harm\nDisarm | Acrobatics | Make an opponent drop an item held\nGrapple | Athletics | Grab an opponent with your free hand\nOverrun | Athletics | Move through an opponent square and knock him prone\nReposition | Athletics | Reposition a foe to a different location\nSteal | Sleight of Hand | Take an item from a foe\nSunder | - | Damage an item held or worn by your opponent\nTrip | Acrobatics | Knock your opponent prone",
+      "notes": []
+    }
+  ],
+  "sections": [
+    {
+      "name": "Combat Statistics",
+      "description": "This section summarizes the statistics that determine success in combat, then details how to use them.",
+      "rules": [
+        {
+          "name": "Attack Roll",
+          "description": "An attack roll represents your attempt to strike your opponent on your turn in a round. When you make an attack roll, you roll a d20 and add your attack bonus, other modifiers may also apply from different sources such as: item bonuses, status bonuses, Conviction, feats, class features, spells, etc. If your result equals or beats the target's Armor Class, you hit the target and deal damage.",
+          "sub_rules": [
+            {
+              "name": "Automatic Misses and Hits",
+              "description": "A natural 1 (1 on the die) on an attack roll is always a miss. A natural 20 (20 on the die) is always a hit. A natural 20 is also a critical threat (see Critical Hits).",
+              "sub_rules": []
+            },
+            {
+              "name": "Base Attack Bonus (BaB)",
+              "description": "Your attack bonus with a melee weapon is equal to:\n- BaB + Strength modifier + other modifiers\n- BaB + Dexterity mod. + other mod. (light weapons only)\n\nYour attack bonus with a ranged weapon is equal to:\n- BaB + Dexterity mod. + range penalty + other mod.\n\nThe multiple attack penalty also applies; -5 for your 2nd attack and -10 for any subsequent attacks.",
+              "sub_rules": [
+                {
+                  "name": "Other Modifiers",
+                  "description": "- Item bonus: Masterwork weapon, potency rune on a weapon or ammunitions\n- Status Bonus: Spells or effects\n- Conviction: Aim action, feats, charging, flanking, range increment penalties, Aid another action, etc.\n- Size Modifier: See Table: Size Modifiers",
+                  "sub_rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Armor Class (AC)",
+          "description": "Your Armor Class represents how hard it is for opponents to land a solid, damaging blow on you. It's the attack roll result that an opponent needs to achieve to hit you.\n\nYour AC is equal to: 10 + armor bonus + Dexterity modifier +other modifiers\n\nIf you have armor bonuses from multiple sources you only take the highest one. For example, if you are wearing a studded leather (+2), have a mage armor (+4) and bracers of armor +3 (+3), you only gain +4 as armor bonus.",
+          "sub_rules": [
+            {
+              "name": "Other Modifiers",
+              "description": "- Item bonus: Potency rune on your armor (usually included in armor bonus for simplicity's sake)\n- Status Bonus: Spells and effects\n- Deflection Bonus: Character advancement by level\n- Natural Armor: Character advancement by level\n- Race Related Bonuses: dwarfs' defensive training: race feature ( +4 bonus to AC against monsters of the giant subtype), etc.\n- Size Modifier: See Table: Size Modifiers\n\nWearing some armors or shields limits your maximum Dexterity modifier (see Armor and Shields).",
+              "sub_rules": []
+            },
+            {
+              "name": "Touch AC",
+              "description": "Sometimes, the attacker makes a touch attack roll (either ranged or melee). In these cases, your AC doesn't include any armor bonus or natural armor bonus. Some creatures have the ability to make incorporeal touch attacks. These attacks bypass solid objects, such as armor and shields, by passing through them. Incorporeal touch attacks work similarly to normal touch attacks except that they also ignore cover bonuses. Incorporeal touch attacks don't ignore armor bonuses granted by force effects, such as mage armor.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Damage",
+          "description": "If your attack succeeds, you deal damage. The type of weapon used determines the amount of damage you deal. Damage is subtracted from the target's current Hit Points.\n\nStrength modifier: When you hit with a melee or thrown weapon, including a sling, add your Strength modifier to the damage result. A Strength penalty, but not a bonus, applies on damage rolls made with a bow that is not a composite bow.\n\nWielding a Weapon Two-Handed: When you deal damage with a weapon that you are wielding two-handed, you add 1-1/2 times your Strength modifier (Strength penalties are not multiplied). You don't get this higher Strength modifier, however, when using a light weapon with two hands.\n\nMultiplying Damage: Sometimes you multiply damage by some factor, such as on a critical hit. Roll the damage (with all modifiers) multiple times and total the results.\n\nNote: When you multiply damage more than once, each multiplier works off the original, unmultiplied damage. So, if you are asked to double the damage twice, the end result is three times the normal damage.\n\nException: Extra damage dice over and above a weapon's normal damage are never multiplied.",
+          "sub_rules": [
+            {
+              "name": "Nonlethal Damage",
+              "description": "Nonlethal damage represents harm to a character that is not life-threatening. Certain attacks and other effects, such as heat, deal nonlethal damage. You can use a melee weapon that deals lethal damage to deal nonlethal damage instead or a weapon that deals nonlethal damage, including an unarmed strike, to deal lethal damage. You suffer -4 Conviction on your attack roll.\n\nWhen you take nonlethal damage, keep a running total of how much you've accumulated. Don't deduct the nonlethal damage number from your current Hit Points. It is not \"real\" damage. Unlike normal damage, nonlethal damage is healed quickly with rest.",
+              "sub_rules": [
+                {
+                  "name": "Staggered and Unconscious",
+                  "description": "When your nonlethal damage equals your current Hit Points, you're staggered. You cease being staggered when your current Hit Points once again exceed your nonlethal damage.\n\nWhen your nonlethal damage exceeds your current Hit Points, you fall unconscious. While unconscious, you are helpless.\n\nSpellcasters who fall unconscious retain any spellcasting ability they had before going unconscious, but lose concentration.\n\nIf a creature's nonlethal damage is equal to his total maximum Hit Points, all further nonlethal damage is treated as lethal damage. This doesn't apply to creatures with regeneration. Such creatures simply accrue additional nonlethal damage, increasing the amount of time they remain unconscious.",
+                  "sub_rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Critical Hits",
+          "description": "When you make an attack roll and get a natural 20 (a 20 on the die), you hit regardless of your target's Armor Class and you have scored a \"critical threat,\" meaning the hit might be a critical hit (or \"crit\"). To find out if it's a critical hit, you immediately make an attempt to \"confirm\" the critical hit. Make another attack roll with all the same modifiers as the attack roll you just made. If the confirmation roll also results in a hit against the target's AC, your original hit is a critical hit. If the confirmation roll is a miss, then your hit is just a regular hit.\n\nA critical hit means that you roll your damage more than once, with all your usual bonuses and add the rolls together. Unless otherwise specified, the threat range for a critical hit on an attack roll is 20 and the multiplier is x2.\n\nException: Precision damage (such as from a rogue's sneak attack class feature) and additional damage dice from special weapon qualities (such as flaming) are not multiplied when you score a critical hit.",
+          "sub_rules": [
+            {
+              "name": "Increased Critical Multiplier",
+              "description": "Some weapons deal better than double damage on a critical hit. For example:\n- x3: Deals triple damage on a critical hit\n- x4: Deals quadruple damage on a critical hit",
+              "sub_rules": []
+            },
+            {
+              "name": "Increased Threat Range",
+              "description": "Sometimes your critical threat range is increased and you can score a critical threat on a lower number than 20. In such cases, the roll is not an automatic hit. The attack becomes a critical threat only if you hit the target and you must still confirm the critical hit. For example:\n- 18-20/x2: The weapon scores a threat on a natural roll of 18, 19 or 20 and deals double damage crit\n- 19-20/x3: The weapon scores a threat on a natural roll of 19 or 20 and deals triple damage on a crit",
+              "sub_rules": []
+            },
+            {
+              "name": "Spells and Critical Hits",
+              "description": "A spell that requires an attack roll can score a critical hit. The threat range for a critical hit is 20 and the multiplier is x2. If a spell causes ability damage or drain, it is doubled on a critical hit.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Hit Points",
+          "description": "When your Hit Point total reaches 0, you're disabled. When it reaches -1, you're dying. When it gets to a negative amount equal to your Constitution score, you're dead (see Injury and Death).",
+          "sub_rules": [
+            {
+              "name": "Temporary Hit Points",
+              "description": "Certain effects give you temporary Hit Points. These Hit Points are in addition to your current Hit Point total and any damage taken is subtracted from these Hit Points first. Any damage in excess of your temporary Hit Points is applied to your current Hit Points as normal. If the effect that grants the temporary Hit Points ends or is dispelled, any remaining temporary Hit Points go away. The damage you sustained is not transferred to your current Hit Points.\n\nWhen temporary Hit Points are lost, they can't be restored as real Hit Points can be, even by magic.\n\nTemporary Hit Points from different sources, such as an aid spell and a vampiric touch spell, stack with each other.",
+              "sub_rules": []
+            },
+            {
+              "name": "Modified Constitution Score",
+              "description": "An increase or decrease in your Constitution score, even a temporary one, can augment or diminish your Hit Point total (an effective Hit Point increase or decrease). In the case of an increase, these are not temporary Hit Points. They can be restored and they are not lost first as temporary Hit Points are. For a decrease, treat the new value as your new Hit Points total, you can't gain Hit Points past this limit.",
+              "sub_rules": []
+            },
+            {
+              "name": "Healing",
+              "description": "After taking damage, you can recover Hit Points through Resting or with various abilities and spells. In any case, you can't gain Hit Points past your normal Hit Point total.",
+              "sub_rules": [
+                {
+                  "name": "Healing Nonlethal Damage",
+                  "description": "You heal nonlethal damage at the rate of 1 Hit Point per hour per character level. When a spell or ability cures Hit Point damage, it also removes an equal amount of nonlethal damage.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Healing Ability Damage",
+                  "description": "Just as Hit Points, ability damages can be recovered with rest. Some abilities and spells, such as restoration, can also be used to heal them.",
+                  "sub_rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Saving Throws",
+          "description": "Generally, when you are subject to an unusual or magical attack, you get a saving throw to avoid or reduce the effect. As with an attack roll, a saving throw is a d20 roll to which you add bonuses based on your class and level, the associated ability score and other modifiers. The DC for a saving throw is determined by the attack itself.\n\nYour saving throw modifier is equal to: Base save bonus + ability modifier + other modifiers",
+          "sub_rules": [
+            {
+              "name": "Other Modifiers",
+              "description": "- Conviction: Combat actions, class abilities, feats, etc.\n- Feat Bonuses: Great Fortitude, Iron Will, Lightning Reflexes, etc.\n- Race Related Bonuses: Elves' elven immunities race feature, dwarfs' hardy race feature, etc.\n- Resistance bonus: Character advancement by level\n- Status Bonus: Spells or effects",
+              "sub_rules": []
+            },
+            {
+              "name": "Saving Throw Types",
+              "description": "Fortitude: These saves measure your ability to stand up to physical punishment or attacks against your vitality and health. Apply your Constitution modifier to your Fortitude saving throws.\n\nReflex: These saves test your ability to dodge area attacks and unexpected situations. Apply your Dexterity modifier to your Reflex saving throws.\n\nWill: These saves reflect your resistance to mental influence as well as many magical effects. Apply your Wisdom modifier to your Will saving throws.",
+              "sub_rules": []
+            },
+            {
+              "name": "Automatic Failures and Successes",
+              "description": "- A natural 1 (1 on the die) on a save is always a failure\n- A natural 20 (20 on the die) is always a success",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Combat Maneuvers (CMB/CMD)",
+          "description": "Combat maneuvers are special Attack actions that replace a melee or ranged attack, but can't be used for an Attack of Opportunity. They require 1 action unless stated otherwise in their description and contribute to your multiple attack penalty. Unless otherwise stated, performing a combat maneuver provokes an attack of opportunity from the target of the maneuver. If you are hit by the target, you take the damage normally and apply that amount as a penalty to the attack roll to perform the maneuver. If your target is immobilized, unconscious or otherwise incapacitated, your maneuver automatically succeeds.",
+          "sub_rules": [
+            {
+              "name": "Performing a Combat Maneuver",
+              "description": "When you attempt to perform a combat maneuver, make an attack roll using your CMB in place of your normal attack bonus. Add any bonuses you currently have on attack rolls due to spells, feats and other effects. These bonuses must be applicable to the weapon or attack used to perform the maneuver. The DC of this maneuver is your target's Combat Maneuver Defense (CMD). Combat maneuvers are attack rolls, so you must roll for concealment and take any other penalties that would normally apply to an attack roll.\n\nSee Combat Maneuvers for a list of options.",
+              "sub_rules": []
+            },
+            {
+              "name": "Combat Maneuver Bonus (CMB)",
+              "description": "Each character and creature has a Combat Maneuver Bonus (or CMB) that represents its skill at performing combat maneuvers. is calculated with this formula:\n\n10 + BaB + Strength modifier or Dexterity modifier + Size modifier + other modifiers\n- See Table: Size Modifiers",
+              "sub_rules": [
+                {
+                  "name": "Other Modifiers",
+                  "description": "- Conviction: Combat actions, class abilities, feats, etc.\n- Status Bonus: Spells or effects",
+                  "sub_rules": []
+                }
+              ]
+            },
+            {
+              "name": "Combat Maneuver Defense (CMD)",
+              "description": "Each character and creature has a Combat Maneuver Defense (or CMD) that represents its ability to resist combat maneuvers. CMD is calculated with this formula:\n\n10 + BaB + Strength modifier+ Dexterity modifier +Size modifier + Deflection bonus + other moifiers\n- See Table: Size Modifiers",
+              "sub_rules": [
+                {
+                  "name": "Other Modifiers",
+                  "description": "- Conviction: Combat actions, class abilities, feats, etc.\n- Status Bonus: Spells or effects\n- Race Related Bonuses: Dwarf's stability (+4 to CMD vs bullrush and trip), etc.",
+                  "sub_rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Size Modifiers",
+          "description": "Size modifiers apply to many combat statistics and to fly and stealth skill checks as summarized below.",
+          "sub_rules": [],
+          "tables": [
+            {
+              "name": "Size Modifiers",
+              "table": ">>Size / Attack Rolls / Armor / CMD / Fly & Stealth\nFine | +8 | +8 | -8 | +8\nDiminutive | +4 | +4 | -4 | +6\nTiny | +2 | +2 | -2 | +4\nSmall | +1 | +1 | -1 | +2\nMedium | +0 | +0 | +0 | +0\nLarge | -1 | -1 | +1 | -2\nHuge | -2 | -2 | +2 | -4\nGargantuan | -4 | -4 | +4 | -6\nColossal | -8 | -8 | +8 | -8",
+              "notes": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Special Attacks",
+      "description": null,
+      "rules": [
+        {
+          "name": "Attacks of Opportunity",
+          "description": "On occasion, during a close-quarters battle, a fighter may inadvertently lower their guard or make an impulsive move. In such situations, if you possess the Attack of Opportunity feat and the opponent is within your reach, you can exploit their momentary vulnerability to launch a free melee attack. These opportunistic strikes are commonly referred to as Attacks of Opportunity.",
+          "sub_rules": [
+            {
+              "name": "Threatened Squares",
+              "description": "Most creatures have a reach of 5 feet. This means that they can make melee attacks against creatures up to 5 feet (1 square) away, including diagonally. You threaten all squares into which you can make a melee attack, even when it is not your turn. If you're unarmed, you don't threaten any squares unless you have the Improved Unarmed Strike feat or a natural attack, such as a bite or claw. Wielding a reach weapon modify your threatened squares as you can make melee attacks against creatures 10 feet (2 squares) away from you, but not adjacent creatures. Smaller and Larger creatures have a reach ranging from 0 feet (no threatened zone) to 30 feet and beyond and their threatened squares reflect it.",
+              "sub_rules": []
+            },
+            {
+              "name": "Provoking an Attack of Opportunity",
+              "description": "A creature moving out of a square threatened by an enemy or performing certain actions within a threatened square provoke Attacks of Opportunity. See Table: Attack of Opportunity for a breakdown of most actions provoking Attacks of Opportunity. You can avoid some of these attacks by using a Step action, attempt an Acrobatics check to tumble through the threatened squares, cast a spell defensively, etc.\n\nA creature with total concealment doesn't provoke Attacks of Opportunity, even if you know what square or squares it occupies.",
+              "sub_rules": [],
+              "tables": [
+                {
+                  "name": "Actions & Attacks of Opportunity",
+                  "table": ">>Actions / Attack of Opportunity[1]\nAttack (melee) | No\nAttack (ranged) | Yes\nAttack (unarmed) | Yes\nActivate a magic item | No\nAid another | Varies[2]\nCast a spell | Yes\n- cast a spell as a reaction | No\n- cast a quickened spell | No\n- prepare spell components | No\nChannel energy | No\nCharge (movement) | Yes\nControl a frightened mount | Yes\nCounterspell | No\nDirect or redirect an active spell | No\nDismiss a spell | No\nDraw a weapon | No\nDraw a hidden weapon | No\nDrink a potion or apply an oil | Yes\nDrop an item | No\nDrop to the floor | No\nFeint | No\nLight a torch with a tindertwig | Yes\nLoad a crossbow | Yes\nLock/unlock weapon in locked gauntlet | Yes\nLower spell resistance | No\nMount/dismount a steed | No\nMove | Yes\nMove a heavy object | Yes\nOpen or close a door | No\nPerform a combat maneuver | Yes\nPick up an item | Yes\nRead a scroll | Yes\nReady an action | No\nReady or drop a shield | No\nRetrieve a stored item | Yes\nSheathe a weapon | Yes\nSpeak | No\nStabilize a dying friend (medicine skill) | Yes\nStand up from prone | Yes\nUse a special ability | —\n- extraordinary ability | No\n- spell-like ability | Yes\n- supernatural ability | No\nUse a feat | Varies\nUse a skill that takes an action | Usually\nUse a skill that takes 1 round | Usually\nUse a touch spell on many targets | Yes\nUse the Escape action | No",
+                  "notes": [
+                    "[1] Regardless of the action, if you move out of a threatened square, you usually provoke Attacks of Opportunity. This column indicates whether the action itself, not moving, provokes Attacks of Opportunity.",
+                    "[2] If you aid someone performing an action that would normally provoke Attacks of Opportunity, then the act of aiding another provokes Attacks of Opportunity as well."
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Making an Attack of Opportunity",
+              "description": "An Attack of Opportunity is a single melee attack made as a reaction. You don't have to make an Attack of Opportunity if you don't want to. This attack neither apply nor count toward your multiple attack penalty.\n\nAn Attack of Opportunity \"interrupts\" the normal flow of actions in the round. If an Attack of Opportunity is provoked, immediately resolve it, then continue with the normal actions' flow.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Combat Maneuvers",
+          "description": "Combat maneuvers are special Attack actions and replace a melee or ranged attack, but can't be used for an Attack of Opportunity. They use CMB and CMD instead of attack bonus and AC.\n\nCombat Maneuvers provoke an Attack of Opportunity from the target. Some feats and weapons with special features let you avoid these Attacks of Opportunity.\n\nSee Combat Maneuvers (CMB/CMD) for more details.",
+          "sub_rules": []
+        },
+        {
+          "name": "Mounted Combat",
+          "description": "Your mount acts on your initiative count as you direct it. You must use the Command a creature action to get your mount to act. If you don't, the animal stands its ground and defends itself (see Command a Creature).\n\nMounts that don't possess combat training are frightened by combat. If you don't dismount, you must make a DC 20 Ride check each round as 1 action to control such a mount. If you fail, you must either use the Dismount action or spend 2 actions to calm the creature and avoid being dismounted or having the creature flee.\n\nYou and your mount fight as a unit. Consequently, you share a multiple attack penalty. For example, if you Attack and then use the Command a creature action to have your mount Attack, your mount's attack suffers a -5 multiple attack penalty.\n\nYou occupy every square of your mount's space for the purpose of making your attacks. If you were Medium and on a Large mount, you could attack a creature on one side of your mount, then attack on the opposite side with your next action. If you have a longer reach, the distance depends partly on the size of your mount. On a Medium or smaller mount, use your normal reach. On a Large or Huge mount, you can attack any square adjacent to the mount if you have 5 or 10-foot reach or any square within 10 feet of the mount if you have 15-foot reach.",
+          "sub_rules": [
+            {
+              "name": "Ranged Attacks while Mounted",
+              "description": "You suffer -4 Conviction on your attack rolls if your mount makes more than one Move action on your turn, even if the Move actions are made after your attack.",
+              "sub_rules": []
+            },
+            {
+              "name": "Casting Spells while Mounted",
+              "description": "You can use the Cast a Spell action normally while mounted as long as you can fulfill all requirements of the spell being casted.",
+              "sub_rules": []
+            },
+            {
+              "name": "Charging while Mounted",
+              "description": "If your mount charges, you can choose between you and the mount to attack at the end. You both get all the bonuses and penalties related to a Charge Action. When charging, you deal double damage with a lance.",
+              "sub_rules": []
+            },
+            {
+              "name": "Mounted Defenses",
+              "description": "When you're mounted, attackers can target either you or your mount. Anything that affects multiple creatures (such as an area) affects both of you as long as you're both in the area. You are considered as occupying each square of your mount for attacks, area of effects, etc.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Splash Weapons",
+          "description": "A splash weapon is a ranged weapon that breaks on impact, splashing or scattering its contents over its target and nearby creatures or objects. Attacking with a splash weapon follow the following rules:",
+          "sub_rules": [
+            {
+              "name": "Choose a Target",
+              "description": "- Aiming at a target: Make a ranged touch attack against the target.\n- Aiming at an intersection: Make a ranged attack against an AC 5. You can't target a grid intersection occupied by a Large or larger creature.\n\nSplash weapons require no weapon proficiency.",
+              "sub_rules": []
+            },
+            {
+              "name": "On a Hit…",
+              "description": "- Aiming at a target: Deal direct hit damage to the target without adding your Strength modifier and deal splash damage to all creatures within 5 feet of the target. If the target is Large or larger, you choose one of its squares and the splash damage affects creatures within 5 feet of that square.\n- Aiming at an intersection: Creatures in all adjacent squares are dealt splash damage. No creature takes direct hit damage.\n\nSplash weapons can't deal precision-damage.",
+              "sub_rules": []
+            },
+            {
+              "name": "On a Miss…",
+              "description": "- First, roll 1d8 to determine the direction of the throw, with 1 falling short, off-target in a straight line toward the thrower, and 2 through 8 rotating around the target creature or grid intersection in a clockwise direction.\n- Then, count a number of squares in the indicated direction equal to the number of range increments thrown. The thrown object lands that number of spaces away from the target.\n- Finally, the item deals splash damage to all creatures in the square it lands in and in all adjacent squares.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Two-Weapon Fighting",
+          "description": "You can use two weapons in combat and alternate attacks as you see fit making the most of having access to two weapons with different qualities. You suffer no penalty when using to light weapons. However, you suffer -4 Conviction on attack rolls if both weapons are one handed or -2 Conviction if one weapon is one handed. The multiple attack penalties apply as usual.\n\nMany feats can only be used when wielding two weapons and provide additional benefits for doing so; double slice, two weapon flurry, twin parry, improved twin parry, twinned defense, twin riposte, etc.",
+          "sub_rules": []
+        },
+        {
+          "name": "Underwater Combat",
+          "description": "- You are considered Flat-Footed unless you have a swim speed and you must make an Athletics check at the beginning of each round (see Athletics).\n- You suffer -4 Conviction on melee slashing and bludgeoning attack rolls that pass-through water. Such attacks only deal half damage\n- Ranged attacks made by an underwater creature or against an underwater target have their range increments halved. If they deal bludgeoning or slashing damage, they automatically miss if the attacker or target is underwater\n- If you have a freedom of movement effect, you disregard all the previous limitations\n- Damage caused by acid or fire is halved underwater\n- At the GM's discretion, some ground-based actions might not work underwater or while floating",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Combat Modifiers",
+      "description": "Multiple factors and conditions can have an impact on the outcome of an attack roll. These circumstances often result in either a bonus or penalty applied to the attacker's roll or to the defender's Armor Class.",
+      "rules": [
+        {
+          "name": "Concealment",
+          "description": "Whether your target is situated in a dimly lit area or obscured by a bank of fog, many conditions hinder your capacity to attack at your full potential.",
+          "sub_rules": [
+            {
+              "name": "Determining Concealment",
+              "description": "To determine whether your target has concealment from your ranged attacks, draw a line from the middle of your character to all corners of the target's square. If any line passes through a square or border that provides concealment, then the target has concealment.\n\nWhen engaging in a melee attack against a target adjacent to you, they have concealment if they are entirely within an area that grants concealment. However, when making a melee attack against a non-adjacent target, apply the rules for determining concealment for ranged attacks.\n\nCertain magical effects offer concealment against all attacks, irrespective of the presence of any intervening concealment.",
+              "sub_rules": []
+            },
+            {
+              "name": "Concealment Miss Chance",
+              "description": "Concealment gives the subject of a successful attack a 20% chance that the attacker missed. Make the attack normally and if the attacker hits, he must make a miss chance d100 roll. On a result over the miss chance, the attack hits otherwise it misses. Multiple concealment conditions don't stack, only use the highest.",
+              "sub_rules": []
+            },
+            {
+              "name": "Concealment and Stealth Checks",
+              "description": "You can use concealment to make a Stealth check. You usually need cover to make a Stealth check.",
+              "sub_rules": []
+            },
+            {
+              "name": "Total Concealment",
+              "description": "If you have line of effect to a target but not line of sight, he is considered to have total concealment from you. You can't attack an opponent that has total concealment, though you can attack into a square that you think he occupies. A successful attack into a square occupied by an enemy with total concealment has a 50% miss chance.\n\nA creature with total concealment doesn't provoke Attacks of Opportunity, even if you know what square or squares it occupies.",
+              "sub_rules": []
+            },
+            {
+              "name": "Ignoring Concealment",
+              "description": "Concealment is not always effective. An area of dim lighting or darkness doesn't provide any concealment against an opponent with darkvision. Characters with low-light vision can see clearly for a greater distance with the same light source. Although invisibility provides total concealment, sighted opponents may still use a Seek action to notice the location of an invisible character. Even though opponents can't see you, they might be able to figure out where you are from other visual or auditory clues.",
+              "sub_rules": []
+            },
+            {
+              "name": "Varying Degrees of Concealment",
+              "description": "Certain situations may provide more or less than typical concealment and modify the miss chance accordingly.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Cover",
+          "description": "When you're behind an obstacle that could block weapons, guard you against explosions and make you harder to detect, you're behind cover. Cover is relative, so you might simultaneously have cover against one creature and not another. Cover applies only if your path to the target is partially blocked. If a creature is entirely behind a wall or the like, you don't have line of effect and typically can't target it at all. For area of effects the bonus is only applicable if the effect originated from a point on the other side of the cover. Note that spread effects can extend around corners and thus negate this cover bonus.\n\nTo determine cover, draw a line from the center of your character's space (or the origin of the area of effect) to the center of the target's space. If that line passes through any terrain, object or creature that would somehow block the effect, the target has cover.\n\nThere are four degrees of cover. If a target is behind multiple sources of cover, only the most protective degree of cover applies, besides for lesser cover which stacks. For example, if a target is behind a creature giving lesser cover (+1) and a tree trunk that gives standard cover (+2), the target has +3 to AC and +2 to Reflex and Stealth checks.",
+          "sub_rules": [
+            {
+              "name": "Lesser cover",
+              "description": "+1 to AC per creature (maximum +2) When the line passes through a creature, whether that creature is an enemy or a friend. This bonus only applies to AC and stacks with standard cover and greater cover bonuses.",
+              "sub_rules": []
+            },
+            {
+              "name": "Standard cover",
+              "description": "+2 bonus to AC, +2 Conviction on Reflex saves and Stealth. When the line passes through an obstacle that blocks at least half of its body. The obstacle might be a low wall, the edge of a wall, a piece of furniture or a narrow tree trunk.",
+              "sub_rules": []
+            },
+            {
+              "name": "Greater cover",
+              "description": "+4 bonus to AC, +4 Conviction bonus Reflex saves and Stealth. When the line passes through an obstacle that blocks at least three quarters of its body. The obstacle might be a portcullis, an arrow slit or a thick tree. A creature with standard cover can also use the Take Cover action to gain greater cover instead.",
+              "sub_rules": []
+            },
+            {
+              "name": "Total cover",
+              "description": "When the creature is completely concealed by an obstacle. A target with total cover can't be targeted directly by an attack or a spell. Although some spells can reach such a target by including it in an area of effect.",
+              "sub_rules": [
+                {
+                  "name": "Special Cases",
+                  "description": "Attacks of Opportunity: You can't make Attacks of Opportunity against an opponent that has standard cover or greater cover relative to your position.\n\nBig Creatures: Any creature with a space larger than 5 feet determines cover differently. They can choose any square that it occupies to determine if an opponent has cover against its melee attacks. Similarly, when making a melee attack against such a creature, you can pick any of the squares it occupies to determine if it has cover against you. For ranged attacks, draw the line from the center of the big creature to determine its cover relative to you.\n\nLow Obstacles: A low obstacle (such as a wall no higher than half your height) provides cover, but only to creatures within 30 feet of it. The attacker can ignore the cover if he's closer to the obstacle than his target.\n\nTake Cover Action: By taking this action, you can increase your degree of cover by 1 step (no cover => standard cover => greater cover => total cover). The same rules apply to determine from who you have cover.",
+                  "sub_rules": []
+                }
+              ]
+            }
+          ],
+          "tables": [
+            {
+              "name": "Cover Degrees",
+              "table": ">>Type of Cover / Bonus / Can Hide\nLesser Cover | +1 to AC per creature (max. +2) | No\nStandard Cover | +2 to AC, Reflex, Stealth | Yes\nGreater Cover | +4 to AC, Reflex, Stealth | Yes\nTotal Cover | Can't attack or target | Yes",
+              "notes": []
+            }
+          ]
+        },
+        {
+          "name": "Flanking",
+          "description": "When making a melee attack, you gain +2 Conviction if your opponent is threatened by another ally on its opposite border or opposite corner. Creatures with a reach of 0 feet can't flank an opponent.\n\nWhen in doubt about whether two characters flank an opponent, trace an imaginary line between the two attackers' centers. If the line passes through opposite borders of the opponent's space (including corners of those borders), then the opponent is flanked.\n\nIf a flanker takes up more than 1 square, it gets the flanking bonus if any square it occupies counts for flanking.",
+          "sub_rules": []
+        },
+        {
+          "name": "Helpless Defenders",
+          "description": "A helpless opponent is someone who is bound, sleeping, paralyzed, unconscious or otherwise at your mercy. Melee attacks against a helpless defender are always a confirmed critical hit (see Conditions).",
+          "sub_rules": []
+        },
+        {
+          "name": "Injury and Death",
+          "description": "Your Hit Points measure how hard you are to kill. Your character is not hindered in any way until your Hit Points drop to 0 or lower.",
+          "sub_rules": [
+            {
+              "name": "Effects of Hit Point Damage",
+              "description": "- Damage doesn't slow you down until your current Hit Points reach 0 or lower. At 0 Hit Points, you're disabled.\n- If your Hit Point total is negative, but not equal to or greater than your Constitution score, you are dying.\n- When your negative Hit Point total is equal to your Constitution, you're dead.\n\nHealing that raises your Hit Points above 0 makes you fully functional again, just as if you'd never been reduced to 0 or fewer Hit Points. A spellcaster retains the spellcasting capability she had before dropping below 0 Hit Points.",
+              "sub_rules": []
+            },
+            {
+              "name": "Disabled (0 Hit Points)",
+              "description": "When your current Hit Point total drops to exactly 0, you are disabled. You are conscious but can only take a single action each turn. You can take a Move action without further injuring yourself, but if you perform any action that is deemed strenuous by the GM you take 1 point of damage after completing it.\n\nYou can also become disabled when recovering from dying. In this case, it's a step toward recovery, and you can have fewer than 0 Hit Points (see Stable Characters and Recovery).",
+              "sub_rules": []
+            },
+            {
+              "name": "Dying (Negative Hit Points)",
+              "description": "If your Hit Point total is negative, but not equal to or greater than your Constitution score, you're dying. A dying character immediately falls unconscious and can take no actions. A dying character loses 1 Hit Point every round. This continues until the character dies or becomes stable (see Stable Characters and Recovery).",
+              "sub_rules": []
+            },
+            {
+              "name": "Stable Characters and Recovery",
+              "description": "Each turn, a dying character must make a DC 10 Constitution check to become stable. The character takes a penalty on this roll equal to his negative Hit Point total. A character that is stable doesn't need to make this check. A natural 20 on this check is an automatic success. If the character fails this check, he loses 1 Hit Point. An unconscious or dying character can't changes his spot in the initiative order in any way.\n\nCharacters taking continuous damage, such as from an acid arrow or a bleed effect, automatically fail all Constitution checks made to stabilize. Such characters lose 1 Hit Point per round in addition to the continuous damage.\n\nYou can keep a dying character from losing any more Hit Points and stable with a DC 15 Medicine check. If any sort of healing cures the dying character of even 1 point of damage, he becomes stable and stops losing Hit Points.",
+              "sub_rules": [
+                {
+                  "name": "Recovering with Help",
+                  "description": "One hour after a tended, dying character becomes stable, the character must make a DC 10 Constitution check to become conscious. The character takes a penalty on this roll equal to his negative Hit Point total. Conscious characters with negative Hit Point totals are treated as disabled characters. If the character remains unconscious, he receives another check every hour to regain consciousness. A natural 20 on this check is an automatic success. Even if unconscious, the character recovers Hit Points naturally. He automatically regains consciousness when his Hit Points rise to 1 or higher.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Recovering without Help",
+                  "description": "A severely wounded character left alone usually dies. He has a small chance of recovering on his own. Treat such characters as those attempting to recover with help, but every failed Constitution check to regain consciousness results in the loss of 1 Hit Point. An unaided character doesn't recover Hit Points naturally. Once conscious, the character can make a DC 10 Constitution check once per day, after resting for 8 hours, to begin recovering Hit Points naturally. The character takes a penalty on this roll equal to his negative Hit Point total. Failing this check causes the character to lose 1 Hit Point, but this doesn't cause the character to become unconscious. Once a character makes this check, he continues to heal naturally and is no longer in danger of losing Hit Points naturally.",
+                  "sub_rules": []
+                }
+              ]
+            },
+            {
+              "name": "Dead",
+              "description": "When your character's current Hit Points drop to a negative amount equal to his Constitution score or lower, or if he succumbs to massive damage, he's dead. A character can also die from taking ability damage or suffering an ability drain that reduces his Constitution score to 0 (see Ability Score Loss).\n\nCertain types of powerful magic, such as raise dead and resurrection, can restore life to a dead character.",
+              "sub_rules": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Special Abilities",
+      "description": "The following special abilities include rules commonly used by a number of creatures, spells and traps.",
+      "rules": [
+        {
+          "name": "Ability Types (Ex, Sp, Su)",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Extraordinary Abilities (Ex)",
+              "description": "Extraordinary abilities are non-magical. These abilities can't be disrupted in combat, as spells can and they generally don't provoke attacks of opportunity. Effects or areas that negate or disrupt magic have no effect on extraordinary abilities. They are not subject to dispelling and they function normally in an antimagic field. Indeed, extraordinary abilities don't qualify as magical, though they may break the laws of physics.",
+              "sub_rules": []
+            },
+            {
+              "name": "Spell-Like Abilities (Sp)",
+              "description": "A spell-like ability has no verbal, somatic or material component, nor does it require a focus. The user activates it mentally and armor never affects it, even if the ability resembles an arcane spell with a somatic component. Spell-like abilities can't be used to counterspell, nor can they be counterspelled. In all other ways, a spell-like ability functions just like a spell. Spell-like abilities are subject to spell resistance (SR) and dispel magic. They don't function in areas where magic is suppressed or negated.\n\nA spell-like ability usually has a limit on how often it can be used. A constant spell-like ability or one that can be used at will has no use limit; unless otherwise stated, a creature can only use a constant spell-like ability on itself. Reactivating a constant spell-like ability requires 1 action. Using all other spell-like abilities requires 2 actions unless noted otherwise and doing so provokes Attacks of Opportunity. It is possible to make a Concentration check to use a spell-like ability defensively and avoid provoking an Attack of Opportunity, just as when casting a spell.\n\nIf a character class grants a spell-like ability that is not based on an actual spell, the ability's effective spell level is equal to the highest-level spell the character can cast with that class and is cast at most at the class level the ability is gained. For creatures with spell-like abilities, a designated caster level defines how difficult it is to dispel their spell-like effects and to define any level-dependent variables the abilities might have. The creature's caster level never affects which spell-like abilities the creature has; sometimes the given caster level is lower than the level a spellcasting character would need to cast the spell of the same name. If no caster level is specified, the caster level is equal to the creature's Hit Dice. The saving throw (if any) against a spell-like ability is 10 + the level of the spell the ability resembles or duplicates + the creature's Charisma modifier.\n\nSome spell-like abilities duplicate spells that work differently when cast by characters of different classes. A monster's spell-like abilities are presumed to be the sorcerer/wizard versions. If the spell in question is not a sorcerer/wizard spell, then default to cleric, druid, bard, paladin and ranger, in that order.",
+              "sub_rules": []
+            },
+            {
+              "name": "Supernatural Abilities (Su)",
+              "description": "Supernatural abilities are magical but differ from spell-like abilities. Supernatural abilities are not subject to spell resistance and don't function in areas where magic is suppressed or negated (such as an antimagic field). A supernatural ability's effect can't be dispelled and is not subject to counterspells.",
+              "sub_rules": []
+            },
+            {
+              "name": "Natural Abilities",
+              "description": "This category includes abilities a creature has because of its physical nature. Natural abilities are those not otherwise designated as extraordinary, supernatural or spell-like.",
+              "sub_rules": []
+            }
+          ],
+          "tables": [
+            {
+              "name": "Special Ability Types",
+              "table": ">>Effect / Ex / Sp / Su\nCan dispel magic and similar spells dispel the effects of abilities of that type? | No | Yes | No\nDoes spell resistance protect a creature from these abilities? | No | Yes | No\nDoes an antimagic field or similar magic suppress the ability? | No | Yes | Yes\nDoes using the ability provoke attacks of opportunity the way that casting a spell does? | No | Yes | No",
+              "notes": []
+            }
+          ]
+        },
+        {
+          "name": "Ability Score Loss",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Ability Score Damage",
+              "description": "Diseases, poisons, spells and other can all deal damage directly to your ability scores. This damage doesn't actually reduce an ability, but it does apply a penalty to the skills and statistics that are based on that ability.\n\nFor every 2 points of damage you take to a single ability, apply a -1 penalty to skills and statistics listed with the relevant ability. If the amount of ability damage you have taken equals or exceeds your ability score, you fall unconscious until the damage is less than your ability score. On the other hand, if the damage to your Constitution is equal to or greater than your Constitution score, you die. Unless otherwise noted, damage to your ability scores can be healed by resting or the use of spells like restoration.",
+              "sub_rules": [
+                {
+                  "name": "Ability Score Penalties",
+                  "description": "Some spells and abilities cause you to take an ability penalty for a limited amount of time. While in effect, these penalties function just like ability damage, but they can't cause you to fall unconscious or die. In essence, penalties can't decrease your ability score to less than 1.",
+                  "sub_rules": []
+                }
+              ]
+            },
+            {
+              "name": "Ability Drain",
+              "description": "Ability drain actually reduces the relevant ability score. Modify all skills and statistics related to that ability. This might cause you to lose skill points, Hit Points and other bonuses. Ability drain is permanent and can be healed through the use of spells such as restoration.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Afflictions (curses, poisons)",
+          "description": "From curses to poisons to diseases, there are a number of afflictions that can affect a creature. While they each have different effects, they all function using the same basic system. All afflictions grant a saving throw when they are contracted. If successful, the creature doesn't suffer from the affliction and doesn't need to make any further rolls. If the saving throw is a failure, the creature falls victim to the affliction and must deal with its effects.\n\nAfflictions require a creature to make a saving throw after a period of time to avoid taking certain penalties. With most afflictions, if a number of saving throws are made consecutively, the affliction is removed. Some afflictions, usually supernatural ones, can't be cured through saving throws alone and require the aid of powerful magic.\n\nSee Afflictions for lists of curses, diseases and poisons.",
+          "sub_rules": [
+            {
+              "name": "Curses",
+              "description": "Careless rogues plundering a tomb, drunken heroes insulting a powerful wizard and foolhardy adventurers who pick up ancient swords all might suffer from curses. These magic afflictions can have a wide variety of effects, from a simple penalty to certain checks to transforming the victim into a toad. Some even cause the afflicted to slowly rot away, leaving nothing behind but dust.\n\nUnlike other afflictions, most curses can't be cured through a number of successful saving throws. Curses can be cured through magic, however, usually via spells such as remove curse and break enchantment. While some curses cause a progressive deterioration, others inflict a static penalty from the moment they are contracted, neither fading over time nor growing worse. In addition, there are a number of magic items that act like curses.\n\nCurses are among the oldest and most deeply feared types of magic. They linger far beyond the original malicious words or grave deeds that spawned them. Although the most well-known and easily broken types of curses are spells, others are afflictions, from the notorious curse of lycanthropy to foul mummy rot and the esoteric Death Curse of the linnorm.",
+              "sub_rules": []
+            },
+            {
+              "name": "Diseases",
+              "description": "From a widespread plague to the bite of a dire rat, disease is a serious threat to common folk and adventurers alike. Diseases rarely have a limited frequency, but most have a lengthy onset time. This onset time can also be variable. Most diseases can be cured by a number of consecutive saving throws or by spells such as remove disease.",
+              "sub_rules": []
+            },
+            {
+              "name": "Poisons",
+              "description": "A poison is a substance that interferes with the natural functions of a living creature's body, causing injury or death, typically requiring only a very small amount. The target of a poison may resist with a successful saving throw. Poisons can be delayed or cured with spells such as delay poison and neutralize poison. Poisons have four categories, based on how they reach the target:\n\nContact: These poisons are delivered the moment a creature touches the poison with its bare skin. Such poisons can be used as injury poisons. Contact poisons usually have an onset time of 1 minute and a frequency of 1 minute.\n\nIngested: These poisons are delivered when a creature eats or drinks the poison. Ingested poisons usually have an onset time of 10 minutes and a frequency of 1 minute.\n\nInhaled: These poisons are delivered the moment a creature enters an area containing such poisons and don't usually have an onset time. For most inhaled poisons, 1 dose fills a volume equal to a 10-foot cube. A creature can attempt to hold its breath while inside the area to avoid inhaling the toxin. A creature holding its breath receives a 50% chance of not having to make a Fortitude save each round. See the rules for holding your breath and suffocation. If a creature is holding its breath and fails the Constitution check to continue doing so, rather than suffocating it begins to breathe normally again and is subject to the effects of the inhaled poison if still in the area.\n\nInjury: These poisons are primarily delivered through the attacks of certain creatures and through weapons coated in the toxin. Injury poisons don't usually have an onset time and have a frequency of 1 round.",
+              "sub_rules": [
+                {
+                  "name": "Applying Poison",
+                  "description": "One dose of poison smeared on a weapon or some other object affects just a single target. A poisoned weapon or object retains its poison until the weapon scores a hit or the object is touched.\n\nApplying poison to a weapon or single piece of ammunition requires 2 actions. Whenever you apply or ready a poison for use, there is a 5% chance that you expose yourself to the poison and must save against the poison. This doesn't consume the dose of poison. Whenever you attack with a poisoned weapon, if the attack roll results in a natural 1, you expose yourself to the poison. This poison is consumed when the weapon strikes a creature or is touched by the wielder. If you have the poison use class feature, such as from the alchemist base class, you don't risk accidentally poisoning yourself when applying poison.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Multiple Doses of Poison",
+                  "description": "Unlike other afflictions, multiple doses of the same poison \"stack,\" meaning that successive doses combine to increase the poison's DC and duration.",
+                  "sub_rules": [
+                    {
+                      "name": "Initial saving throw",
+                      "description": "Success means stacking doesn't occur, the poison didn't affect you and any later doses are treated independently. Likewise, if a poison has been cured or run its course, stacking doesn't occur. However, if there is still poison active in you when you are attacked with that type of poison again and you fail your initial save against the new dose, the doses stack. This has two effects, which last until the poisons run their course.\n- Increased DC: Increase the poison's DC by 2 for the saving throws at each frequency, but not the initial saving throws.\n- Increased Duration: Increase the duration of the poison by 1/2 the amount listed in its frequency entry.\n\nThese increases are cumulative, a third dose adds another 1/2 of the frequency to the duration and +2 to the DC, and so on. When affected by multiple doses of the same poison, you only make one saving throw at this higher DC when required by the frequency, rather than one saving throw against each dose of the poison.\n\nMultiple doses don't alter the Cure condition of the Poison, and meeting that Cure condition ends all doses of the poison. Doses from different poisons don't stack, the effects of each are tracked separately.\n\nApplied contact poisons and injury poisons can't inflict more than one dose of poison per weapon at a time, because the poison on the weapon only lasts for one successful attack before it wears off. Inhaled and ingested poisons can inflict multiple doses at once.\n\nExample: A fighter is facing three Medium spiders. Their venom has a frequency of 4 rounds and a DC of 14. On the first round, all three spiders bite him and he fails all three saves. The second and third doses each increase the total duration by 2 rounds (half of the 4 round frequency) and the save DC by 2, for a total duration of 8 rounds (4 + 2 + 2) and DC 18 (14 + 2 + 2). Fortunately, Medium spider venom is cured after just one successful save, even though the fighter is battling three doses at once.\n\nExample: The fighter makes two of his initial saves against the spider venom, so he only has one dose active in his body. He fails his save on his turn. On the spiders's turn, two of them bite him, and he fails both saves, which increases the duration to 8 rounds and the DC to 18, just as if he had failed all three saves in the same round.",
+                      "sub_rules": []
+                    },
+                    {
+                      "name": "Poisons with secondary effects",
+                      "description": "For poisons without an onset, failing the initial save causes you to suffer the initial effect of the poison. The subsequent saves are made against the secondary effect.\n\nFor poisons with an onset, failing the initial save causes you to be poisoned but not suffer any ill effect. Failing the first save after the onset causes you suffer the initial effect of the poison. Any subsequent saves are made against the secondary effect.\n\nSpecial If you are exposed to multiple doses of a poison with initial and secondary effects, you only suffer the initial effect once. Subsequent exposures cause you to suffer the secondary effect and add duration to secondary effects.",
+                      "sub_rules": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Charm and Compulsion",
+          "description": "Many abilities and spells can cloud the minds of creatures, leaving them unable to tell friend from foe or worse yet, deceiving them into thinking that their former friends are now their worst enemies. Two general types of enchantments affect creatures: charms and compulsions.\n\nRegardless of whether a creature is charmed or compelled, he doesn't volunteer information or tactics that his master doesn't ask for.",
+          "sub_rules": [
+            {
+              "name": "Charm",
+              "description": "Charming another creature gives the charming creature the ability to befriend and suggest courses of action to his minion, but a charmed creature retains free will but makes choices according to a skewed view of the world. Charms of this type include the various charm spells and some monster abilities. A charmed creature:\n- Doesn't gain any magical ability to understand his new friend's language\n- Retains his original alignment and allegiances, generally with the exception that he now regards the charming creature as a dear friend and will give great weight to his suggestions and directions\n- Fights his former allies only if they threaten his new friend and even then, he uses the least lethal means at his disposal as long as these tactics show any possibility of success (just as he would in a fight with an actual friend)\n- Is entitled to an opposed Charisma check against his master in order to resist instructions or commands that would make him do something he wouldn't normally do even for a close friend. If he succeeds, he decides not to go along with that order but remains charmed\n- Never obeys a command that is obviously suicidal or grievously harmful to him\n\nIf the charming creature commands his minion to do something that the influenced creature would be violently opposed to, the subject may attempt a new saving throw to break free of the influence altogether.\n\nIf the charming creature is openly attacked by the creature who charmed him or by that creature's apparent allies is automatically freed of the spell or effect.",
+              "sub_rules": []
+            },
+            {
+              "name": "Compulsion",
+              "description": "Compulsion is a different matter altogether; it overrides the subject's free will in some way or simply changes the way the subject's mind works. A charm makes the subject a friend of the caster; a compulsion makes the subject obey the caster.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Creature Sizes",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Tiny, Diminutive & Fine Creatures",
+              "description": "Very small creatures take up less than 1 square of space; 4 Tiny creatures, 25 Diminutive creatures or 100 Fine creatures can fit into a single square. They typically have a reach of 0 feet, can't reach adjacent squares and can't flank an enemy. They must enter an opponent's square to attack in melee provoking an Attack of Opportunity. Since they have no natural reach, they don't threaten the squares around them. You can move past them without provoking attacks of opportunity.",
+              "sub_rules": []
+            },
+            {
+              "name": "Large, Huge and Larger Creatures",
+              "description": "Creatures that take up more than 1 square typically have a natural reach of 10 feet or more and can reach targets even if they are not in adjacent squares. Unlike with reach weapons, a creature with greater than normal natural reach still threatens squares adjacent to it.\n\nLarge or larger creatures using reach weapons can strike up to double their natural reach but can't strike at their natural reach or less with these weapons.",
+              "sub_rules": []
+            }
+          ],
+          "tables": [
+            {
+              "name": "Creature Size and Scale",
+              "table": ">>Creature Size / Space / Natural Reach*\nFine | ½ ft. | 0 ft.\nDiminutive | ½ ft. | 0 ft.\nTiny | 2-½ ft. | 0 ft.\nSmall | 5 ft. | 5 ft.\nMedium | 5 ft. | 5 ft.\nLarge (tall) | 10 ft. | 10 ft.\nLarge (long) | 10 ft. | 5 ft.\nHuge (tall) | 15 ft. | 15 ft.\nHuge (long) | 15 ft. | 10 ft.\nGargantuan (tall) | 20 ft. | 20 ft.\nGargantuan (long) | 20 ft. | 15 ft.\nColossal (tall) | 30 ft. | 30 ft.\nColossal (long) | 30 ft. | 20 ft.",
+              "notes": [
+                "*These values are typical for creatures of the indicated size. Some exceptions exist."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Death Attacks",
+          "description": "In most cases, a death attack allows the victim a Fortitude save to avoid the effect, but if the save fails, the creature dies instantly.\n- Raise dead doesn't work on someone killed by a death attack or effect\n- Death attacks slay instantly. A victim can't be made stable and thereby kept alive\n- A dead creature, no matter how he died, has Hit Points equal to or less than his negative Constitution score\n- The spell death ward protects against these attacks",
+          "sub_rules": []
+        },
+        {
+          "name": "Defenses (DR, SR, etc.)",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Damage Reduction (DR)",
+              "description": "Some magic creatures have the supernatural ability to instantly heal damage from weapons or ignore blows altogether as though they were invulnerable.\n\nThe numerical part of a creature's damage reduction (or DR) is the amount of damage the creature ignores from normal attacks. Usually, a certain type of weapon can overcome this reduction (see Overcoming DR). This information is separated from the damage reduction number by a slash. For example, DR 5/magic means that a creature takes 5 less points of damage from all weapons that are not magic. If a dash (—) follows the slash, then the damage reduction is effective against any attack that doesn't ignore damage reduction.\n\nWhenever damage reduction completely negates the damage from an attack, it also negates most special effects that accompany the attack, such as injury poison, a monk's stunning and injury-based disease. Damage Reduction doesn't negate touch attacks, energy damage dealt along with an attack or energy drains. Nor does it affect poisons or diseases delivered by inhalation, ingestion or contact.\n- Attacks that deal no damage because of the target's damage reduction don't disrupt spells even on a critical hit\n- Spells, spell-like abilities and energy attacks (even non-magical fire) ignore damage reduction\n- Sometimes damage reduction represents instant healing. Sometimes it represents the creature's tough hide or body. In either case, other creatures can see that conventional attacks won't work\n- If a creature has damage reduction from more than one source, the two forms of damage reduction don't stack. Instead, the creature gets the benefit of the best damage reduction in a given situation",
+              "sub_rules": [
+                {
+                  "name": "Overcoming DR",
+                  "description": "Damage Reduction may be overcome by special materials, magic weapons (any weapon with a +1 or higher item bonus, not counting the item bonus from masterwork quality), certain types of weapons (such as slashing or bludgeoning) and weapons imbued with an alignment.\n\nAmmunition fired from a projectile weapon with an item bonus of +1 or higher is treated as a magic weapon for the purpose of overcoming damage reduction. Similarly, ammunition fired from a projectile weapon with an alignment gains the alignment of that projectile weapon (in addition to any alignment it may already have).\n\nWeapons with an item bonus of +3 or greater can ignore some types of damage reduction, regardless of their actual material or alignment. The following table shows what type of item bonus is needed to overcome some common types of damage reduction.",
+                  "sub_rules": [],
+                  "tables": [
+                    {
+                      "name": "Overcoming DR with Item Bonus",
+                      "table": ">>DR Type / Weapon Item Bonus Equivalent\nCold iron / silver | +3\nAdamantine* | +4\nAlignment-based | +5",
+                      "notes": [
+                        "*This doesn't give the ability to ignore hardness."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Channel Resistance",
+              "description": "Creatures with channel resistance gain a bonus on Will saves made against channeled energy. They add their bonus to any Will saves made to halve the damage and resist the effect.",
+              "sub_rules": []
+            },
+            {
+              "name": "Energy Immunity and Vulnerability",
+              "description": "A creature with energy immunity never takes damage from that energy type. Vulnerability means the creature takes half again as much (+50%) damage as normal from that energy type, regardless of whether a saving throw is allowed or if the save is a success or failure.",
+              "sub_rules": []
+            },
+            {
+              "name": "Energy Resistance",
+              "description": "A creature with energy resistance has the ability to ignore some damage of a certain type, but it doesn't have total immunity. Each resistance ability is defined by what energy type it resists and how many points of damage are resisted. It doesn't matter whether the damage has a mundane or magical source. This resistance doesn't stack with the resistance that a spell might provide.",
+              "sub_rules": []
+            },
+            {
+              "name": "Spell Resistance (SR)",
+              "description": "Spell resistance is the extraordinary ability to avoid being affected by spells. Some spells also grant spell resistance.\n\nTo affect a creature that has spell resistance, a spellcaster must make a caster level check (1d20 + caster level) at least equal to the creature's spell resistance. The defender's SR is like an Armor Class against magical attacks. If the caster fails the check, the spell doesn't affect the creature. The possessor doesn't have to do anything special to use spell resistance. The creature need not even be aware of the threat for its spell resistance to operate.\n\nOnly spells and spell-like abilities are subject to spell resistance. Extraordinary and supernatural abilities (including item bonuses on magic weapons) are not. A creature can have some abilities that are subject to spell resistance and some that are not. Even some spells ignore spell resistance; see When Spell Resistance Applies.\n\nA creature can voluntarily lower its spell resistance. Doing so requires 1 action that doesn't provoke Attacks of Opportunity. Once a creature lowers its resistance, it remains down until the creature's next turn. At the beginning of the creature's next turn, the creature's spell resistance automatically returns unless the creature intentionally keeps it down again with 1 action.\n- A creature's spell resistance never interferes with its own spells, items or abilities.\n- Spell resistance doesn't stack, but rather overlaps.",
+              "sub_rules": [
+                {
+                  "name": "When Spell Resistance Applies",
+                  "description": "Each spell includes an entry that indicates whether spell resistance applies to the spell. In general, whether spell resistance applies depends on what the spell does.",
+                  "sub_rules": [
+                    {
+                      "name": "Targeted Spells",
+                      "description": "Spell resistance applies if the spell is targeted at the creature. Some individually targeted spells can be directed at several creatures simultaneously. In such cases, a creature's spell resistance applies only to the portion of the spell actually targeted at that creature.",
+                      "sub_rules": []
+                    },
+                    {
+                      "name": "Area Spells",
+                      "description": "Spell resistance applies if the resistant creature is within the spell's area. It protects the resistant creature without affecting the spell itself.",
+                      "sub_rules": []
+                    },
+                    {
+                      "name": "Effect Spells",
+                      "description": "Spell resistance can protect a creature from a spell that's already been cast. Check spell resistance when the creature is first affected by the spell.\n\nCheck spell resistance only once for any particular casting of a spell or use of a spell-like ability. If spell resistance succeeds or fails the first time, it reacts the same way each time the creature encounters that same casting of the spell. If the creature has voluntarily lowered its spell resistance and is then subjected to a spell, the creature still has a single chance to resist that spell later, when its spell resistance is back up.\n\nSpell resistance has no effect unless the energy created or released by the spell actually goes to work on the resistant creature's mind or body. If the spell acts on anything else and the creature is affected as a consequence, no roll is required. Spell-resistant creatures can be harmed by a spell when they are not being directly affected.\n\nSpell resistance doesn't apply if an effect fools the creature's senses or reveals details about the creature.",
+                      "sub_rules": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Successful Spell Resistance",
+                  "description": "Spell resistance prevents a spell or a spell-like ability from affecting or harming the resistant creature, but it never removes a magical effect from another creature or negates a spell's effect on another creature. Spell resistance prevents a spell from disrupting another spell.\n\nAgainst an ongoing spell that has already been cast, a failed check against spell resistance allows the resistant creature to ignore any effect the spell might have. The magic continues to affect others normally.",
+                  "sub_rules": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ethereal",
+          "description": "An ethereal creature is invisible, insubstantial and capable of moving in any direction, even up or down, albeit at half normal speed. An ethereal creature can move through solid objects, including living creatures. An ethereal creature can see and hear on the Material Plane, but everything looks gray and ephemeral. Sight and hearing onto the Material Plane are limited to 60 feet.\n\nForce effects and abjurations affect an ethereal creature normally. Their effects extend onto the Ethereal Plane from the Material Plane, but not vice versa. An ethereal creature can't attack material creatures and spells you cast while ethereal affect only other ethereal things. Certain material creatures or objects have attacks or effects that work on the Ethereal Plane.\n\nAn ethereal creature treats other ethereal creatures and ethereal objects as if they were material.",
+          "sub_rules": []
+        },
+        {
+          "name": "Fear",
+          "description": "Spells, magic items, and certain monsters can affect characters with fear. In most cases, they make a Will saving throw to resist this effect and a failed roll means that the character is shaken, frightened, or panicked.\n\nFear effects are cumulative. A shaken character who is made shaken again becomes frightened and a shaken character who is made frightened becomes panicked instead. A frightened character who is made shaken or frightened becomes panicked instead.",
+          "sub_rules": []
+        },
+        {
+          "name": "Invisibility",
+          "description": "The ability to move about unseen is not foolproof. While they can't be seen, invisible creatures can be heard, smelled or felt. An invisible creature is:\n- Has total concealment (50% miss chance)\n- Undetectable by vision, including darkvision\n- Immune to extra damage from being a ranger's favored enemy and from sneak attacks\n- Detected by a creature with the scent ability as it would a visible one\n- Attacked and interacted with by a creature with blindsight regardless of invisibility\n- Unable to use gaze attacks\n- Affected by divination spells\n- Easier to hit for a creature with the blind-fight feat",
+          "sub_rules": [
+            {
+              "name": "Notice the Presence",
+              "description": "A creature can generally notice the presence of an active invisible creature within 30 feet with a DC 20 Perception check. The observer gains a hunch that \"something's there\" but can't see it or target it accurately.\n\nIf an invisible creature picks up a visible object, the object remains visible unless it is hidden, tucked in a pocket or behind a cloak, rendering it effectively invisible. An invisible burning torch still gives off light, as does an invisible object with a light or similar spell cast upon it.\n\nInvisible creatures leave tracks and can be tracked normally. Footprints in sand, mud or other soft surfaces can give enemies clues to an invisible creature's location. An invisible creature in the water displaces water, revealing its location.",
+              "sub_rules": []
+            },
+            {
+              "name": "Pinpointing an Invisible Creature",
+              "description": "It is difficult (+10 DC) to pinpoint an invisible creature's location with a Perception check. Even once a creature has pinpointed the square that contains an invisible creature, the creature still benefits from total concealment. There are a number of modifiers that can be applied to this DC if the invisible creature is moving or engaged in a noisy activity.",
+              "sub_rules": [],
+              "tables": [
+                {
+                  "name": "Pinpointing an Invisible Creature",
+                  "table": ">>Invisible creature is… / Perception DC Modifier\nIn combat or speaking | -20\nMoving at half speed | -5\nMoving at full speed | -10\nRunning or charging | -20\nNot moving | +20\nUsing Stealth | Stealth check +10\nSome distance away | +1 per 10 feet\nBehind an obstacle (door) | +5\nBehind an obstacle (stone wall) | +15",
+                  "notes": []
+                }
+              ]
+            },
+            {
+              "name": "Attacking an Invisible Creature",
+              "description": "If a creature tries to attack an invisible creature whose location he has not pinpointed, have the player choose the space where the creature will direct the attack. If the invisible creature is there, conduct the attack normally. If the enemy's not there, roll the miss chance as if it were there and tell him that the creature has missed, regardless of the result. That way the player doesn't know whether the attack missed because the enemy's not there or because you successfully rolled the miss chance.\n\nIf an invisible creature strikes a creature, the creature struck knows the location of the creature that struck him, until the invisible creature moves. If the invisible creature has a reach greater than 5 feet, the struck creature knows the general location of the creature but has not pinpointed the exact location.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Level Loss",
+          "description": "Some spells and a number of undead creatures have the ability to drain away life and energy. Thees dreadful attacks result in \"negative levels\" and cause a creature to take a number of penalties.\n\nFor each negative level a creature has, it takes a cumulative -1 penalty on all ability checks, attack rolls, Combat Maneuver Defense, saving throws and skill checks. In addition, the creature reduces its current and total Hit Points by 5 for each negative level it possesses. The creature is also treated as one level lower for the purpose of level-dependent variables (such as spellcasting) for each negative level possessed. Spellcasters don't lose any prepared spells or slots as a result of negative levels. If a creature's negative levels equal or exceed its total Hit Dice, it dies.\n\nA creature with temporary negative levels receives a new saving throw to remove the negative level each day. The DC of this save is the same as the effect that caused the negative levels.\n\nSome abilities and spells bestow permanent level drain on a creature. These are treated just like temporary negative levels, but they don't allow a new save each day to remove them. Level drain can be removed through spells like restoration. Permanent negative levels remain after a dead creature is restored to life. A creature whose permanent negative levels equal its Hit Dice can't be brought back to life through spells like raise dead and resurrection without also receiving a restoration spell, cast the round after it is restored to life.",
+          "sub_rules": []
+        },
+        {
+          "name": "Vision and Senses",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Blindsight",
+              "description": "Some creatures possess blindsight, the extraordinary ability to use a non-visual sense (or a combination senses) to operate effectively without vision. Such senses may include sensitivity to vibrations, acute scent, keen hearing or echolocation. This makes invisibility and concealment (even magical darkness) irrelevant to the creature (though it still can't see ethereal creatures). This ability operates out to a range specified in the creature description.\n- Blindsight never allows a creature to distinguish color or visual contrast (can't read with it)\n- Blindsight doesn't subject a creature to gaze attacks\n- Blinding attacks don't penalize the creature\n- Deafening attacks thwart blindsight if it relies on hearing\n- Blindsight works underwater but not in a vacuum\n- Blindsight negates blur effects",
+              "sub_rules": []
+            },
+            {
+              "name": "Blindsense",
+              "description": "Blindsense lets a creature notice things it can't see, but without the precision of blindsight. The creature with doesn't need to make Perception checks to notice and locate creatures within range of its blindsense ability, provided that it has line of effect to that creature. Any opponent that can't be seen has total concealment (50% miss chance) against a creature with blindsense and the blindsensing creature still has the normal miss chance when attacking foes that have concealment. Visibility still affects the movement of a creature with blindsense. A creature with blindsense is still Flat-Footed against attacks from creatures it can't see.",
+              "sub_rules": []
+            },
+            {
+              "name": "Darkvision",
+              "description": "Darkvision is the extraordinary ability to see with no light source at all, out to a range specified for the creature. Darkvision is black-and-white only. It doesn't allow creatures to see anything that they could not see otherwise, invisible objects are still invisible and illusions are still visible as what they seem to be. Likewise, darkvision subjects a creature to gaze attacks normally. The presence of light doesn't spoil darkvision.",
+              "sub_rules": []
+            },
+            {
+              "name": "Low-Light Vision",
+              "description": "Creatures with low-light vision have eyes that are so sensitive to light that they can see twice as far as normal in dim light. Low-light vision is color vision. A spellcaster with low-light vision can read a scroll as long as even the tiniest candle flame is next to him as a source of light.\n\nCreatures with low-light vision can see outdoors on a moonlit night as well as they can during the day.",
+              "sub_rules": []
+            },
+            {
+              "name": "Scent",
+              "description": "This extraordinary ability lets a creature detect approaching enemies, hidden foes and track by smell. A creature with the scent ability can detect opponents by smell, generally within 30 feet. If the opponent is upwind, the range is 60 feet. If it is downwind, the range is 15 feet. Strong scents, such as smoke or rotting garbage, can be detected at twice the ranges noted above. Overpowering scents, such as skunk musk or troglodyte stench, can be detected at three times these ranges.\n\nThe creature detects another creature's presence but not its specific location. Noting the direction of the scent requires 1 action. If the creature moves within 5 feet (1 square) of the scent's source, the creature can pinpoint the area that the source occupies, even if it can't be seen.\n\nA creature with the Survival skill and the scent ability can follow tracks by smell, making a Survival check to find or follow a track. A creature with the scent ability can attempt to follow tracks using Survival untrained. The typical DC for a fresh trail is 10. The DC increases or decreases depending on how strong the quarry's odor is, the number of creatures and the age of the trail. For each hour that the trail is cold, the DC increases by 2. The ability otherwise follows the rules for the Survival skill in regards to tracking. Creatures tracking by scent ignore the effects of surface conditions and poor visibility. Creatures with the scent ability can identify familiar odors just as humans do familiar sights.\n\nWater, particularly running water, ruins a trail for air-breathing creatures. Water-breathing creatures that have the scent ability, however, can use it in the water easily.\n\nFalse, powerful odors can easily mask other scents. The presence of such an odor completely spoils the ability to properly detect or identify creatures and the base Survival DC to track becomes 20 rather than 10.",
+              "sub_rules": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tactical Movement",
+      "description": "Your Speed is determined by your race. Medium and heavy armors reduce your Speed as does encumbrance. With a Move action, you can move up to your Speed. If you spend 3 actions running, you can move up to quadruple your speed or triple if you are in heavy armor or carrying a heavy load.\n\nYour Speed can also be modified by some, class features, feats, magic items, spells, etc. Always apply any modifiers to a character's speed before adjusting the character's speed based on armor or encumbrance. Multiple bonuses of the same type to a character's speed don't stack.",
+      "rules": [
+        {
+          "name": "Encumbrance",
+          "description": "A character over his carrying capacity moves slower than normal (see Carrying Capacity).",
+          "sub_rules": []
+        },
+        {
+          "name": "Hampered Movement",
+          "description": "Difficult terrain, encumbrance, obstacles and poor visibility can hamper movement. If multiple hampering condition applies, add all additional costs that apply.\n\nIn some situations, your movement may be so hampered that you don't have sufficient speed even to move 5 feet. In such a case, you may use 3 actions to move 5 feet in any direction, even diagonally. This movement provokes Attacks of Opportunity normally. You can't use this rule to move through impassable terrain or to move when all movement is prohibited to you.\n\nYou can't run or charge through any square that would hamper your movement.",
+          "sub_rules": [
+            {
+              "name": "Difficult Terrain",
+              "description": "Difficult terrain, such as heavy undergrowth, broken ground or steep stairs, hampers movement. Each square of difficult terrain counts as 1 additional square of movement. You can't run or charge across difficult terrain. If you occupy squares with different kinds of terrain, you can move only as fast as the most difficult terrain you occupy will allow. Flying and incorporeal creatures are not hampered by difficult terrain.",
+              "sub_rules": []
+            },
+            {
+              "name": "Obstacles",
+              "description": "If an obstacle hampers movement but doesn't completely block it, each obstructed square or obstacle counts as 2 squares of movement. You must pay this cost to cross the obstacle, in addition to the cost to move into the square on the other side. If you don't have sufficient movement to cross the obstacle and move into the square on the other side, you can't cross it. Some obstacles may also require a skill check to cross.\n\nOn the other hand, some obstacles block movement entirely. A character can't move through a blocking obstacle. Flying and incorporeal creatures are able to avoid most obstacles.",
+              "sub_rules": []
+            },
+            {
+              "name": "Squeezing",
+              "description": "In some cases, you may have to squeeze into or through an area that is not as wide as the space you take up. You can squeeze through or into a space that is at least half as wide as your normal space. Each move into or through a narrow space count as if it were 2 squares. While squeezing, you suffer -4 Conviction on your attack rolls and on your Reflex saving throws. In addition, all attacks against you gain +4 Conviction.\n\nWhen a Large creature (which normally takes up 4 squares) squeezes into a space that's 1 square wide, the creature's miniature figure occupies 2 squares, centered on the line between the 2 squares. For a bigger creature, center the creature likewise in the area it squeezes into.\n\nTo squeeze through or into a space less than half your space's width, you must use the Acrobatics skill (see Move Through Tight Space).",
+              "sub_rules": []
+            },
+            {
+              "name": "Vision",
+              "description": "If your vision is hampered, each square counts as 1 additional square of movement (see Light and Darkness).",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Measuring Distance",
+          "description": "As a general rule, distance is measured assuming that 1 square equal 5 feet. When measuring distance, the first diagonal counts as 1 square, the second counts as 2 squares, the third counts as 1, the fourth as 2 and so on. You can't move diagonally past a corner, but you can move diagonally past a creature, even an opponent.",
+          "sub_rules": [
+            {
+              "name": "Closest Creature",
+              "description": "When it's important to determine the closest square or creature to a location, if two squares or creatures are equally close, randomly determine which one counts as closest by rolling a die.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Moving Through a Square",
+          "description": "You can move through an unoccupied square without difficulty in most circumstances. Difficult terrain and a number of spell effects might hamper your movement through open spaces. You can't end your movement in the same square as another creature unless it is helpless.",
+          "sub_rules": [
+            {
+              "name": "Friend",
+              "description": "You can move through a square occupied by a friendly character, unless you are charging. When you move through a square occupied by a friendly character, that character doesn't provide you with cover.",
+              "sub_rules": []
+            },
+            {
+              "name": "Foe",
+              "description": "You can't move through a square occupied by an opponent unless the opponent is helpless. You can move through a square occupied by a helpless opponent without penalty. Some creatures, particularly very large ones, may present an obstacle even when helpless. In such cases, each square you move through counts as 2 squares.\n\nDuring your movement, you can attempt to move through a square occupied by an opponent with the Overrun combat maneuver or by tumbling through the square if you are trained in Acrobatics (see Overrun and Acrobatics).",
+              "sub_rules": []
+            },
+            {
+              "name": "Very Small Creature",
+              "description": "A Fine, Diminutive or Tiny creature can move into or through an occupied square, but provokes Attacks of Opportunity when doing so.",
+              "sub_rules": []
+            },
+            {
+              "name": "Three Sizes Larger or Smaller",
+              "description": "Any creature can move through a square occupied by a creature three size categories larger than itself. A big creature can move through a square occupied by a creature three size categories smaller than it is. In each case, the movement provokes Attacks of Opportunity from those creatures.",
+              "sub_rules": []
+            },
+            {
+              "name": "Designated Exceptions",
+              "description": "Some creatures break the above rules. A creature that completely fills the squares it occupies can't be moved past, even by tumbling or similar special abilities.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Special Movement Rules",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Ending Movement in an Illegal Space",
+              "description": "Sometimes a character ends its movement while moving through a space where it's not allowed to stop. When that happens, put your miniature in the last legal position you occupied or the closest legal position, if there's a legal position that's closer.",
+              "sub_rules": []
+            },
+            {
+              "name": "Minimum Movement",
+              "description": "Despite whatever penalties to movement you might have, you can take 3 actions to move 5 feet in any direction, even diagonally. This rule doesn't allow you to move through impassable terrain or to move when all movement is prohibited. Such movement provokes Attacks of Opportunity as normal.",
+              "sub_rules": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "Activate an Item",
+      "cost": "1+ Actions",
+      "short_description": "Call forth the effect of an item by properly activating it",
+      "trigger": null,
+      "requirements": null,
+      "description": "Certain magic items need to be activated; potions, scrolls, wands, rods and staves. Unless otherwise noted, activating a magic item requires 1 action. You can Activate an item only if it's invested by you unless it is a consumable (potions, scrolls, etc.). If the item requires you to Interact with it, you must be wielding it (if it's a held item) or touching it with a free hand (if it's another type of item).",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": [
+        {
+          "name": "Spell Completion Items (scrolls)",
+          "description": "Activating a spell completion item is the equivalent of casting a spell and provokes Attacks of Opportunity. You can attempt to activate the item while on the defensive, as with casting a spell.",
+          "sub_rules": []
+        },
+        {
+          "name": "Spell Trigger, Command Word or Use-Activated Magic Items",
+          "description": "Activating these items doesn't require concentration and doesn't provoke Attacks of Opportunity, unless the use involves performing an action that provokes Attacks of Opportunity in itself. For example, drinking a potion.",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Aid Another",
+      "cost": "Reaction",
+      "short_description": "DC 10 + character level to give +2 Conviction on ally's future check",
+      "trigger": "An ally is about to use an action that requires a skill check or an attack roll or is being attacked",
+      "requirements": "The ally is willing to accept your aid and you have readied the appropriate action to help",
+      "description": "You try to help your ally with a skill check, an attack roll or protect him from harm. To use this reaction, you must first ready an action on your turn describing the help you want to provide. The GM determines whether you can aid your ally or not under the current circumstances.\n\nTo assist an ally on a skill check, you make a skill check against a DC 10 + your Character Level. If you succeed, your ally gains +2 Conviction on the next skill check to perform the task you provided aid for.\n\nTo assist an ally's attack, you make an attack roll against an AC of 10 + your Character Level. You must be threatening the creature engaging your ally. If you succeed, your ally gains +2 Conviction on his next attack roll against that creature before the end of his next turn.\n\nTo protect an ally, you make an attack roll against an AC of 10 + your Character Level. You must be in a position to make a melee attack on the creature engaging your ally. If you succeed, that creature suffers -4 Conviction on its next attack roll against that ally before the beginning of your next turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Attack",
+      "cost": "1 Action",
+      "short_description": "Attack with a weapon, an unarmed attack or a natural weapon",
+      "trigger": null,
+      "requirements": null,
+      "description": "You attack, targeting one creature within your reach. Multiple attacks during a turn suffer from your multiple attack penalty. The second attack suffers a -5 penalty and all subsequent attacks suffer a -10 penalty.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": [
+        {
+          "name": "Melee Attacks",
+          "description": "You attack an opponent adjacent to you (within 5 feet). Typical reach weapons let you attack at 10 feet away, but you can't attack adjacent foes. Larger creatures can usually attack further than 5 feet away.",
+          "sub_rules": []
+        },
+        {
+          "name": "Unarmed Attacks",
+          "description": "You can choose to punch or kick an opponent. These attack follows the same rules as melee attacks except:\n- An unarmed attack provokes an Attack of Opportunity from the creature you attack unless: you have the Improved Unarmed Attack feat, you are a spellcaster delivering a touch attack spell or you attack with natural weapons\n- Unarmed attacks count as a light weapon and deal nonlethal damage according to the creature's size (Small 1d2, Medium 1d3, Large 1d4) plus its Strength modifier. You suffer -4 Conviction on your attack rolls to deal lethal damage with an unarmed attack",
+          "sub_rules": []
+        },
+        {
+          "name": "Ranged Attacks",
+          "description": "With a ranged weapon, you can shoot or throw at any target that is within the weapon's maximum range and in line of sight. The maximum range for a thrown weapon is 5 range increments or 10 range increments for projectile weapons. Some ranged weapons have shorter maximum ranges, as specified in their descriptions.",
+          "sub_rules": [
+            {
+              "name": "Shooting into a Melee",
+              "description": "If you make a ranged attack at a target engaged in melee with an ally, you suffer -4 Conviction on your attack roll. Two characters are engaged in melee if they are enemies of each other and either threatens the other. For this purpose, you are considered your own ally and suffer the same penalty.",
+              "sub_rules": []
+            },
+            {
+              "name": "Shooting while Threatened",
+              "description": "Making a ranged attack while threatened provokes Attacks of Opportunity from any enemy threatening you.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Natural Attacks",
+          "description": "Attacks made with natural weapons, such as claws and bites, are melee attacks that can be made against any creature within your reach. If you possess only one natural attack (such as a bite, two claw attacks don't qualify), you add 1-1/2 times your Strength modifier on damage rolls made with that attack. You can make attacks with natural weapons in combination with attacks made with melee weapons and unarmed strikes, so long as a limb is only used for one type of attack.",
+          "sub_rules": []
+        },
+        {
+          "name": "Nonlethal Attacks",
+          "description": "You can make a nonlethal attack in an effort to knock someone out instead of killing them. Weapons with the nonlethal trait (including unarmed attacks) do this automatically. You suffer -4 Conviction on the attack roll when you make a nonlethal attack using a weapon that doesn't have the nonlethal trait. You also take this penalty when making a lethal attack using a nonlethal weapon.\n\nSpells and other effects with the nonlethal trait that reduce a creature to 0 Hit Points knock the creature out instead of killing them.",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Attack of Opportunity",
+      "cost": "Reaction",
+      "short_description": "Make a melee attack against a target who provoked an Attack of Opportunity",
+      "trigger": "A creature provokes an Attack of Opportunity",
+      "requirements": "You have the Attack of Opportunity feat",
+      "description": "You can make a melee attack against the triggering creature (see Attack of Opportunity).",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Avert Gaze",
+      "cost": "1 Action",
+      "short_description": "+4 Conviction against visual abilities, -4 Conviction on attack rolls",
+      "trigger": null,
+      "requirements": null,
+      "description": "You avert your gaze from danger. You gain +4 Conviction on saves against visual abilities that require you to look at a creature or an object and you suffer -4 Conviction on all attack rolls and other checks relying on vision. Your gaze remains averted until the start of your next turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Cast a Spell",
+      "cost": "2+ actions",
+      "short_description": "Cast a spell you have prepared or in your repertoire",
+      "trigger": null,
+      "requirements": null,
+      "description": "You cast a spell you have prepared or from your repertoire. Casting a spell takes a variable number of actions depending on the spell, as listed in each spell's stat block. A spell cast in this manner immediately takes effect. Some spells are cast as a reaction or as a free action. This is noted in the spell's stat block casting time entry. For more details about spell components, concentration, range, area of effects, duration, saving throws and spell resistance, see Chapter 9: Magic.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Change Grip",
+      "cost": "Free action",
+      "short_description": "Remove a hand from a two-handed weapon or grasp it with both hands",
+      "trigger": null,
+      "requirements": null,
+      "description": "As a free action, you can remove one hand from a two-handed weapon, re-grab it with both hands or switch a weapon from one hand to the other. As with any free action, the GM may decide a reasonable limit to how many times per round you can release and re-grasp the weapon (one release and re-grasp per round is fair).",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Charge",
+      "cost": "2* or 3 actions",
+      "short_description": "You move in a straight line, then attack with +2 Conviction. Suffer -2 penalty to AC",
+      "trigger": null,
+      "requirements": null,
+      "description": "You move up to twice your speed, followed by an attack. You must move at least 10 feet before your attack and your movement ends when you attack. You lose any remaining movement.\n\nYou must have line of sight to the opponent and be able to move directly towards it in a clear path. You must move to the closest space from which you can attack the opponent. If this space is occupied or otherwise blocked, you can't charge. Nothing can hinder your movement, if any line from your starting space to the ending space passes through a square that blocks movement, slows movement or contains a creature (even an ally), you can't charge. Helpless creatures don't stop a charge.\n\nAfter moving, you can make a single melee attack. You gain +2 Conviction on the attack roll or on a combat maneuver made to bull rush the opponent. You suffer a -2 penalty to AC until the start of your next turn.",
+      "success": null,
+      "failure": null,
+      "special": "If you only have 2 actions on your turn, you can still charge, but you are only allowed to move up to your Speed then attack. You can't use this option unless you are restricted to only 2 actions on your turn.",
+      "sub_rules": []
+    },
+    {
+      "name": "Command a Creature",
+      "cost": "1 to 3 actions",
+      "short_description": "You issue an order to an animal, an animal companion or a summoned creature",
+      "trigger": null,
+      "requirements": null,
+      "description": "Most creatures know the Attack, Drop Prone, Jump, Move, Seek and Stand actions. The specifics and the number of actions required for different activities differ depending on which type of creature you are commanding.\n\nAnimal companion or familiar: once per turn, you can spend 1 action to give 2 actions to your animal companion or familiar. You can spend additional actions to give it 1 additional action per action spent.\n\nSummoned creature: once per turn, you can spend 1 action to give 2 actions to the summoned creature. The summoned creature can't take reactions.\n\nOther Animals: you issue an order to an animal. Attempt a Knowledge (nature) check against the animal's Will DC. The GM might adjust the DC if the animal has a good attitude toward you, if you suggest a course of actions it was predisposed toward or if you offer it a treat. You automatically fail if the animal is hostile or unfriendly towards you.\n\nYou can spend multiple actions to give that number of actions to the animal. You must succeed a Knowledge (nature) check for each additional action. The animal can't take reactions.",
+      "success": "The creature does as you command.",
+      "failure": "The creature is hesitant or resistant and it does nothing. If your attempt fails by 10 or more the creature misbehaves or misunderstands and it takes some other action determined by the GM.",
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Counterspell",
+      "cost": "Reaction",
+      "short_description": "Try to interrupt a spell as it is being casted",
+      "trigger": "A creature you can see within 30 feet casts a spell",
+      "requirements": "You have the Counterspell feat",
+      "description": "You try to interrupt a spell as it is being cast. First, make a Spellcraft check to try to identify the spell. If you succeed, you know which spell is being cast and its spell level. If you failed to identify the spell, you can still try to counterspell it, but you suffer -4 Conviction on the spell caster check. After you get the result of the Spellcraft check, you can choose to attempt to counterspell or not, but either way your reaction is spent.\n\nTo counterspell, you must expend an available spell slot of the level of your choice. Make a spellcaster check (1d20 + spellcasting ability modifier), you have a bonus on that check equal to twice the spell slot level spent (+2 for 1st level, +4 for 2nd level and so on). The DC is equal to 15 + twice the spell level (17 for a 1st level spell, 19 for a 2nd level spell and so on). If you succeed, the spell is counterspelled and has no effect. If you fail, nothing happens. In both cases, your spell slot is spent.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Crawl",
+      "cost": "1 Action",
+      "short_description": "Move 5 feet while prone",
+      "trigger": null,
+      "requirements": "You are prone and your Speed is at least 10 feet",
+      "description": "You crawl 5 feet while staying prone. You provoke Attacks of Opportunity as usual.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Delay",
+      "cost": "Free Action",
+      "short_description": "Select this when your turn begins to postpone your turn later in the round",
+      "trigger": "Your turn begins.",
+      "requirements": null,
+      "description": "You wait for the right moment to act. The rest of your turn doesn't happen yet. Instead, you're removed from the initiative order. You can return to the initiative order as a free action triggered by the end of any other creature's turn. This permanently changes your initiative to the new position. You can't use reactions until you return to the initiative order. If you Delay an entire round without returning to the initiative order, the actions from the Delayed turn are lost, your initiative doesn't change and your next turn occurs at your original position in the initiative order.\n\nWhen you Delay, any persistent damage or other negative effects that normally occur at the start or end of your turn occur immediately when you use the Delay action. Any beneficial effects that would end at any point during your turn also end. The GM might determine that other effects end when you Delay as well. Essentially, you can't Delay to avoid negative consequences that would happen on your turn or to extend beneficial effects that would end on your turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Dismiss an Effect",
+      "cost": "1 Action",
+      "short_description": "End one spell or magic item effect",
+      "trigger": null,
+      "requirements": null,
+      "description": "You end one spell or magic item effect. This must be an effect you are allowed to dismiss, as defined by the spell or item. Dismissal might end the effect entirely or might end it just for a certain target or targets, depending on the spell or item.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Dodge",
+      "cost": "2 Actions",
+      "short_description": "You gain a +4 bonus to AC and +4 Conviction on Reflex saves",
+      "trigger": null,
+      "requirements": null,
+      "description": "When you take the Dodge action, you focus entirely on avoiding attacks. Until the start of your next turn, you gain a +4 bonus to AC against any attacks made against you by an attacker you can see. You also you gain +4 Conviction on Reflex saves. You lose these benefits if you are immobilized or if your Speed drops to 0.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Drag",
+      "cost": "1 action",
+      "short_description": "Drag a willing or helpless creature for half your Speed",
+      "trigger": null,
+      "requirements": null,
+      "description": "You can drag a willing or helpless creature for half your Speed.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Drop Prone",
+      "cost": "1 Action",
+      "short_description": "Fall prone",
+      "trigger": null,
+      "requirements": null,
+      "description": "You fall prone.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Escape",
+      "cost": "1 Action",
+      "short_description": "Attempt to get free when grabbed, restrained, or immobilized (Acrobatics/Athletics)",
+      "trigger": null,
+      "requirements": null,
+      "description": "When you are held and suffer a condition such as, entangled, grappled or pinned, you can attempt an Acrobatics or Athletics check against the DC of the effect to try to break free. This is typically the CMD of a creature grappling you, the Sleight of Hand DC of a creature who tied you up, the spell DC of a spell effect or the listed Escape DC of an object, hazard or other impediment.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Feint",
+      "cost": "1 Action",
+      "short_description": "Leave an opponent Flat-Footed against your next melee attack",
+      "trigger": null,
+      "requirements": "You must be within melee reach of your target",
+      "description": "Make a Deception skill check. The DC of this check is equal to 10 + your opponent's base attack bonus + your opponent's Wisdom modifier. If your opponent is trained in Sense Motive, the DC is instead equal to 10 + your opponent's Sense Motive bonus, if higher. If you succeed, the target is Flat-Footed against your next melee attack made before the beginning of your next turn.\n\nWhen feinting against a non-humanoid you suffer -4 Conviction. Against a creature of animal Intelligence (1 or 2), you suffer -8 Conviction. Feinting a creature lacking an Intelligence score is impossible.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Grab an Edge",
+      "cost": "Reaction",
+      "short_description": "Try to catch something to stop a fall",
+      "trigger": "You fall from or past an edge or handhold",
+      "requirements": "Your hands are not tied behind your back or otherwise restrained",
+      "description": "When you fall off or past an edge or other handhold, you can try to grab it, potentially stopping your fall. You must succeed at a Reflex save, usually at the Athletics DC. If you grab the edge or handhold, you stop your fall.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Interact/Manipulate",
+      "cost": "1 Action",
+      "short_description": "Grab an object, open a door, draw an item, drink a potion, etc.",
+      "trigger": null,
+      "requirements": null,
+      "description": "You use your hands to manipulate an object or the terrain. You can grab an unattended object, retrieve a stored item, strap a shield to your arm, open a door or produce some similar effect. You might have to attempt a skill check to determine if your Interact action is successful.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Lower Spell Resistance",
+      "cost": "1 Action",
+      "short_description": "Lower your SR until the beginning of your next turn",
+      "trigger": null,
+      "requirements": null,
+      "description": "You can voluntarily lower your spell resistance (SR). Doing so requires 1 action that doesn't provoke Attacks of Opportunity. Once you lower your SR, it remains down until your next turn. At the beginning of your next turn, your SR automatically returns unless you intentionally keep it down for another round with 1 action.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Metamagic",
+      "cost": "1 Action",
+      "short_description": "Modify some of the characteristics of your next spell",
+      "trigger": null,
+      "requirements": "You have at least 1 metamagic feat",
+      "description": "You may use a Metamagic action before a Cast a Spell action. If you use any action (including free actions and reactions) other than Cast a Spell directly after, you waste the benefits of the metamagic. You must spend a spell slot appropriate to the spell level including the Metamagic additional cost. Any additional effects added by a Metamagic action are part of the spell's effect, not of the Metamagic action itself.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Mount / Dismount",
+      "cost": "1 Action",
+      "short_description": "Get on or off an allied animal bigger than you to ride it",
+      "trigger": null,
+      "requirements": "You are adjacent to a creature that is at least one size larger than you and is willing to be your mount or you are mounted on a creature",
+      "description": "You move on the creature and ride it. If you're already mounted, you can instead use this action to dismount, moving off the mount into a space adjacent to it.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Move",
+      "cost": "1 Action",
+      "short_description": "Move up to your Speed",
+      "trigger": null,
+      "requirements": null,
+      "description": "You move up to your Speed. Your movement can combine burrowing, climbing, jumping, flying, swimming, etc. If you have more than one Speed, you can switch back and forth between your speeds during your Move action. Whenever you switch, subtract the distance you've already moved from the new Speed. The result determines how much farther you can move. If the result is 0 or less, you can't use the new Speed during the current Move action.\n\nFor example, if you have a Speed of 30 and a fly Speed of 60 because a wizard cast the fly spell on you, you could fly 20 feet, then walk 10 feet and then leap into the air to fly another 30 feet.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Parry",
+      "cost": "1 Action",
+      "short_description": "Position your weapon defensively, gaining a +1 bonus to AC",
+      "trigger": null,
+      "requirements": "You are wielding a weapon with the parry trait",
+      "description": "You position your weapon defensively, gaining a +1 bonus to AC until the start of your next turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Raise a Shield",
+      "cost": "1 Action",
+      "short_description": "Put up a shield to gain a bonus to AC",
+      "trigger": null,
+      "requirements": "You are wielding a shield",
+      "description": "You position your shield to protect yourself. You gain the shield armor bonus as a bonus to your AC. Your shield remains raised until the start of your next turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Ready",
+      "cost": "2 Actions",
+      "short_description": "Prepare to take a single/free action as a reaction with a given trigger",
+      "trigger": null,
+      "requirements": null,
+      "description": "You prepare to use an action that will occur outside your turn. Choose a single action requiring 2 actions or less to execute and designate a trigger. Your turn then ends. If the trigger you designated occurs before the start of your next turn, you can use the chosen action as a reaction (provided you still meet the requirements to use it). You can't Ready a free action that already has a trigger.\n\nYour action suffers from your multiple attack penalty if you had any when you readied the action. This is one of the few times the multiple attack penalty applies when it's not your turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Redirect a Spell",
+      "cost": "1 Action",
+      "short_description": "Redirect a spell to a new target or a new area",
+      "trigger": null,
+      "requirements": null,
+      "description": "You redirect or move a spell that you're maintaining to a new target or area. This action applies to specific spells like flaming sphere and the details are described in the spell's description.\n\nSome spells allow you to redirect the effect to new targets or areas after you cast the spell or in the following rounds. Redirecting a spell requires 1 action and doesn't provoke Attacks of Opportunity.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Release",
+      "cost": "Free Action",
+      "short_description": "Release something you're holding with one or two hands",
+      "trigger": null,
+      "requirements": null,
+      "description": "You release something you're holding in your hand or hands. This might mean dropping an item, removing one hand from your weapon while continuing to hold it in another hand, releasing a rope suspending a chandelier or performing a similar action. If you want to prepare to Release something outside of your turn, use the Ready action.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Run",
+      "cost": "3 actions",
+      "short_description": "Move 5 times your Speed (4 times with heavy armor or heavy load). You suffer a -4 penalty to AC and -4 Conviction to Reflex saving throws",
+      "trigger": null,
+      "requirements": null,
+      "description": "You move 5 times your Speed while running, if wearing medium, light or no armor and carrying no more than a medium load or 4 times your Speed, if wearing heavy armor or carrying a heavy load. You suffer a -4 penalty to AC and -4 Conviction on Reflex saving throws until the start of your next turn.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Seek",
+      "cost": "1 action",
+      "short_description": "You try to perceive a creature, a concealed object or a trap",
+      "trigger": null,
+      "requirements": null,
+      "description": "You try to notice someone or something while in combat. For a creature, you roll a Perception check versus the opponent's Stealth check, taking into account all the applicable Perception modifiers. For a trap or any hidden object, you roll a Perception check versus the DC required to uncover it.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Stand",
+      "cost": "1 Action",
+      "short_description": "You stand up from prone and move up to half your Speed",
+      "trigger": null,
+      "requirements": null,
+      "description": "You stand up from prone and move up to half your Speed. You can try to avoid provoking Attacks of Opportunity by making an Acrobatics check. If you do so you don't get to move up to half your Speed after standing up.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Step",
+      "cost": "1 Action",
+      "short_description": "Move 5 feet without triggering reactions (exception: Readied action)",
+      "trigger": null,
+      "requirements": "Your Speed is at least 10 feet",
+      "description": "You carefully move 5 feet. Unlike most types of movement, the Step action doesn't trigger reactions for entering or leaving a threatened square, such as Attacks of Opportunity. Readied actions are still triggered.\n\nYou can't us the Step action into difficult terrain or using a Speed other than your land Speed.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Take Cover",
+      "cost": "1 action",
+      "short_description": "You position yourself and increase your degree of cover by 1 step",
+      "trigger": null,
+      "requirements": null,
+      "description": "You hug a wall, kneel behind a low wall or hide behind another creature increasing your degree of cover by 1 step. No cover becomes standard cover, standard cover becomes greater cover and greater cover becomes total cover. Some terrain features must be present to allow the use of this action at the GM discretion.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Use a Feat",
+      "cost": "Varies",
+      "short_description": "Some feats let you take special actions or modify combat actions",
+      "trigger": null,
+      "requirements": null,
+      "description": "Certain feats let you take special actions in combat. Other feats don't require actions themselves, but they give you a bonus when attempting something you can already do.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Use a Skill",
+      "cost": "Varies",
+      "short_description": "Actions related to skills that you can use in combat",
+      "trigger": null,
+      "requirements": null,
+      "description": "You can use an action listed in a Skill description, below is a list of the most commonly used skills in combat:\n- Acrobatics: balance, squeeze, tumble through\n- Athletics: climb, jump, swim\n- Diplomacy: influence attitude, make a request\n- Disable Device: disarm trap or device, open lock, sabotage mechanical device\n- Intimidate: coerce, demoralize, influence attitude\n- Sense Motive: hunch, sense enchantment\n- Spellcraft: identify spell being cast\n- Stealth: create diversion, hide, sniping\n\nSee Chapter 4: Skills for a complete list of all skills and their associated actions.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Use Special Ability",
+      "cost": "Varies",
+      "short_description": "Extraordinary ability, spell-like ability or supernatural ability",
+      "trigger": null,
+      "requirements": null,
+      "description": "Using a special ability is usually 2 actions, see the ability's description for more details.",
+      "success": null,
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    }
+  ],
+  "combat_maneuvers": [
+    {
+      "name": "Bull Rush",
+      "skill": "Athletics",
+      "short_description": "Push an opponent straight back without doing any harm",
+      "description": "A bull rush attempts to push an opponent straight back without doing any harm. Make a combat maneuver check as 1 action or as part of a charge, replacing the melee attack. You can only bull rush an opponent who is no more than one size category larger than you.\n\nAn enemy being moved by a bull rush doesn't provoke Attacks of Opportunity because of the movement. You can't bull rush a creature into a square that is occupied by a creature, a solid object or an obstacle.",
+      "success": "Your target is pushed back 5 feet. For every 5 by which your attack exceeds your opponent's CMD you can push the target back an additional 5 feet. You can move with the target if you wish, but you must have the available movement to do so.",
+      "failure": "Your movement ends in front of the target.",
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Disarm",
+      "skill": "Acrobatics",
+      "short_description": "Make an opponent drop an item held",
+      "description": "You make a combat maneuver check to attempt to disarm your opponent. You suffer -4 Conviction on the check if you are unarmed. If the item is held with two hands, the target gains +4 Conviction on his CMD.",
+      "success": "Your target drops one item of your choice it is holding in his hands. The item drops in a square adjacent to the target. If you successfully disarm your opponent without using a weapon, you may automatically pick up the item dropped.",
+      "failure": "If your attack fails by 10 or more, you drop the weapon that you were using to attempt the disarm.",
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Grapple",
+      "skill": "Athletics",
+      "short_description": "Grab an opponent with your free hand",
+      "description": "You make a combat maneuver check to attempt to grapple an opponent. You suffer -4 Conviction on the check if both your hands are not free.",
+      "success": "Your opponent is grappled until the beginning of your next turn unless you move or your opponent escapes. Both the target and you have the grappled condition. If you successfully grapple a creature that is not adjacent to you, move that creature to an adjacent open space (if no space is available, your grapple fails).",
+      "failure": "You fail to grab your opponent. If you already had the opponent grappled or pinned, the condition end.",
+      "special": null,
+      "sub_rules": [
+        {
+          "name": "Grappler Actions",
+          "description": "At the beginning of your turn, as 1 action, you must make a Grapple check with a +4 bonus to maintain your hold on a creature you are grappling. Otherwise, the grapple ends. You can release it as a free action.\n\nOnce you are grappling an opponent, you can perform any of the following actions:\n- Attack: As 1 action, make an attack with an unarmed strike, a natural weapon, armor spikes, a light melee weapon or a one-handed melee weapon\n- Move: As 1 action, try to move the opponent half your Speed with a successful Grapple check. If you fail, the creature is still grappled by you\n- Pin: You can as 2 actions, try to pin the opponent. A successful Grapple check renders the opponent pinned. If you fail, the creature is still grappled by you\n- Tie up: If you have your target pinned, otherwise restrained or unconscious, you can use rope to tie him up. This works like a pin effect, but the DC to escape the bonds is equal to 20 + your Combat Maneuver Bonus (CMB). The ropes don't need to make a check every round to maintain the pin. If you are grappling the target, you can attempt to tie him up in ropes, but doing so requires a combat maneuver check at a -10 penalty. If the DC to escape from these bindings is higher than 20 + the target's CMB, the target can't escape from the bonds, even with a natural 20 on the check. A tied-up creature is considered helpless and having a Dexterity of 0.",
+          "sub_rules": []
+        },
+        {
+          "name": "Grappled and Pinned Creature",
+          "description": "On its turn, a grappled creature can use the Escape action in order to break free from a grapple or an opposed Grapple check to attempt to take control over the grapple.\n\nInstead of attempting to break or reverse the grapple, you can take any action that doesn't require two hands to perform, such as cast a spell or make an attack with a light or one-handed weapon against any creature within your reach, including the creature that is grappling you. If you are pinned, your actions are very limited. See the grappled and pinned conditions in Conditions for additional details.",
+          "sub_rules": []
+        },
+        {
+          "name": "Pinned Creature",
+          "description": "The creature is pinned, but you still are grappled. Pinned is a more severe version of grappled and their effects don't stack. You can perform the same actions as with a grappled creature besides pin and the tie-up action doesn't suffer from a -10 penalty.",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Overrun",
+      "skill": "Athletics",
+      "short_description": "Move through an opponent square and knock him prone",
+      "description": "As 1 extra action, during a Move action or as part of a Charge action, you can make a combat maneuver check to attempt to overrun your target while moving through its square. You can only overrun an opponent who is no more than one size category larger than you.\n\nWhen you attempt to overrun a target, it can choose to avoid you, allowing you to pass through its square without requiring a check. If your target doesn't avoid you, make a combat maneuver check as normal.\n\nFor each leg above two a creature has, it gets a +2 bonus to its CMD against overrun.",
+      "success": "You move through the target's space. If your check exceeds your opponent's CMD by 5 or more, you move through the target's space and the target is knocked prone.",
+      "failure": "You stop in the space directly in front of the opponent or the nearest open space in front of the creature if there are other creatures occupying that space.",
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Reposition",
+      "skill": "Athletics",
+      "short_description": "Reposition a foe to a different location",
+      "description": "You make a combat maneuver check to attempt to reposition a foe to a different location in relation to your location without doing any harm. You can only reposition an opponent that is no more than one size category larger than you. You can't move a creature into a square that is occupied by a solid object or an obstacle. You can't use this maneuver to move a foe into a space that is intrinsically dangerous, such as a pit or a wall of fire. An enemy being moved by a reposition doesn't provoke Attacks of Opportunity because of the movement.",
+      "success": "You may move your target 5 feet. For every 5 by which your attack exceeds your opponent's CMD, you can move the target an additional 5 feet. The target must remain within your reach at all times during this movement, except for the final 5 feet of movement, which can be to a space adjacent to your reach.",
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Steal",
+      "skill": "Sleight of Hand",
+      "short_description": "Take an item from a foe",
+      "description": "You make a combat maneuver check to attempt to take an item from a foe. This maneuver can be used in melee to take any item that is neither held nor hidden in a bag. You must have at least one hand free to attempt this maneuver. You must select the item to be taken before the check is made. Items that are simply tucked into a belt or loosely attached (such as brooches or necklaces) are the easiest to take. Items fastened to a foe (such as cloaks, sheathed weapons or pouches) are more difficult to take and give the opponent a +4 bonus (or greater) to his CMD. Items that are closely worn (such as armor, backpacks, boots, clothing or rings) can't be taken. Items held in the hands also can't be taken with the steal maneuver. The GM is the final arbiter of what items can be taken. Attempting to steal an object provokes an Attack of Opportunity from the target of your maneuver.\n\nYou can use a whip to steal an object from a target within range with a -4 penalty on the skill check.",
+      "success": "You may take one item from your opponent. You must be able to reach the item to be taken (subject to GM discretion). Your enemy is immediately aware of this theft.",
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Sunder",
+      "skill": null,
+      "short_description": "Damage an item held or worn by your opponent",
+      "description": "You can attempt to sunder an item held or worn by your opponent as part of an Attack action in place of a melee attack. Use the opponent AC for this attack. Damage that exceeds the object's Hardness is subtracted from its Hit Points. If an object has equal to or less than half its total Hit Points remaining, it gains the broken condition. If the damage you deal would reduce the object to less than 0 Hit Points, you can choose to destroy it, otherwise it is left with only 1 Hit Point and the broken condition.",
+      "success": "You deal damage to the item normally.",
+      "failure": null,
+      "special": null,
+      "sub_rules": []
+    },
+    {
+      "name": "Trip",
+      "skill": "Acrobatics",
+      "short_description": "Knock your opponent prone",
+      "description": "You make a combat maneuver check to attempt to trip your opponent. You can only trip an opponent who is no more than one size category larger than you. For each leg above two a creature has, it gets a +2 bonus to its CMD. Some creatures such as oozes, creatures without legs and flying creatures can't be tripped.",
+      "success": "The target falls and lands prone.",
+      "failure": "If your attack fails by 10 or more, you are knocked prone instead.",
+      "special": null,
+      "sub_rules": []
+    }
+  ]
+}

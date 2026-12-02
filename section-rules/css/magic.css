@@ -1,0 +1,71 @@
+#magicSidebarToc ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.magic-details {
+  margin-top: 14px;
+}
+
+.magic-overview,
+.magic-section,
+.magic-rule--root {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--hairline);
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  background: var(--ink-2);
+}
+
+.magic-overview-title,
+.magic-section-title,
+.magic-rule-title {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+}
+
+.magic-overview-title,
+.magic-section-title {
+  font-size: 1.725rem;
+}
+
+.magic-rule-title {
+  font-size: 1.35rem;
+}
+
+.magic-section > .magic-rule {
+  margin-top: 18px;
+}
+
+.magic-rule--nested {
+  margin: 12px 0 0 14px;
+  padding: 10px 0 10px 14px;
+  border-left: 1px solid var(--hairline);
+}
+
+.magic-rule--nested .magic-rule-title {
+  font-size: 1.2rem;
+}
+
+.magic-text {
+  color: var(--parchment-dim);
+  line-height: 1.55;
+}
+
+.magic-table-section {
+  margin-top: 12px;
+}
+
+.magic-table-section .entry-section-title {
+  margin: 0 0 6px;
+}
+
+.magic-table-notes {
+  margin: 6px 0 0;
+  padding-left: 0;
+  color: var(--parchment-dim);
+  list-style: none;
+  line-height: 1.55;
+}

@@ -1294,7 +1294,7 @@ select.select-filter:disabled {
    Header and outer border are tinted with the card color (--cardc).
    ========================================================================== */
 .desc-table-wrap {
-  margin: 0 0 14px;
+  margin: 14px 0;
   overflow-x: auto;
   white-space: normal;
 }

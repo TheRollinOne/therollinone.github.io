@@ -1,0 +1,117 @@
+/* ==========================================================================
+   themes.css: Color themes
+   --------------------------------------------------------------------------
+   The default (gold) palette is defined first; each theme overrides it
+   when <html data-theme="...">. Every component already references
+   var(--ink), var(--gold), etc., so no other CSS needs to change.
+
+   Contents
+     1. Default (gold)
+     2. Blue
+     3. Green
+     4. Orange
+     5. Red
+     6. Parchment
+
+   Palette roles (same eight tokens in every theme)
+     --ink, --ink-2, --ink-3       surfaces, darkest to lightest
+     --parchment, --parchment-dim  primary / secondary text
+     --hairline                    borders and dividers
+     --gold, --dark-gold           accent and its darker variant
+
+   Adding a theme
+     1. Add a block below defining all eight tokens.
+     2. Add its swatch rule in theme-toggle.css.
+     3. Add the matching option in Section_shared/includes/theme-toggle.html.
+     4. (Optional) add a sidebar-art image rule in base.css.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Default (gold)
+   ========================================================================== */
+:root {
+  --ink:           #0e1018;
+  --ink-2:         #171925;
+  --ink-3:         #202334;
+  --parchment:     #f3eedf;
+  --parchment-dim: #e0d8bf;
+  --hairline:      #36394d;
+  --gold:          #d3ac43;
+  --dark-gold:     #b69028;
+}
+
+
+/* ==========================================================================
+   2. Blue
+   ========================================================================== */
+[data-theme="blue"] {
+  --ink:           #0a0e18;
+  --ink-2:         #131a2b;
+  --ink-3:         #1b2438;
+  --parchment:     #e9f0fb;
+  --parchment-dim: #c3d2e8;
+  --hairline:      #2c3a55;
+  --gold:          #4f9dde;
+  --dark-gold:     #3d7fb8;
+}
+
+
+/* ==========================================================================
+   3. Green
+   ========================================================================== */
+[data-theme="green"] {
+  --ink:           #091311;
+  --ink-2:         #101e19;
+  --ink-3:         #182a22;
+  --parchment:     #e9f7ee;
+  --parchment-dim: #c2dfcb;
+  --hairline:      #294238;
+  --gold:          #5cd486;
+  --dark-gold:     #4caf6e;
+}
+
+
+/* ==========================================================================
+   4. Orange
+   ========================================================================== */
+[data-theme="orange"] {
+  --ink:           #120c18;
+  --ink-2:         #1c1224;
+  --ink-3:         #28192f;
+  --parchment:     #fbeee2;
+  --parchment-dim: #e8cdb5;
+  --hairline:      #45304d;
+  --gold:          #f18d35;
+  --dark-gold:     #ce7629;
+}
+
+
+/* ==========================================================================
+   5. Red
+   ========================================================================== */
+[data-theme="red"] {
+  --ink:           #180b0d;
+  --ink-2:         #1d090b;
+  --ink-3:         #33171b;
+  --parchment:     #eee0d4;
+  --parchment-dim: #dbcfca;
+  --hairline:      #4a282d;
+  --gold:          #df3636;
+  --dark-gold:     #963737;
+}
+
+
+/* ==========================================================================
+   6. Parchment
+   ========================================================================== */
+[data-theme="parchment"] {
+  --ink:           #271e0d;
+  --ink-2:         #1f180a;
+  --ink-3:         #55411c;
+  --parchment:     #e7c59d;
+  --parchment-dim: #f1d7b8;
+  --hairline:      #79694f;
+  --gold:          #d6be90;
+  --dark-gold:     #aa956f;
+}

@@ -1,0 +1,256 @@
+{
+  "name": "How Magic Works",
+  "description": "Spells are one-time magical effect that possess tremendous power ranging from hurling elemental attacks, granting the ability to fly or breath underwater to healing your allies. Their effects vary widely and their power increase as you gain new levels. There are two distinct types of spells; arcane and divine.\n\nArcane magic is a form of mystic power derived from arcane studies, ancient tomes and intricate spellcasting techniques. It taps into the raw energy of the multiverse, granting spellcasters great versatility and control over reality, but often requiring rigorous study and discipline. Bards, sorcerers and wizards are arcane spellcasters.\n\nDivine magic draws its strength from deities and divine beings. It flows through devoted clerics and paladins who channel the will of their patron entities. Divine magic emphasizes faith, prayer and devotion, granting healing abilities, divine blessings and potent spells that can smite enemies or protect allies. Clerics, druids, oracles, paladins and rangers are divine spellcasters.\n\nThere are two distinct categories of spellcasters; prepared and spontaneous. Bards, oracles and sorcerers are spontaneous spellcasters. While, clerics, druids, paladins, rangers and wizards are prepared spellcasters. The differences between both are described below.",
+  "rules": [
+    {
+      "name": "Spell Preparation",
+      "description": null,
+      "sub_rules": [
+        {
+          "name": "Spell Known",
+          "description": "Prepared spellcasters either have access to all the spells on their class spell list, like clerics and druids or they have a repertoire of known spells kept in a way or another. For example, the wizard keeps all his known spells in a spellbook. As you gain new levels, you will gain access to more spells and of higher-levels. Some class features like the cleric's domains or the sorceress's bloodlines also give access to additional spells. In addition, most spellcasting class has access to a certain number of known cantrips.",
+          "sub_rules": []
+        },
+        {
+          "name": "Prepared Spellcasters",
+          "description": "To prepare any spell, you must have enough peace, quiet and comfort to be able to concentrate. The surroundings don't need to be luxurious, but they must be free from distractions. Exposure to inclement weather prevents the necessary concentration, as does any injury or failed saving throw you might experience while studying.\n\nYou can have a limited number of spells prepared at once depending on your class and class level. You can only prepare a spell if your class relevant ability score is at least 10 + the spell's level. Once a spell is prepared, you can cast it as many times as you have spell slots to spare of an equal level or higher. Your prepared spells stay prepared as long as you don't modify them via daily spell preparation.",
+          "sub_rules": [
+            {
+              "name": "Arcane Spellcasters",
+              "description": "Rest: To prepare your daily spells, you must first sleep for 8 hours. You don't have to slumber for every minute, but you must refrain from movement, combat, spellcasting, skill use, conversation or any other fairly demanding physical or mental task during the rest period. If your rest is interrupted, each interruption adds 1 hour to the total amount of time you have to rest in order to clear your mind and you must have at least 1 hour of uninterrupted rest immediately prior to preparing your spells. If you don't need to sleep for some reason, you must still have 8 hours of restful calm before preparing any spells.\n\nSpell Preparation Time: After resting, you must study your repertoire, in whichever form it takes, to prepare any spells that day. Each spell takes 15 minutes to prepare, up to a maximum of 1 hour to prepare all your spells. You can choose not to prepare all your spells and prepare them later, but you need to do so under similar favorable conditions to achieve the proper state of mind.",
+              "sub_rules": []
+            },
+            {
+              "name": "Divine Spellcasters",
+              "description": "Time of Day: As a divine spellcaster, you don't require a period of rest to prepare your spells. Instead, you choose a particular time of day to pray or meditate. The time is usually associated with some daily event. If some event prevents you from praying at the proper time, you must do so as soon as possible. If you don't stop to pray at the first opportunity, you must wait until the next day to prepare your spells.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Spontaneous Spellcasters",
+          "description": "Spontaneous spellcasters don't need to prepare spells ahead of time. They have a smaller number of spells known and they are all considered prepared at all time.",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Magical Writings",
+      "description": "To record an arcane or divine spell in written form, a character uses complex notation that describes the magical forces involved in the spell. The writer uses the same system no matter what his native language or culture. However, each character uses the system in his own way. Another person's magical writing remains incomprehensible to even the most powerful wizard until he takes time to study and decipher it.",
+      "sub_rules": [
+        {
+          "name": "Decipher Magical Writings",
+          "description": "To decipher a magical writing (such as a single spell in another's spellbook or on a scroll), a character must make a Spellcraft check (DC 20 + the spell's level). If the skill check fails, the character can't attempt to read that particular spell again until the next day. A read magic spell automatically deciphers magical writing without a skill check. If the person who created the magical writing is on hand to help the reader, success is also automatic.\n\nOnce a character deciphers a particular piece of magical writing, he doesn't need to decipher it again. Deciphering magical writing allows the reader to identify the spell and gives a description of its effects. If the magical writing is a scroll and the reader has the spell, in the right form (arcane or divine) on their class spell list, he can use the scroll. Alternatively, a character could attempt to cast the spell with Use Magic Device.",
+          "sub_rules": []
+        },
+        {
+          "name": "Wizard and Borrowed Spellbooks",
+          "description": "A wizard can use a borrowed spellbook to prepare a spell he already knows and has recorded in his own spellbook, but preparation success is not assured. First, the wizard must decipher the writing in the book. Once a spell is deciphered, the reader must make a Spellcraft check (DC 15 + spell's level) to prepare the spell. If the check succeeds, the wizard can prepare the spell. He must repeat the check to prepare the spell again, no matter how many times he has prepared it before. If the check fails, he can't try to prepare the spell from the same source again until the next day.",
+          "sub_rules": []
+        },
+        {
+          "name": "Adding Spells to a Spellbook",
+          "description": "Wizards can add new spells to their spellbooks through several methods. A wizard can only learn new spells that belong to the wizard spell list.",
+          "sub_rules": [
+            {
+              "name": "From Another Spellbook or Scroll",
+              "description": "A wizard can also add a spell to his book whenever he encounters one on a magic scroll or in another wizard's spellbook. No matter what the spell's source, the wizard must first decipher the magical writing. Next, he must spend 1 hour studying the spell. At the end of the hour, he must make a Spellcraft check (DC 15 + spell's level). A wizard who has specialized in a school of spells gains a +2 bonus on the Spellcraft check if the new spell is from his specialty school. If the check succeeds, the wizard understands the spell and can copy it into his spellbook, see Writing a New Spell into a Spellbook. The process leaves a spellbook that was copied from unharmed, but a spell successfully copied from a magic scroll disappears from the parchment.\n\nIf the check fails, the wizard can't understand or copy the spell. He can't attempt to learn or copy that spell again until one week has passed. If the spell was from a scroll, a failed Spellcraft check doesn't cause the spell to vanish.\n\nIn most cases, wizards charge a fee for the privilege of copying spells from their spellbooks. This fee is usually equal to half the cost to write the spell into a spellbook. Rare and unique spells might cost significantly more.",
+              "sub_rules": []
+            },
+            {
+              "name": "Independent Research",
+              "description": "A wizard can also research a spell independently, duplicating an existing spell or creating an entirely new one. The cost to research a new spell and the time required, are left up to GM discretion, but it should take at least 1 week and cost at least 1,000 gp per level of the spell. This should also require a number of Spellcraft and Knowledge checks.\n\nA divine spellcaster can also research a spell independently, much as an arcane spellcaster can. Only the creator of such a spell can prepare and cast it, unless he decides to share it with others (see Research and Designing Spells).",
+              "sub_rules": []
+            },
+            {
+              "name": "Writing a New Spell into a Spellbook",
+              "description": "Once a wizard understands a new spell, he can record it into his spellbook.\n\nTime: The process takes 1 hour per spell level. Cantrips take 30 minutes to record.\n\nSpace in the Spellbook: A spell takes up one page of the spellbook per spell level. Even a Cantrip takes one page. A spellbook has 100 pages.\n\nMaterials and Costs: The cost for writing a new spell into a spellbook depends on the level of the spell, as noted on Table: Spell Level and Writing Costs. Note that a wizard doesn't have to pay these costs in time or gold for spells he gains for free at each new level.",
+              "sub_rules": [],
+              "tables": [
+                {
+                  "name": "Spell Level and Writing Costs",
+                  "table": ">>Spell Level / Writing Cost\nCantrips | 5 gp\n1 | 10 gp\n2 | 40 gp\n3 | 90 gp\n4 | 160 gp\n5 | 250 gp\n6 | 360 gp\n7 | 490 gp\n8 | 640 gp\n9 | 810 gp",
+                  "notes": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Replacing and Copying Spellbooks",
+          "description": "A wizard can use the procedure for learning a spell to reconstruct a lost spellbook. If he already has a particular spell prepared, he can write it directly into a new book at the same cost required to write a spell into a spellbook. The process wipes the prepared spell from his mind, just as casting it would. If he doesn't have the spell prepared, he can prepare it from a borrowed spellbook and then write it into a new book.\n\nDuplicating an existing spellbook uses the same procedure as replacing it, but the task is much easier. The time requirement and cost per page are halved.",
+          "sub_rules": []
+        },
+        {
+          "name": "Selling a Spellbook",
+          "description": "Captured spellbooks can be sold for an amount equal to half the cost of purchasing and inscribing the spells within.",
+          "sub_rules": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "Spell Slots",
+      "description": "The number of spell slots you have determines how many spells of each level you can cast each day. You can only cast spells that you have prepared. Once you have used all your available spell slots for a particular spell level, you can't cast any more spells of that level until you regain your spell slots. On the other hand, you can use a higher-level spell slot to cast a lower-level spell. You can also use a higher-level spell slot to cast a heightened version of a lower-level spell.",
+      "rules": [
+        {
+          "name": "Regaining Spell Slots",
+          "description": "To regain your spell slots, you must complete a Long Rest (see Resting).",
+          "sub_rules": [
+            {
+              "name": "Recent Casting Limit",
+              "description": "If you have cast spells recently, the drain on your resources reduces your capacity to regain your spell slots. After a long rest, all the spell slots you used within the last 8 hours count against your daily allotment.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Cantrips",
+          "description": "A cantrip is a special type of spell that doesn't use spell slots. You can cast a cantrip at will, any number of times per day. A cantrip is always automatically heightened to the highest-level spell slot you have. It is considered a 1st level spell for heightening purposes and its' heightened level is used for metamagic.\n\nFor example, the highest spell slot a 1st level sorcerer has access to is 1st level, so his cantrips are considered 1st level spells. A 5th level wizard has access to 3rd level spell slots so his cantrips are heightened to 3rd level.",
+          "sub_rules": []
+        },
+        {
+          "name": "Heightening Spells",
+          "description": "When you gain spell slots of 2nd level and higher, you can use those spell slots to cast heightened versions of lower-level spells. Details about the benefits of heightening a spell can be found at the end of their descriptions. Heightening a spell increases its spell level to match the spell slot used. Some spells can be heightened to specific levels, which is noted as follow; Heightened (4th). These spells gain the listed benefits when you use a spell slot of that level. Others can be heightened incrementally, which is noted Heightened (+1). These spells gain the listed benefits for each spell slot increase. For example, if you cast a 1st level spell listed with a Heightened (+2) value, you would gain the benefits once if you spend a 3rd level spell slot, twice with a 5th level spell slot and so on. Some spells can be heightened in multiple ways, in those cases you can mix and match which versions you want.\n\nYou can also use a higher spell slot than necessary to cast a spell even if it doesn't have any heightened versions. The spell won't get any additional benefits, but will be considered a spell of that level nonetheless. This can be useful to cast a spell of a level you don't have any spell slot left or to increase a spell level making it harder to counterspell.",
+          "sub_rules": []
+        },
+        {
+          "name": "Metamagic Spells",
+          "description": "When you cast a spell, you can choose to alter its effects in some way with a Metamagic feat. To do so, you must use a Metamagic action directly before using the Cast a Spell action you want to alter. If you use any other action, including free actions and reactions, in between you waste the benefits of the metamagic. Any additional effects added by a Metamagic action are part of the spell's effect, not of the Metamagic action itself (see Metamagic Feats).",
+          "sub_rules": []
+        },
+        {
+          "name": "Rituals",
+          "description": "Certain spells can be cast as rituals. The ritual version of a spell takes 10 minutes longer to cast than normal and doesn't expend a spell slot. The spell is cast at his base level and can't be heightened.\n\nTo cast a spell as a ritual, a spellcaster must have a class feature that grants the ability to do so. The cleric, the druid and the wizard, for example, have such a feature. The caster must also have the spell prepared (for prepared spellcasters) or on his list of spells known (for spontaneous spellcasters), unless the character's ritual feature specifies otherwise, as the wizard's does.\n\nRitual spells are marked with a \"R\" in the class spell list section and with a \"(ritual)\" tag next to their names in the spell description section.",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Casting Spells",
+      "description": "Whether the spellcaster prepares his spells in advance or is a spontaneous caster, whether the spell is arcane or divine, casting a spell follows the same rules.",
+      "rules": [
+        {
+          "name": "Choosing a Spell",
+          "description": "First you must choose which spell to cast. If you are a prepared spellcaster, you must have that spell prepared. Spontaneous casters must simply have the spell in their list of known spells. To cast a spell, you must be able to speak (if the spell has a verbal component), gesture (if it has a somatic component) and manipulate the material components or focus (if any). If a spell has multiple versions, you choose which version to use and if you want to cast a heightened version of it. You must also designate your target(s) or the area to be affected by the spell. Finally, you must spend a spell slot according to the chosen spell's level.",
+          "sub_rules": []
+        },
+        {
+          "name": "Spell Save DC",
+          "description": "When a spell requires a saving throw, the spell's DC is equal to 10 + 1/2 your Caster Level + your relevant ability modifier (Int, Wis or Cha). The DC is the same, independently of the spell level.",
+          "sub_rules": []
+        },
+        {
+          "name": "Concentration",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "When Casting A Spell",
+              "description": "To cast a spell, you must concentrate. If something interrupts your concentration while you're casting, you must make a Concentration check. The more distracting the interruption, the higher the DC. If you fail the check, you lose the spell slot with no effect.\n\nTo make a Concentration check, roll 1d20 + your Caster Level + your Constitution modifier. You must beat the appropriate DC or lose the spell with no effect. A result of 1 on the dice is always a failure.",
+              "sub_rules": [
+                {
+                  "name": "Attacks of Opportunity",
+                  "description": "If you cast a spell, you provoke Attacks of Opportunity from threatening enemies, but remember that not every creature can take such an action. Spells that require only a free action to cast don't provoke Attacks of Opportunity. If you take damage from an Attack of Opportunity, you must succeed a Concentration check or lose the spell. If you are maintaining a spell, you will also have to make a Concentration check to keep that spell active.",
+                  "sub_rules": [
+                    {
+                      "name": "Casting Defensively",
+                      "description": "Casting a spell while on the defensive doesn't provoke Attacks of Opportunity. However, you must make a Concentration check with a DC equal to 15 + twice the spell level you are attempting to cast. Failure means that you lose the spell slot with no effect. Immediately before casting a spell defensively, you can spend an additional action to gain a +4 bonus on the check.",
+                      "sub_rules": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Situations Requiring a Check",
+              "description": null,
+              "sub_rules": [
+                {
+                  "name": "Entangled, Grappled or Pinned",
+                  "description": "Casting a spell while you have the entangled, grappled or pinned condition requires a Concentration check with a DC equal to 15 + the spell level you are attempting to cast. Pinned creatures can only cast spells that don't have somatic and material components.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Injury",
+                  "description": "If you take damage while trying to cast a spell, you must make a Concentration check with a DC equal to 10 + the spell level you are attempting to cast or 1/2 the damage taken + the spell level you are attempting to cast, whichever is higher. This is usually damage taken from an Attack of Opportunity or a contingent attack, such as a readied action. For a spell with a casting time that extends over 1 round, the interrupting event strikes during spellcasting if it comes between when you started casting and the time you complete the spell.\n\nIf you are taking continuous damage, such as acid from an acid arrow or by standing in a lake of lava, you must make a Concentration check with a DC equal to 5 + the spell level you are attempting to maintain or 1/2 the damage taken + the spell level you are attempting to maintain, whichever is higher.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Non Damaging Spell",
+                  "description": "Some spell effects might interfere or distract you while you are casting without doing any damage. If it's the case, a Concentration check is required. The DC is equal to the spell's saving throw DC. For a spell with no saving throw, use the spell's DC as if a save was allowed.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Vigorous Motion",
+                  "description": "If you are taking a bouncy ride in a wagon, on a small boat in rough water, below-decks in a storm-tossed ship or simply being jostled in a similar fashion, you must make a Concentration check with a DC equal to 10 + the spell level you are attempting to cast.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Violent Motion",
+                  "description": "If you are taking a very rough ride in a wagon, on a small boat in rapids or in a storm, on deck in a storm-tossed ship or being pitched roughly about in a similar fashion, you must make a Concentration check with a DC equal to 15 + the spell level you are attempting to cast. If the motion is extremely violent, such as that caused by an earthquake, the DC is equal to 20 + the level of the spell you're casting.",
+                  "sub_rules": []
+                },
+                {
+                  "name": "Violent Weather",
+                  "description": "You must make a Concentration check if you try to cast a spell in violent weather. If you are in a high wind carrying blinding rain or sleet, the DC is 5 + the level of the spell you're casting. If you are in wind-driven hail, dust or debris, the DC is 10 + the level of the spell you're casting. In either case, you lose the spell if you fail the Concentration check. If the weather is caused by a spell, use the rules as described in the spell's description.",
+                  "sub_rules": []
+                }
+              ],
+              "tables": [
+                {
+                  "name": "Concentration check DCs",
+                  "table": ">>Situation / Check DC\nCasting Defensively | \nCasting defensively | 15 + (2 x spell level)\n- with an extra action | 11 + (2 x spell level)\nCasting while being… | \nEntangled | 15 + spell level\nGrappled | 15 + spell level\nPinned | 15 + spell level\nCasting in unfavorable conditions | \nWind with rain or sleet | 5 + spell level\nWind with hail and debris | 10 + spell level\nWeather caused by spell | see spell\nInjuried while casting | \nInjury | 10 +SL or 1/2 damage + SL (whichever is higher)\nContinuous damage[1] | 5 + SL or 1/2 damage + SL (whichever is higher)\nNon-damaging spell | Spell save DC\nCasting while in motion | \nVigorous | 10 + spell level\nViolent | 15 + spell level\nExtremely violent | 20 + spell level\nFalling | 20 + spell level",
+                  "notes": [
+                    "[1] Only applies when maintaining a spell"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "When Maintaining a Spell",
+              "description": "Some spells require you to maintain concentration in order to keep their magic active. If a spell can be maintained, it is noted in its description under the spell's duration entry and specifies how long you can maintain it. Maintaining a spell is a free action, but if you lose concentration, the spell ends. You can choose to end concentration at any time as a free action. Maintaining a spell requires the same Concentration checks as when casting a spell, but you have a +4 bonus on the checks. The following situations automatically make you lose concentration:\n- If you cast another spell that must be maintained, unless you have the Dual Concentration feat\n- If you become unconscious or if you die\n\nThe GM might also decide that certain circumstances require you to succeed on a Concentration check with an appropriate DC to maintain a spell.",
+              "sub_rules": []
+            }
+          ]
+        },
+        {
+          "name": "Counterspells",
+          "description": "When a creature casts a spell, it is possible for others to try to interrupt it. They must have the counterspell feat and be in range of the target as it casts the spell (see Counterspell Action).",
+          "sub_rules": []
+        },
+        {
+          "name": "Special Spell Effects",
+          "description": null,
+          "sub_rules": [
+            {
+              "name": "Antimagic",
+              "description": "An antimagic field spell or effect cancels magic altogether and has the following powers and characteristics:\n- No supernatural ability, spell-like ability or spell works in an area of antimagic, but extraordinary abilities still work.\n- Antimagic doesn't dispel magic; it suppresses it. Once a magical effect is no longer affected by the antimagic, the magic returns. Spells that still have part of their duration left begin functioning again.\n- Spell areas that include both an antimagic area and a normal area, but are not centered in the antimagic area, still function in the normal area, but the spell is suppressed if its center is in the antimagic area.\n- Golems and other constructs, elementals, outsiders and undead, still function in an antimagic area (it suppresses their spellcasting and their supernatural and spell-like abilities normally).\n- Summoned or conjured creatures of any type, as well as incorporeal creatures, wink out if they enter the area of an antimagic effect. They reappear in the same spot once the field goes away.\n- Magic items with continuous effects don't function in the area of an antimagic effect, but their effects are not canceled (the content of a bag of holding is unavailable, but neither spill out nor disappear).\n- Two antimagic areas in the same place don't cancel each other out, nor do they stack.\n- Wall of force, prismatic wall and prismatic sphere are not affected by antimagic. Break enchantment and dispel magic spells don't dispel antimagic. Mage's disjunction has a 1% chance per caster level of destroying an antimagic field. If the antimagic field survives, no items within it are disjoined.",
+              "sub_rules": []
+            },
+            {
+              "name": "Attacks",
+              "description": "Some spell descriptions refer to attacking. All offensive combat actions, even those that don't damage opponents, are considered attacks. All spells that opponents resist with saving throws, that deal damage or that otherwise harm or hamper subjects are attacks. Spells that summon monsters or cure allies are not attacks because the spells themselves don't harm anyone.",
+              "sub_rules": []
+            },
+            {
+              "name": "Extradimensional Spaces",
+              "description": "A number of spells and magic items utilize extradimensional spaces, such as rope trick, a bag of holding, a handy haversack and a portable hole. These spells and magic items create a tiny pocket space that doesn't exist in any dimension. Such items don't function inside another extradimensional space. If placed inside such a space, they cease to function until removed from the extradimensional space. For example, if a bag of holding is brought into a rope trick, the contents of the bag of holding become inaccessible until the bag of holding is taken outside the rope trick. The only exception to this is when a bag of holding and a portable hole interact, forming a rift to the Astral Plane.",
+              "sub_rules": []
+            },
+            {
+              "name": "Combining Magic Effects",
+              "description": "Except in special cases, spells or magical effects usually work as described, no matter how many other spells or magical effects happen to be operating in the same area or on the same recipient. Whenever a spell has a specific effect on other spells, the spell description explains that effect. Several other general rules apply when spells or magical effects operate in the same place:",
+              "sub_rules": []
+            },
+            {
+              "name": "Stacking Effects",
+              "description": "Spells that provide bonuses or penalties on attack rolls, damage rolls, saving throws and other attributes usually don't stack with themselves. Two bonuses of the same type don't stack even if they come from different spells or from effects other than spells.\n\nSame Effects with Different Strengths: In cases when two or more identical spells are operating in the same area or on the same target, but at different strengths, only the one with the highest strength applies.\n\nSame Effect with Differing Results: The same spell can sometimes produce varying effects if applied to the same recipient more than once. Usually, the last spell in the series trumps the others. None of the previous spells are actually removed or dispelled, but their effects become irrelevant while the final spell in the series lasts.\n\nOne Effect Makes Another Irrelevant: Sometimes, one spell can render a later spell irrelevant. Both spells are still active, but one has rendered the other useless.\n\nMultiple Mental Control Effects: Sometimes magical effects that establish mental control render each other irrelevant, such as spells that remove the subject's ability to act. Mental controls that don't remove the recipient's ability to act usually don't interfere with each other. If a creature is under the mental control of two or more creatures, it tends to obey each to the best of its ability and to the extent of the control each effect allows. If the controlled creature receives conflicting orders simultaneously, the competing controllers must make opposed Charisma checks to determine which one the creature obeys.\n\nSpells with Opposite Effects: Spells with opposite effects apply normally, with all bonuses, penalties or changes accruing in the order that they apply. Some spells negate or counter each other. This is a special effect that is noted in a spell's description.",
+              "sub_rules": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

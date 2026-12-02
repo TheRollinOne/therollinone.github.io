@@ -67,7 +67,7 @@ function htmlFormatLine(line){
 // Multi-line text without tables: every line through htmlFormatLine.
 // Use for fields like Benefits / Normal / Special / Prerequisites.
 function htmlFormatText(text){
-  return (text || '').split('\n').map(htmlFormatLine).join('\n');
+  return (text || '').split('\n').map(htmlFormatLine).join('<br>');
 }
 
 // Builds a table from header cells and rows (arrays of cell strings).

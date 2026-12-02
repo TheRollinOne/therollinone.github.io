@@ -1,0 +1,2815 @@
+{
+  "name": "How Skills Work",
+  "description": "Skills represent some of the most basic and yet most fundamental abilities your character possesses. As your character gains new levels, it can gain new skills and significantly enhance existing ones. This section describes each skill, including common uses and typical modifiers. Characters can sometimes use skills for purposes other than those noted here, at the GM's discretion.",
+  "rules": [
+    {
+      "name": "Acquiring Skills",
+      "description": "Each level, your character gains a number of skill ranks dependent upon your class plus your Intelligence modifier (humans gain 1 additional skill rank per class level). Investing a rank in a skill represents a measure of training in that skill. You can never have more ranks in a skill than your total number of Hit Dice.",
+      "sub_rules": [
+        {
+          "name": "Class Skills",
+          "description": "Each class has a number of favored skills, called class skills. It is easier for your character to become more proficient in these skills, as they represent part of his professional training and constant practice. You gain a +3 bonus on all class skills that you put ranks into. If you have more than one class and both grant you a class skill bonus, these bonuses don't stack. If you select a level in a new class, all of its class skills are automatically added to your list of class skills and you gain a +3 bonus on these skills if you already have ranks in them.",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Skill Checks",
+      "description": "When your character uses a skill, he is not guaranteed success. In order to determine success, whenever you attempt to use a skill, you must make a skill check. When you make a skill check, you roll 1d20 and then add your ranks and the appropriate ability score modifier to the result of this check. You also add +3 if the skill is a class skill and you have at least one rank in it. Skills can be further modified by a wide variety of sources like your race, class ability, equipment, spell effects, magic items and so on. If you are not trained in the skill (and if the skill may be used untrained), you may still attempt the skill.\n\nIf the result of your skill check is equal to or greater than the difficulty class (DC) of the task you are attempting to accomplish, you succeed. If it is less than the DC, you fail. Some tasks have varying levels of success and failure depending on how much your check is above or below the required DC. Some skill checks are opposed by the target's skill check. When making an opposed skill check, the attempt is successful if your check result exceeds the result of the target.",
+      "sub_rules": []
+    },
+    {
+      "name": "Take 10 and Take 20",
+      "description": "A skill check represents an attempt to accomplish some goal, usually while under some sort of time pressure or distraction. Sometimes, a character can use a skill under favorable conditions, increasing the odds of success.",
+      "sub_rules": [
+        {
+          "name": "Taking 10",
+          "description": "When your character is not in immediate danger or distracted, you may choose to take 10. Instead of rolling 1d20 for the skill check, calculate your result as if you had rolled a 10. For many routine tasks, taking 10 makes them automatically successful. Distractions or threats (such as combat) make it impossible for a character to take 10. In most cases, taking 10 is purely a safety measure, you know or expect that an average roll will succeed but fear that a poor roll might fail. Taking 10 is especially useful in situations where a particularly high roll wouldn't help.",
+          "sub_rules": []
+        },
+        {
+          "name": "Taking 20",
+          "description": "When you have plenty of time, you are faced with no threats or distractions and the skill being attempted carries no penalties for failure, you can take 20. In other words, if you a d20 roll enough times, eventually you will get a 20. Instead of rolling 1d20 for the skill check, just calculate your result as if you had rolled a 20.\n\nTaking 20 means you are trying until you get it right and it assumes that you fail many times before succeeding. Taking 20 takes 20 times as long as making a single check would take (usually 2 minutes for a skill that takes 1 round or less to perform).\n\nSince taking 20 assumes that your character will fail many times before succeeding, your character would automatically incur any penalties for failure before he or he could complete the task (hence why it is generally not allowed with skills that carry such penalties). Common \"take 20\" skills include Disable Device (when used to open locks), Escape Artist and Perception (to find traps).",
+          "sub_rules": []
+        }
+      ]
+    },
+    {
+      "name": "Critical Failure",
+      "description": "Rolling a 1 on a skill check is an automatic critical failure. This can take many forms, you break your thieves' tools while trying to unlock a door, your rope has a weakness and snaps as you are climbing a cliff or you slip on a patch of ice while balancing on a ledge. The circumstances should be described by the GM according to the situation and incur a minor to a major setback at his discretion.",
+      "sub_rules": []
+    },
+    {
+      "name": "Passive Skill Checks",
+      "description": "A passive check is a special kind of skill check that doesn't involve any die roll. Such a check can represent the average result for a task done repeatedly, such as searching for secret doors over and over again or can be used when the GM wants to secretly determine whether your character succeed at something without rolling dice, such as noticing a hidden monster. Your character's Passive Skill Check equals 10 + your skill modifier + all other modifiers that apply to the check, the same as if you would Take 10 on a roll. If you have Advantage on that check, you gain a +5 bonus and a -5 if you have Disadvantage.",
+      "sub_rules": []
+    },
+    {
+      "name": "Aid Another",
+      "description": "The DC to aid another is equal to 10 + your Character Level. If you succeed, the creature you helped gains +2 Conviction on its next check to perform the task you provided aid for before the beginning of your next turn. On a critical failure, the creature suffers -4 Conviction on its roll instead. A maximum of one character can help on a single check. In some circumstances it might be impossible to convey help, at the GM's discretion.",
+      "sub_rules": []
+    }
+  ],
+  "tables": [
+    {
+      "name": "Skill Summary",
+      "table": ">>Skill / Ability Score / Use Untrained / Skill Uses\nAcrobatics | Dex | Yes | Balance, reduce fall damage, squeeze, tumble through\nAthletics | Str | Yes | Climb, jump, swim\nCraft/Profession | Int | No | Making something (masterwork, alchemical, poison, etc.), earn a living\nDeception | Cha | Yes | Convey secret message, deceive or lie, disguise, feign harmlessness, feint\nDiplomacy | Cha | Yes | Gather information, etiquette, influence attitude, make request\nDisable Device | Dex | No | Arm/disarm explosive, disarm trap or device, open lock, sabotage\nFly | Dex | Yes | Avoid falling after being attacked or collision, negate falling damage\nIntimidate | Cha | Yes | Coerce, demoralize, influence attitude\nInvestigate | Int | Yes | Research information, find hidden contraption\nLinguistics | Int | No | Learn a language, create or detect a forgery, decipher script\nMedicine | Wis | Yes | Identify harmful effects, provide first aid, treat disease/poison/wounds\nPerception | Wis | Yes | Notice someone or something\nPerform | Cha | Yes | Earn money as a performer\nRide | Dex | Yes | Use special mounted actions (guide with knees, cover, soft fall, leap, etc.)\nSense Motive | Wis | Yes | Hunch, sense enchantment, discern secret message\nSleight of Hand | Dex | No | Draw hidden weapon, entertain, hide object, palm weapon, tie up someone\nSpellcraft | Int | No | Craft magic items, identify spells being cast, learn/prepare spell from spellbook\nStealth | Dex | Yes | Hide, hide behind creatures, sniping,\nSurvival | Wis | Yes | Avoid getting lost/natural hazards, follow tracks, survive in the wilderness\nUse Magic Device | Cha | No | Activate magic item, cause mishap, read spell, emulate characteristics\nKnowledges |  |  | - Monster lore, recall knowledge -\nArcana | Int | No | Identify auras using detect magic, spell effects in place, magical creatures\nCulture | Int | No | Know details about customs, laws, rumors, traditions, local personalities\nDungeoneering | Int | No | Identify mineral, stone, metal, underground hazards and creatures\nEngineering | Int | No | Identify technological object and creatures\nNature | Wis | No | Handle animal (push an animal, teach an animal a trick, rear a wild animal)\nPlanes | Int | No | Identify a plane name, planar origins and outsiders\nReligion | Wis | No | Know common mythology tenets, recognize common and obscure deities\nTactics | Int | No | Recognize military strategies and tactics, mass combat\nUnderworld | Int | No | Appraise the value of items, illicit activities and organizations",
+      "notes": [
+        "*Armor Check Penalty: All skills based on Strength or Dexterity suffer from armor check penalty."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "Acrobatics",
+      "parent_skill": null,
+      "ability_score": "Dex",
+      "trained_only": false,
+      "armor_check_penalty": true,
+      "short_description": "Balance, reduce fall damage, squeeze, tumble through",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [
+        {
+          "name": "Environmental DC Modifiers",
+          "table": ">>Environmental Modifiers / DC Modifier\nObstructed, Slightly (gravel, sand) | +2\nObstructed, Severely (cavern, rubble) | +5\nSlippery, Slightly (wet) | +2\nSlippery, Severely (icy) | +5\nSloped, Slightly (< 45°) | +2\nSloped, Severely (> 45°) | +5\nUnsteady, Slightly (boat in rough water) | +2\nUnsteady, Moderately (boat in a storm) | +5\nUnsteady, Severely (earthquake) | +10\nMove at full speed on narrow or uneven surfaces | +5",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Balance",
+          "description": "You can use Acrobatics to move across a narrow surface, a slippery surface or uneven ground. A successful check allows you to move at half Speed across such surfaces, one check is required per action. Use the following table to determine the base\n\nDC, which is then modified by the Acrobatics skill modifiers noted above. While you are using Acrobatics in this way, you are considered Flat-Footed. If you take damage while using Acrobatics, you must immediately make another Acrobatics check at the same DC to avoid falling or being knocked prone.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Balance DCs",
+              "table": ">>Surface Width / Base DC\nGreater than 3 feet wide | 0*\n1 to 3 feet wide | 5*\n7 to 11 inches wide | 10\n2 - 6 inches wide | 15\nLess than 2 inches wide | 20",
+              "notes": [
+                "* No check is needed to move across these surfaces unless the modifiers increase the DC to 10 or higher."
+              ]
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Reduce Falling Damage",
+          "description": "When you deliberately fall any distance, even as a result of a missed jump, a DC 15 Acrobatics skill check allows you to ignore the first 10 feet fallen, although you still end up prone if you take damage from the fall.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Move Through Tight Spaces",
+          "description": "When you try to get through a space where your body can fit with great difficulties, you may need to make multiple checks depending on how long the space to traverse is. You can't get through if your head doesn't fit through.\n\nWhile squeezing, you can't attack or cast spells with a somatic or material component. You are Flat-Footed. In addition, you suffer a -4 penalty to your AC and on your Reflex saving throws.",
+          "action": "Squeezing through a tight space takes at least 1 minute, depending on how long the space is.",
+          "retry": "Yes. You can make another check after a failed check if you're squeezing your way through a tight space, making multiple checks. If the situation permits, you can make additional checks or even take 20, as long as you're not being actively opposed.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Squeezing DCs",
+              "table": ">>Description of the Space / Acrobatics DC\nYour shoulders fit moving sideways | 20\nYour shoulders fit but you must crawl | 25\nYour head fits but your shoulders don't | 30",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Tumble Through",
+          "description": "You can move through a threatened square without provoking an Attack of Opportunity from an enemy by using Acrobatics. Movement in the enemy's threatened range cost 10 feet of movement per 5 feet. You can move at full Speed by increasing the DC of the check by 10. You can't use Acrobatics to move past foes if your Speed is reduced due to carrying a medium or heavy load. If you attempt to move through an enemy's space and fail the check, you lose the Move action and provoke an Attack of Opportunity.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Tumble Through DCs",
+              "table": ">>Move Through... / Base Acrobatics DC*\nA threatened area | Opponent's CMD\nAn enemy's space | 5 + Opponent's CMD",
+              "notes": [
+                "* This DC increases by +2 for each additional opponent avoided in the same Move action."
+              ]
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Combat Actions",
+          "description": "While in combat, you can also use the Escape action and perform Combat Maneuvers associated with Acrobatics.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Athletics",
+      "parent_skill": null,
+      "ability_score": "Str",
+      "trained_only": false,
+      "armor_check_penalty": true,
+      "short_description": "Climb, jump, swim",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [
+        {
+          "name": "Environmental DC Modifiers",
+          "table": ">>Environmental Modifiers / DC Modifier\nObstructed, Slightly (gravel, sand) | +2\nObstructed, Severely (cavern, rubble) | +5\nSlippery, Slightly (wet) | +2\nSlippery, Severely (icy) | +5\nSloped, Slightly (< 45°) | +2\nSloped, Severely (> 45°) | +5\nUnsteady, Slightly (boat in rough water) | +2\nUnsteady, Moderately (boat in a storm) | +5\nUnsteady, Severely (earthquake) | +10\nMove at full speed on narrow or uneven surfaces (doesnt' apply to jump) | +5",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Climb",
+          "description": "You can advance up, down or across a slope, wall or other steep incline and even across a ceiling, provided it has handholds. You need both hands free to climb, but you may cling to a wall with one hand while you cast a spell or take some other action requiring only one hand. While climbing, you can't move to avoid a blow, so you are Flat-Footed. You also can't use a shield while climbing. Anytime you take damage while climbing, make an Athletics check against the DC of the slope or wall. Failure means you fall from your current height and sustain the appropriate falling damage.",
+          "action": "Climbing is part of movement, so it's generally part of a Move action and may be combined with other types of movement.",
+          "retry": null,
+          "check": "Each Move action that includes any climbing requires a separate Athletics check. The DC of the check depends on the conditions of the climb.",
+          "success": "If you succeed, you can move at one-quarter your Speed.",
+          "failure": "If you fail the check by 4 or less means that you make no progress and one that fails by 5 or more means that you fall from whatever height you have already attained.",
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [
+            {
+              "name": "Rope",
+              "description": "You can use a rope to haul a character upward or lower a character through sheer strength. You can lift double your maximum load in this manner."
+            },
+            {
+              "name": "Climb Speed",
+              "description": "A creature with a climb speed has a +8 bonus on all Athletics checks to climb. The creature must make an Athletics check to climb any wall or slope with a DC higher than 0, but it can always choose to take 10. If a creature with a climb speed chooses an accelerated climb, it moves at double its climb speed and makes a single Athletics check at a -5 penalty. Such a creature is not Flat-Footed while climbing and opponents get no special bonus to their attacks against it. It can't, however, use the run while climbing."
+            }
+          ],
+          "tables": [
+            {
+              "name": "Climb DCs",
+              "table": ">>DC / Example Surface or Activity\n0 | A slope too steep to walk up or a knotted rope with a wall to brace against\n5 | A rope with a wall to brace against or a knotted rope or a rope affected by the rope trick spell\n10 | A surface with ledges to hold on to and stand on, such as a very rough wall or a ship's rigging\n15 | Any surface with adequate handholds and footholds (natural or artificial), such as a very rough natural rock surface or a tree or an unknotted rope or pulling yourself up when dangling by your hands\n20 | An uneven surface with some narrow handholds and footholds, such as a typical wall in a dungeon\n21 | A typical building upper-story wall\n25 | A typical building lower-story wall\n25 | A rough surface, such as a natural rock wall or a brick wall\n30 | An overhang or ceiling with handholds but no footholds or a typical city wall\n— | A perfectly smooth, flat, vertical (or inverted) surface can't be climbed",
+              "notes": []
+            },
+            {
+              "name": "Climb DC Modifiers by Surface or Activity",
+              "table": ">>DC Modifier / Example Surface or Activity\n-10 | Climbing a chimney (artificial or natural) or other location where you can brace against two opposite walls\n-5 | Climbing a corner where you can brace against perpendicular walls\n+5 | Surface is slippery",
+              "notes": [
+                "* These modifiers are cumulative; use each of them that applies to the situation."
+              ]
+            }
+          ],
+          "sub_uses": [
+            {
+              "name": "Accelerated Climbing",
+              "description": "By accepting a -5 penalty, you can move half your Speed while climbing (instead of one-quarter your Speed).",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Catch Yourself When Falling",
+              "description": "It's practically impossible to catch yourself on a wall while falling. Make an Athletics check (DC = wall's DC + 20) to do so. It's much easier to catch yourself on a slope (DC = slope's DC + 10).",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Catch a Falling Character While Climbing",
+              "description": "Once per round, if someone climbing above or adjacent to you falls, you can attempt to catch the falling character as a free action, if he is within your reach. Doing so requires a successful melee touch attack against the falling character. The attack can be made against the Flat-Footed AC if the falling character is not defending himself. If you hit, you must immediately attempt an Athletics check (DC = wall's DC + 10). Success indicates that you catch the falling character, but his total weight, including equipment, can't exceed your heavy load limit or you automatically fall. If you fail your Athletics check by 4 or less, you fail to stop the character's fall but don't lose your grip on the wall. If you fail by 5 or more, you fail to stop the character's fall and begin falling as well.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Jump",
+          "description": "If you fail this check by 4 or less, you can attempt a Grab an Edge action as a free action to grab hold of the other side after having missed the jump. You must succeed at a Reflex save, usually at the Athletics DC. If you fail by 5 or more, you fail to make the jump and fall (or land prone, in the case of a vertical jump). No jump can allow you to move more than your speed in a single action. This DC might be increased or decreased due to the situation, as determined by the GM.",
+          "action": "You can make an Athletics check to jump with a running start of at least 10 feet as 2 actions. If you attempt to jump more than 1 square away from the direction of your running start, you automatically fail your check. You can also jump without a running start as 1 action but, the DC is doubled.",
+          "retry": null,
+          "check": "You can use the Athletics skill to make high or long jumps over great distances.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [
+            {
+              "name": "General",
+              "description": "Creatures with a speed above 30 feet receive a +4 bonus on Athletics checks made to jump for every 10 feet of their speed above 30 feet. Creatures with a speed below 30 feet receive a -4 penalty on Athletics checks made to jump for every 10 feet of their speed below 30 feet."
+            }
+          ],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "High Jump",
+              "description": "You attempt an Athletics check to make a vertical jump. The DC of the Athletics check is equal to four times the height to be reached plus the distance in feet you're attempting to move horizontally during your jump (so you'd need to succeed a DC 30 check to jump 5 feet high and 10 feet long).",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Long Jump",
+              "description": "You attempt an Athletics check to make a horizontal jump. The DC of the Athletics check is equal to the total distance in feet you're attempting to move during your jump (so you'd need to succeed at a DC 20 check to jump 20 feet).\n\nYou land in the space passed the distance you jumped. Meaning you end up 3 squares away from your starting position, you clear 10 feet, with a 10-foot jump.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Swim",
+          "description": "If you are underwater, either because you failed an Athletics check or because you are swimming underwater intentionally, you must hold your breath. You can hold your breath for a number of rounds equal to twice your Constitution score, but only if you do nothing other than take Move actions or free actions. If you take any other action, such as making an attack or casting a spell, the remainder of the duration for which you can hold your breath is reduced by 1 round. (Effectively, a character in combat can hold his breath only half as long as normal.) After that period of time, you must make a DC 10 Constitution check every round to continue holding your breath. Each round, the DC for that check increases by 1. If you fail the Constitution check, you begin to drown. The DC for the Athletics check depends on the state of the water, as given on the table below.\n\nEach hour that you swim, you must make a DC 20 Athletics check or take 1d6 points of nonlethal damage from fatigue.",
+          "action": "If you begin your round in the water, make an Athletics check. Success means you may swim at up to half your speed for each Move action you spend. If you fail by 4 or less, you make no progress and lose 1 action. If you fail by 5 or more, you lose 2 actions as you go underwater.",
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [
+            {
+              "name": "Swim Speed",
+              "description": "A creature with a swim speed can move through water at its indicated swim speed without making Athletics checks. It gains a +8 bonus on any Athletics checks to swim. The creature can always choose to take 10 on an Athletics check, even if distracted or endangered when swimming. Such a creature can use the run action while swimming, provided that it swims in a straight line."
+            }
+          ],
+          "tables": [
+            {
+              "name": "Swim DCs",
+              "table": ">>Water / Swim DC\nCalm water | 10\nRough water | 15\nStormy water* | 20*",
+              "notes": [
+                "* You can't take 10 in stormy water, even if you are not otherwise being threatened or distracted."
+              ]
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Combat Actions",
+          "description": "While in combat, you can also use the Escape action and perform Combat Maneuvers associated with Athletics.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Craft",
+      "parent_skill": null,
+      "ability_score": "Int",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Making something (masterwork, alchemical, poison, etc.)",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Making Something",
+          "description": "The basic function of the Craft skill is to allow you to make an item of the appropriate type. The DC depends on the complexity of the item to be created. The DC, your check result and the price of the item determine how long it takes to make a particular item. The item's finished price also determines the cost of raw materials.\n\nTo determine how much time and money it takes to make an item, follow these steps.\n1. Find the item's price in silver pieces (1 gp = 10 sp).\n2. Find the item's DC from Table: Craft Skills.\n3. Pay 1/3 of the item's price for the raw material cost.\n4. Make an appropriate Craft check representing one week's worth of work. If the check succeeds, multiply your check result by the DC. If the result x the DC equals the price of the item in sp, then you have completed the item. (If the result x the DC equals double or triple the price of the item in silver pieces, then you've completed the task in one-half or one-third of the time. Other multiples of the DC reduce the time in the same manner.) If the result x the DC doesn't equal the price, then it represents the progress you've made this week. Record the result and make a new Craft check for the next week. Each week, you make more progress until your total reaches the price of the item in silver pieces.\n\nProgress by the Day: You can make checks by the day instead of by the week if desired. In this case your progress (check result x DC) should be divided by the number of days in a week.",
+          "action": "Craft checks are made by the day or week.",
+          "retry": "Yes, but each time you miss by 5 or more, you ruin half the raw materials and have to pay half the original raw material cost again.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [
+            {
+              "name": "Tools",
+              "description": "All crafts require artisan's tools to give the best chance of success. If improvised tools are used, the check is made with a -2 penalty. On the other hand, masterwork artisan's tools provide a +2 item bonus on the check."
+            },
+            {
+              "name": "Accelerated Crafting",
+              "description": "You may voluntarily add +10 to the indicated DC to craft an item. This allows you to create the item more quickly (since you'll be multiplying this higher DC by your Craft check result to determine progress). You must decide whether to increase the DC before you make each weekly or daily check."
+            }
+          ],
+          "tables": [
+            {
+              "name": "Craft Skills",
+              "table": ">>Item / Craft Skill / Craft DC\nAcid | Alchemy | 15\nAlchemist's fire, smokestick or tindertwig | Alchemy | 20\nAntitoxin, sunrod, tanglefoot bag or thunderstone | Alchemy | 25\nArmor or shield | Armor | 10 + AC bonus\nLongbow, shortbow or arrows | Bows | 12\nComposite longbow or composite shortbow | Bows | 15\nComposite longbow or composite shortbow with high strength rating | Bows | 15 + (2 x rating)\nOne-handed firearm | Firearms | 20\nTwo-handed firearm | Firearms | 20\nSiege firearm, heavy | Firearms | 30\nSiege firearm, light | Firearms | 35\nRanged siege engine, heavy | Siege Engines | 20\nRanged siege engine, medium | Siege Engines | 25\nRanged siege engine, light | Siege Engines | 30\nCrossbow or bolts | Weapons | 15\nSimple melee or thrown weapon | Weapons | 12\nMartial melee or thrown weapon | Weapons | 15\nExotic melee or thrown weapon | Weapons | 18\nMechanical trap | Traps | Varies\nVery simple item (wooden spoon) | Varies | 5\nTypical item (iron pot) | Varies | 10\nHigh-quality item (bell) | Varies | 15\nComplex or superior item (lock) | Varies | 20",
+              "notes": []
+            }
+          ],
+          "sub_uses": [
+            {
+              "name": "Create Masterwork Item",
+              "description": "You can make a masterwork item: a weapon, suit of armor, shield or tool that conveys a bonus on its use through its exceptional craftsmanship. To create a masterwork item, you create the masterwork component as if it were a separate item in addition to the standard item. The masterwork component has its own price (300 gp for a weapon or 150 gp for a suit of armor or a shield, see Equipment for the price of other masterwork tools) and a Craft DC of 20. Once both the standard component and the masterwork component are completed, the masterwork item is finished. The cost you pay for the masterwork component is one-third of the given amount, just as it is for the cost in raw materials.",
+              "action": "Craft checks are made by the day or week.",
+              "retry": "Yes, but each time you miss by 5 or more, you ruin half the raw materials and have to pay half the original raw material cost again.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Repair Item",
+              "description": "You can repair an item by making checks against the same DC that it took to make the item in the first place. The cost of repairing an item is one-fifth of the item's price.",
+              "action": "Craft checks are made by the day or week.",
+              "retry": "Yes, but each time you miss by 5 or more, you ruin half the raw materials and have to pay half the original raw material cost again.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Craft Alchemical Item",
+              "description": "To make an item using Craft (alchemy), you must have alchemical equipment. If you are working in a city, you can buy what you need as part of the raw materials cost to make the item, but alchemical equipment is difficult or impossible to come by in some places. Purchasing and maintaining an alchemist's lab grants +2 Conviction on Craft (alchemy) checks because you have the perfect tools for the job, but it doesn't affect the cost of any items made using the skill.",
+              "action": "Craft check is made at the end of the process.",
+              "retry": "Yes, but each time you miss by 5 or more, you ruin half the raw materials and have to pay half the original raw material cost again.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": [
+                {
+                  "name": "Make Poison",
+                  "description": "You can make poison with the Craft (alchemy) skill. The DC to make a poison is equal to its Fortitude save DC. Rolling a natural 1 on a Craft skill check while making a poison exposes you to the poison. This doesn't consume the poison. If you have the poison use class feature, you don't risk accidentally poisoning yourself when applying poison. Supplies required are usually half of the base price in gp unless they are very exotic or rare.\n\nCreating a poison requires 8 hours of work per 100 gp in the poison's base price (or fraction thereof), with a minimum of at least 8 hours. You must spend the gold at the beginning of the crafting process. This process can be accelerated to 4 hours of work per 100 gp in the item's base price (or fraction thereof) by increasing the DC to create the item by 5.\n\nYou can work for up to 8 hours each day. You can't rush the process by working longer each day, but the days need not be consecutive and you can use the rest of his time as you see fit. If you are out adventuring, you can devote 4 hours each day to item creation, although you net only 2 hours' worth of work. This time is not spent in one continuous period, but rather during lunch, morning preparation and during watches at night. If time is dedicated to creation, it must be spent in uninterrupted 4-hour blocks. This work is generally done in a controlled environment, where distractions are at a minimum, such as a laboratory or shrine. Work that is performed in a distracting or dangerous environment reward only half the amount of progress (just as if you were adventuring).",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                },
+                {
+                  "name": "Make Antivenom",
+                  "description": "While antitoxin presents a generalized protection from poison, more specialized antivenoms can provide even greater protection against specific poisons. Creating a dose of antivenom requires a dose of the specific poison that the antivenom is designed to protect against.\n\nAntivenom Effects: A single dose of antivenom automatically neutralizes the first exposure of the specific poison it is made to combat and provides a +8 alchemical bonus on saving throws against additional exposure to that specific poison; this bonus decreases by 1 every hour, until the effect ends after 8 hours.\n\nCrafting Antivenom: To create a dose of antivenom, a living creature must first be exposed to a half dose of the poison in question. The creature suffers the poison's effects normally, except the saving throw DC to resist the poison is reduced by 2. In order to be able to produce antivenom, the creature must succeed at the necessary saving throws to be cured of the poison. If the poison's duration expires without the creature being cured, no antivenom can be harvested.\n\nOnce the creature has resisted the poison's effects, a viable sample of the creature's blood can be extracted with a successful DC 20 Craft (alchemy) or Medicine check. This blood must then be refined to extract the natural antibodies that combat the poison in a process that takes 1 hour and requires a successful Craft (alchemy) check (DC = 5 + the poison's saving throw DC). Success yields 1 dose of antivenom.\n\nAntivenom can also be harvested in the same fashion from a creature that has been afflicted by a full dose of poison, rather than a creature deliberately given a half dose for this purpose. Regardless of how much poison the creature is exposed to, the antibodies in its system can be harvested only for 24 hours after it has recovered from the poison.\n\nPurchasing Antivenom: Antivenom is not particularly expensive, but because it is highly specialized, it can be difficult to find. A dose of antivenom has a market price equal to half the market price of a dose of the poison in question, but it is treated as though its price were five times the market price of the poison for the purposes of determining its availability in any given settlement. Alternatively, if 1 or more doses of the poison in question can be provided, most alchemists will supply as much antivenom as they can produce from the doses for a fee of 10% of the market price of the poison.",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                },
+                {
+                  "name": "Harvest Poison",
+                  "description": "While some think of poison as an assassin's tool, the herbalists and naturalists of the world know that poison carries in it no more inherent evil than fire or water. Indeed, in the wildlands of the world, harvesting poison to give a hunter an edge or to aid in the production of antivenom is a time-honored practice.\n\nWhile Craft (alchemy) is necessary to brew long-lasting poisons, there are many natural sources of poison in the world and poison crafters who wish to avoid the expense of purchasing raw ingredients may seek to harvest poison from natural sources instead. The following section presents rules for harvesting poisons from the wild.\n\nUnless a dose of harvested poison is preserved (see Preserving Harvested Poison), it remains potent for 24 hours after it is harvested.\n\nHarvesting from Dead Creatures: Once a venomous creature is slain, its venom sacs can be removed, allowing 1 or more doses of its venom to be harvested for later use. In order to harvest venom, the creature must have been dead for less than 24 hours. Every hour the source creature has been dead reduces the lifespan of the harvested poison by an hour. Removing venom sacs is a messy and time-consuming process, requiring 10 minutes of work, access to surgical tools and a container to store the venom in. If proper surgical tools are not available, a dagger or other light slashing weapon can be used, although this imposes a -2 penalty on checks to harvest the venom. The harvester must succeed at a Survival check (DC = 15 + the dead creature's CR) in order to successfully harvest poison. On a success, the harvester acquires a single dose of the creature's venom, plus 1 additional dose for every 5 by which the result of this check exceeded the DC (to a maximum number of doses equal to the creature's Constitution modifier, minimum 1). Failing the check causes all of the venom to be lost. Failure by 5 or more exposes the harvester to 1d3 doses of the creature's venom unless he has the poison use class feature.\n\nHarvesting Poison from Hazards: Some hazards, such as poison oak and spider vines, feature poisons that can be harvested by those who know how to do so. This process requires 1 hour and an alchemist's lab or alchemy crafting kit. If the harvester succeeds at a Survival check (DC = 15 + the hazard's CR), he collects 1 dose of poison. Harvesting poison from a hazard in this way requires getting close enough to it to touch it, which may expose the harvester to the hazard's effects.\n\nMilking Venom: Venom can be harvested from a living creature without harming the creature, although the process is dangerous unless the creature has been trained for that specific purpose. For most venomous creatures, this involves stretching a thin canvas over a jar or vial and then coaxing the creature to bite into the canvas before massaging its venom glands, causing the venom to drip from its fangs into the container. Similar methods are used for creatures that deliver venom in other ways, such as with a stinger.\n\nMilking a single dose of poison from a creature takes 10 minutes of work and requires a successful Knowledge (nature) check (DC = 10 + the donor's Hit Dice + the donor's Wisdom modifier). Failure by less than 5 indicates that the venom is not collected, but the handler suffers no other ill effect. Failure by 5 or more indicates that the creature bites, stings or otherwise injects the handler with its venom. It automatically hits the handler with one of its natural attacks that delivers its poison and it applies the effects of the attack normally. The creature might continue to attack the handler after doing so, possibly initiating combat. Milking venom from a cooperative intelligent creature doesn't require a Knowledge (nature) check but presents a 5% chance of exposure to the venom.\n\nA creature can produce a number of doses of venom in this way each day equal to its Constitution modifier (minimum 1). A creature that is milked of venom this many times in one day (whether or not the attempts are successful) loses its poison special ability until the next time it rests.\n\nPreserving Harvested Poison: Poison harvested from a creature or hazard remains potent for 24 hours. If a character wishes to preserve harvested poison for a longer period, he must treat it alchemically, as if crafting the poison with Craft (alchemy) but using the poison dose as the raw ingredients normally needed to brew a dose of the poison and thus avoiding the gp cost to craft the poison.",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                }
+              ]
+            },
+            {
+              "name": "Craft Technological Items",
+              "description": "If you wish to construct or repair technological items you must use Craft (technological) in conjunction with technological item crafting feats. Without the Technologist feat, you can still use Craft (technological) to craft less advanced forms of technology such as gears, hinges and pulleys. NPCs with the means of crafting technological items are extremely rare and it is not assumed that PCs have access to such resources.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": [
+                {
+                  "name": "Required Locations",
+                  "description": "To craft technological items, you must have access to special installations otherwise you are unable to do so.\n- Cybernetics Lab: used to craft cybernetic equipment and devices that interface directly with a living creature's biology\n- Graviton Lab: used to craft items that utilize graviton technology, such as gravity rifles, force fields and magboots\n- Medical Lab: used to craft medical items like trauma packs and medlances and pharmaceuticals.\n- Military Lab: used to craft weapons that don't require more specialized laboratories\n- Nanotech Lab: used to craft devices that utilize nanotechnology, such as id rifles and k-lances\n- Production Lab: used to craft objects that don't require more specialized laboratories",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deception",
+      "parent_skill": null,
+      "ability_score": "Cha",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Convey secret message, deceive or lie, disguise, feign harmlessness, feint",
+      "description": "Deception is usually an opposed skill check against your opponent's Sense Motive skill.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Convey Secret Message",
+          "description": "You can use Deception to pass hidden messages to another character without others understanding your true meaning. The DC of this check is 15 for simple messages and 20 for complex messages. If you are successful, the target automatically understands you, assuming you are speaking in a language that it understands. If your check fails by 5 or more, you deliver the wrong message. Other creatures that hear the message can decipher the message by succeeding at an opposed Sense Motive check against your Deception result.",
+          "action": "Delivering a secret message generally takes twice as long as the message would otherwise take to relay.",
+          "retry": "Yes. Secret messages can be relayed again if the first attempt fails.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Create a Diversion to Hide",
+          "description": "You can use Deception in order to use Stealth while people are aware of you. A successful Deception check opposed by the target's Perception can give you the momentary diversion you need to attempt a Stealth check to Hide even while people know you are there. You still need to have cover or concealment though.",
+          "action": "Creating a diversion in combat requires 1 action.",
+          "retry": "Yes.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Deceive or Lie",
+          "description": "If you use Deception to fool someone, with a successful check you convince your opponent that what you are saying is true. Deception checks are modified depending upon the believability of the lie. The following modifiers are applied to the roll of the creature attempting to tell the lie. Note that some lies are so improbable that it is impossible to convince anyone that they are true (subject to GM discretion).",
+          "action": null,
+          "retry": "If you fail to deceive or lie to someone, you can retry once, but suffer -5 Conviction on your second attempt. Retrying might also be impossible, at the GM discretion.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Lying Modifiers",
+              "table": ">>Circumstances / Bluff Modifier\nThe target wants to believe you | +5\nThe lie is believable | 0\nThe lie is unlikely | -5\nThe lie is far-fetched | -10\nThe lie is impossible | -20\nThe target is drunk or impaired | +5\nYou possess convincing proof | up to +10",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Disguise",
+          "description": "You are skilled at changing your appearance.\n\nYou get only one Disguise check per use of the skill, even if several people are making Perception checks against it. The Disguise check is made secretly, so that you can't be sure how good the result is.\n\nThe effectiveness of your disguise depends in part on how much you're attempting to change your appearance.\n\nDisguise DCs and Modifiers If you are impersonating a particular individual, those who know what that person looks like get a bonus on their Perception checks according to the table below. Furthermore, they are automatically considered to be suspicious of you, so opposed checks are always called for.\n\nUsually, an individual makes a Perception check to see through your disguise immediately upon meeting you and every hour thereafter. If you casually meet many different creatures, each for a short time, check once per day or hour, using an average Perception modifier for the group.",
+          "action": "Creating a disguise requires 1d3 x 10 minutes of work. Using magic, such as the disguise self spell, reduces this action to the time required to cast the spell or trigger the effect.",
+          "retry": "Yes. You may try to redo a failed disguise, but once others know that a disguise was attempted, they'll be more suspicious.",
+          "check": "Your Disguise check result determines how good the disguise is and it is opposed by others' Perception check results. If you don't draw any attention to yourself, others don't get to make Perception checks. If you come to the attention of people who are suspicious, such as a guard who is watching commoners walking through a city gate, it can be assumed that such observers are taking 10 on their Perception checks.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Disguise Modifiers",
+              "table": ">>Disguise / Disguise Check Modifier\nMinor details only | +5\nDisguised as different gender* | -2\nDisguised as different race* | -2\nDisguised as different age category* | -2**\nDisguised as different size category* | -10",
+              "notes": [
+                "* These modifiers are cumulative; use any that apply.",
+                "** Per step of difference between your actual age category and your disguised age category. The steps are: young, adulthood, middle age, old and venerable."
+              ]
+            },
+            {
+              "name": "Modifiers Based on Familiarity",
+              "table": ">>Familiarity / Viewer's Perception Check Bonus\nRecognizes on sight | +4\nFriends or associates | +6\nClose friends | +8\nIntimate | +10",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Feign Harmlessness",
+          "description": "It's often useful to attempt to convince your enemies you are no threat to them.",
+          "action": "Taking steps to appear harmless requires 3 actions, though a GM may require more involved Deception attempts to take longer.",
+          "retry": "You can attempt to feign harmlessness to the same target again, but each previous failed check increases the DC to convince your target by 5. This increase resets after 1 hour have passed.",
+          "check": "You attempt to convince your target you are harmless through your actions and posture. If you are at least one size category smaller than your target and have taken no effective offensive actions that your target has seen, you gain +4 Conviction on this check. Even if you have proven yourself capable of dealing damage, an effort to present your previous success as a one-time fluke takes only a -10 penalty on the check.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Feint in Combat",
+          "description": "You can also use Deception to carry out a Feint action in combat, causing your opponent to be Flat-Footed against your next melee attack made before the beginning of your next turn.",
+          "action": "Feinting in combat requires 1 action.",
+          "retry": "Yes.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Perform Inconspicuous Action",
+          "description": "You can avoid drawing attention to yourself when performing conspicuous actions such as picking up an object in a museum where handling the exhibits is frowned upon but not a matter of grave concern or closely studying someone across a room at a party.",
+          "action": "You attempt the Deception check as part of performing the action you wish to render inconspicuous. Normally, you must take twice as long as normal to perform the action in order to make it inconspicuous.",
+          "retry": null,
+          "check": "Your Deception check is opposed by observers' Sense Motive checks. You can't attempt the check if your very presence is suspicious (which you could prevent by altering your appearance with the Deception skill).",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Diplomacy",
+      "parent_skill": null,
+      "ability_score": "Cha",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Gather information, etiquette, influence attitude, make request",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Gather Information",
+          "description": "You can use Diplomacy to gather information about a specific topic or individual. To do this, you must spend at least 1d4 hours canvassing people at local taverns, markets and gathering places. The DC of this check depends on the obscurity of the information sought, but for most commonly known facts or rumors it is 10. For obscure or secret knowledge, the DC might increase to 20 or higher. The GM might rule that some topics are simply unknown to common folk.",
+          "action": null,
+          "retry": "Yes.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Etiquette",
+          "description": "This use of Diplomacy varies in such a wide range of situations that it is impossible to list them all and it must be taken on a case-to-case basis by the GM.\n\nYou can use Diplomacy to make a good impression, try to convince someone in an argument, convey a message in the most agreeable way or any other social interaction you may come upon. The Diplomacy check's DC is set by the GM according to the circumstances or it can be an opposed role against the Diplomacy, Sense Motive or any appropriate skill of the opponent.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Influence Attitude",
+          "description": "You can change the initial attitudes of NPCs. The DC of this check depends on the creature's starting attitude toward you, adjusted by its Charisma modifier.\n\nYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with and their attitudes can change in accordance with the story. The attitudes are summarized here.\n- Helpful: Willing to help you and responds favorably to your requests.\n- Friendly: Has a good attitude toward you, but won't necessarily stick their neck out to help you.\n- Indifferent: Doesn't care about you either way. (Most NPCs start out indifferent.)\n- Unfriendly: Dislikes you and doesn't want to help you.\n- Hostile: Actively works against you and might attack you just because of their dislike.\n\nNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond.\n\nYou can't use Diplomacy against a creature that doesn't understand you or has an Intelligence of 3 or less. Diplomacy is generally ineffective in combat and against creatures that intend to harm you or your allies in the immediate future. Any attitude shift caused through Diplomacy generally lasts for 1d4 hours but can last much longer or shorter depending upon the situation (GM discretion).",
+          "action": null,
+          "retry": "You can't use Diplomacy to influence a given creature's attitude more than once in a 24 hours period. If a request is refused, the result doesn't change with additional checks, although other requests might be made.",
+          "check": null,
+          "success": "If you succeed, the character's attitude toward you is improved by one step. For every 5 by which your check result exceeds the DC, the character's attitude toward you increases by one additional step. A creature's attitude can't be shifted more than two steps up in this way, although the GM can override this rule.",
+          "failure": "If you fail the check by 4 or less, the character's attitude toward you is unchanged. If you fail by 5 or more, his attitude toward you is decreased by one step.",
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Changing Attitude DCs",
+              "table": ">>Starting Attitude / Diplomacy DC\nHostile | 25+ creature's Cha Modifier\nUnfriendly | 20+ creature's Cha Modifier\nIndifferent | 15+ creature's Cha Modifier\nFriendly | 10+ creature's Cha Modifier\nHelpful | 0+ creature's Cha Modifier",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Make Request",
+          "description": "If a creature's attitude toward you is at least indifferent, you can make requests of the creature. This is an additional Diplomacy check, using the creature's current attitude to determine the base DC, with one of the following modifiers. Once a creature's attitude has shifted to helpful, the creature gives in to most requests without a check, unless the request is against its nature or puts it in serious peril. Some requests automatically fail if the request goes against the creature's values or its nature, subject to GM discretion.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Making a Request Modifiers",
+              "table": ">>Request / Diplomacy Modifier\nGive simple advice or directions | -5\nGive detailed advice | 0\nGive simple aid | 0\nReveal an unimportant secret | +5\nGive lengthy or complicated aid | +5\nGive dangerous aid | +10\nReveal secret knowledge | +10 or more\nGive aid that could result in punishment | +15 or more\nAdditional requests | +5 per request",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Disable Device",
+      "parent_skill": null,
+      "ability_score": "Dex",
+      "trained_only": true,
+      "armor_check_penalty": true,
+      "short_description": "Arm/disarm explosive, disarm trap or device, open lock, sabotage",
+      "description": "You are skilled at disarming traps and opening locks. In addition, this skill lets you sabotage simple mechanical devices, such as catapults, wagon wheels and doors. The table below summarize most of the various tasks.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Manipulate Explosive",
+          "description": "*Requires the Technologist feat.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "Arm Explosive",
+              "description": "If you possess a detonator, you can arm an explosive weapon as a trap. Connecting a detonator to an explosive requires a successful DC 10 Disable Device check. Failure by 5 or more means the explosive is triggered as the detonator is installed. Arming an explosive device takes 1 minute or more, depending on the scope of the job. You can attempt to make an explosive difficult to disarm. To do so, choose a target disarm DC of 15 or higher, with a DC increment of 5. This becomes your target DC to set the explosive as well as the DC to disarm the explosive.",
+              "action": null,
+              "retry": "Yes, if you missed the check by 4 or less, but you suffer a cumulative -4 Conviction.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": "You can take 10 when using Disable Device to arm explosives, but you can't take 20.",
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Disarm Explosive",
+              "description": "Disarming an explosive requires the character to succeed at a Disable Device check as if disarming a trap. Disarming an explosive is treated as if the explosive were a complex trap and takes 2d4 rounds to attempt. The DC is usually 10, unless the person who set the explosive successfully did so with a higher disarm DC. A failure to disarm an explosive by 5 or more immediately triggers the explosive.",
+              "action": null,
+              "retry": "Yes, if you missed the check by 4 or less, but you suffer a cumulative -4 Conviction.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": "You can take 10 when using Disable Device to disarm explosives, but you can't take 20.",
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Disarm Trap or Device",
+          "description": "When disarming a trap or other device, the Disable Device check is made secretly, so that you don't necessarily know whether you've succeeded. The DC depends on how tricky the device is. Disabling (or rigging or jamming) a fairly simple device has a DC of 10; more intricate and complex devices have higher DCs.\n\nIf the check succeeds, you disable the device. If it fails by 4 or less, you have failed but can try again. If you fail by 5 or more, something goes wrong. If the device is a trap, you spring it. If you're attempting some sort of sabotage, you think the device is disabled, but it still works normally.",
+          "action": null,
+          "retry": "You can retry checks made to disable traps if you miss the check by 4 or less, but you suffer a cumulative -4 Conviction.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": "A rogue who beats a trap's DC by 10 or more can study the trap, figure out how it works and bypass it with his companions without disarming it.",
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [
+            {
+              "name": "General",
+              "description": "If you attempt to leave behind no trace of your tampering, add 5 to the DC."
+            }
+          ],
+          "tables": [
+            {
+              "name": "Common Disable Device Task DCs, Time Required and Modifiers",
+              "table": ">>Device / Time / DC / Take 10? / Take 20? / Example or Special Notes\nArm or disarm an explosive | 1 minute+ | Varies | Yes | No | \nDisable a magic trap (such as a symbol spell) | varies | See spell | Yes | No | Only characters with the trapfinding class feature can disarm magic traps\nDisable or sabotage a* ... | - | - | - | - | -\nsimple device | 3 actions | 10 | Yes | No | Jam a lock\ntricky device | 1d4 rounds | 15* | Yes | No | Sabotage a wagon wheel*\ndifficult device | 2d4 rounds | 20* | Yes | No | Disable or reset a trap\nextremely complex device | 2d4 rounds | 25* | Yes | No | Disable or reset a complex trap, cleverly sabotage a clockwork device\nOpen a ... | - | - | - | - | -\nsimple lock | 3 actions | 20 | Yes | Yes | Without the proper tools the attempt suffers a -10 penalty\naverage lock | 3 actions | 25 | Yes | Yes | Without the proper tools the attempt suffers a -10 penalty\ngood lock | 3 actions | 30 | Yes | Yes | Without the proper tools the attempt suffers a -10 penalty\nsuperior lock | 3 actions | 40 | Yes | Yes | Without the proper tools the attempt suffers a -10 penalty\nDisable electronic device or trigger | 2d4 rounds | Varies |  |  | Without an e-pick the attempt suffers a -5 penalty",
+              "notes": []
+            }
+          ],
+          "sub_uses": [
+            {
+              "name": "Magic Traps",
+              "description": "Characters with the trapfinding class feature can disarm magic traps. A magic trap generally has a DC of 25 + the spell level of the magic used to create it.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Disable Electronic Device",
+              "description": "*Requires the Technologist feat.\n\nDisabling an electronically controlled trap or unlocking an electronically locked door is easier if you use an e-pick. Without an e-pick, you suffer -5 Conviction on any attempt to use Disable Device on an electronic device.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Open Lock",
+          "description": "The DC to open a lock depends on the lock's quality.",
+          "action": "The amount of time needed to make a Disable Device check depends on the task:\n- Simple Device: Disabling a simple device takes 3 actions.\n- Lock: Attempting to open a lock takes 3 actions.\n- Complex/Intricate Device: An intricate or complex device requires 1d4 or 2d4 rounds.",
+          "retry": "Yes, but you suffer cumulative -4 Conviction.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [
+            {
+              "name": "General",
+              "description": "If you don't have a set of thieves' tools, these DCs increase by 10."
+            }
+          ],
+          "tables": [
+            {
+              "name": "Disable Device DCs to Open Locks",
+              "table": ">>Lock Quality / DC\nSimple | 20\nAverage | 25\nGood | 30\nSuperior | 40",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Sabotage Mechanical Device",
+          "description": "You also can rig simple devices such as saddles or wagon wheels to work normally for a while and then fail or fall off some time later (usually after 1d4 rounds/minutes of use).",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Fly",
+      "parent_skill": null,
+      "ability_score": "Dex",
+      "trained_only": false,
+      "armor_check_penalty": true,
+      "short_description": "Avoid falling after being attacked or collision, negate falling damage",
+      "description": "You are skilled at flying, either through the use of wings or magic and you can perform daring or complex maneuvers while airborne. Note that this skill doesn't give you the ability to fly.",
+      "requirement": "You can't take this skill without a natural means of flight or gliding. Creatures can also take ranks in Fly if they possess a reliable means of flying every day (either through a spell or other magical manner, such as a druid's wild shape ability).",
+      "check": "You generally need only make a Fly check when you are attempting a complex maneuver. Without making a check, a flying creature can remain flying at the end of its turn so long as it moves a distance greater than half its speed. It can also turn up to 45 degrees by sacrificing 5 feet of movement, can rise at half speed at an angle of 45 degrees and can descend at any angle at normal speed. Note that these restrictions only apply to movement taken during your current turn. At the beginning of the next turn, you can move in a different direction than you did the previous turn without making a check. Taking any action that violates these rules requires a Fly check. The difficulty of these maneuvers varies depending upon the maneuver you are attempting, as noted on the following chart.",
+      "action": "None. A Fly check doesn't require an action; it is made as part of another action or as a reaction.",
+      "retry": "Varies. You can attempt a Fly check to perform the same maneuver on subsequent rounds. If you are using wings and you fail a Fly check by 5 or more, you plummet to the ground, taking the appropriate falling damage.",
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [
+        {
+          "name": "Fly Speed",
+          "description": "Creatures with a fly speed treat the Fly skill as a class skill. A creature with a natural fly speed receives a bonus (or penalty) on Fly skill checks depending on its maneuverability. Creatures without a maneuverability rating are assumed to have average maneuverability and take no penalty on Fly checks.\n- Clumsy -8, Poor -4, Average +0, Good +4, Perfect +8"
+        },
+        {
+          "name": "Size",
+          "description": "A creature size category also affects its Fly checks:\n- Fine +8, Diminutive +6, Tiny +4, Small +2, Medium +0; Large -2, Huge -4, Gargantuan -6, Colossal -8."
+        }
+      ],
+      "tables": [
+        {
+          "name": "Flying Maneuver DCs",
+          "table": ">>Flying Maneuver / Fly DC\nMove less than half speed and remain flying | 10\nHover | 15\nTurn greater than 45° by spending 5 feet of movement | 15\nTurn 180° by spending 10 feet of movement | 20\nFly up at a greater than 45° angle | 20",
+          "notes": []
+        },
+        {
+          "name": "Wind Effects on Flying",
+          "table": ">>Wind Force / Wind Speed (mph) / Checked Size / Blown Away Size / Fly Penalty\nLight | 0–10 | — | — | —\nModerate | 11–20 | — | — | —\nStrong | 21–30 | Tiny | — | -2\nSevere | 31–50 | Small | Tiny | -4\nWindstorm | 51–74 | Medium | Small | -8\nHurricane | 75–174 | Large | Medium | -12\nTornado | 175+ | Huge | Large | -16",
+          "notes": [
+            "\"Checked size\" means that creatures of that size or smaller must succeed on a DC 20 Fly check to move at all so long as the wind persists.",
+            "\"Blown away size\" means that creatures of that size or smaller must succeed on a DC 25 Fly check or be blown back 2d6x10 feet and take 2d6 points of nonlethal damage. This check must be made every round the creature remains airborne. A creature that is blown away must still make a DC 20 Fly check to move due to also being checked."
+          ]
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Avoid Falling After Being Attacked",
+          "description": "You are not considered Flat-Footed while flying. If you are flying using wings and you take damage while flying, you must make a DC 10 Fly check to avoid losing 10 feet of altitude. This descent doesn't provoke Attacks of Opportunity and doesn't count as a creature's movement.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Avoid Falling After Collision",
+          "description": "If you are using wings to fly and you collide with an object equal to your size or larger, you must immediately make a DC 25 Fly check to avoid plummeting to the ground, taking the appropriate falling damage.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Negate Falling Damage",
+          "description": "If you are falling and have the ability to fly, you can make a DC 10 Fly check to negate the damage. You can't make this check if you are falling due to a failed Fly check or a collision.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Intimidate",
+      "parent_skill": null,
+      "ability_score": "Cha",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Coerce, demoralize, influence attitude",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Coerce",
+          "description": "Sometimes you need to cow someone into submission for more than just a few hours.\n\nA coerced target acts as though friendly toward you even when you are not around, but the aid offered remains grudging at best. The target's true attitude is hostile and if the target believes it can take an action to hinder you that can't be traced back to it, it's likely to take such opportunities.\n\nCreatures attempting to enlist its aid against you can often do so by convincing the target they are able to protect it from your wrath, using the normal Diplomacy rules.",
+          "action": "Coercing a target into acting friendly for hours takes 1d4 x 10 minutes. Coercing a target into acting friendly for days requires you to successfully use coercion at least once per week for 1d6 weeks without failing any Intimidate checks against the target during that time.",
+          "retry": "You can't attempt long-term coercion against the same target again for 1 week.",
+          "check": "By spending more time threatening or harassing a target, you can attempt to force a creature to act friendly toward you for 1d6 hours + 1 hour for every 5 points by which you exceed the DC. The DC of this check is equal to 10 + the target's Hit Dice + the target's Wisdom modifier or the target's sense motive whichever is higher. If you succeed at such a check against the same target at least once per week for 1d6 weeks (without ever failing any Intimidate checks against the target during that time), he duration of the coercion increases to 2d8 days. Coercion is overt, not subtle and in most cases using coercion against a creature is an evil act.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Demoralize",
+          "description": "You can use this skill to cause an opponent to become shaken for a number of rounds. This shaken condition doesn't stack with other shaken conditions to make an affected creature frightened. The DC of this check is equal to 10 + the target's Hit Dice + the target's Wisdom modifier or the target's sense motive whichever is higher.",
+          "action": "Demoralizing an opponent requires 1 action.",
+          "retry": "Yes, but each additional attempt increases the DC by 5. This increase resets after one hour passed.",
+          "check": null,
+          "success": "The target is shaken for one round. This duration increases by 1 round for every 5 by which you beat the DC. You can only threaten an opponent this way if it is within 30 feet and can clearly see and hear you. Using demoralize on the same creature only extends the duration; it doesn't create a stronger fear condition.",
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Influence Attitude",
+          "description": "You can use Intimidate to force an opponent to act friendly toward you for 1d6 x 10 minutes with a successful check. The DC of this check is equal to 10 + the target's Hit Dice + the target's Wisdom modifier.\n\nAfter the intimidate expires, the target treats you as unfriendly and may report you to local authorities.",
+          "action": "Using Intimidate to change an opponent's attitude requires 1 minute of conversation.",
+          "retry": "Yes, but each additional check increases the DC by 5. This increase resets after one hour passed.",
+          "check": null,
+          "success": "If successful, the opponent will:\n- give you information you desire\n- take actions that don't endanger it\n- offer other limited assistance",
+          "failure": "If you fail this check by 5 or more, the target attempts to deceive you or hinder your activities.",
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Investigate",
+      "parent_skill": null,
+      "ability_score": "Int",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Research information, find hidden contraption",
+      "description": "Investigate is used to thoroughly search a room, a person, a desk, a statue, a wall, etc. for hidden contents or clues. You might deduce the location of a hidden object or find some oddities leading you to uncover some hidden compartment. Investigate can also be used to pore through ancient scrolls and books in a library in search of an information or a fragment of knowledge. The DC highly depends on the information to be uncovered or how well the hidden object is. The following table gives a number of guidelines.\n\nAll the DCs can be modified by circumstances like poor lighting, limited amount of time spent searching, limited access to information or others, at the GM's discretion.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Find Hidden Contraption",
+          "description": "You might deduce the location of a hidden object or find some oddities leading you to uncover some hidden compartment.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Investigation DCs",
+              "table": ">>Find hidden contraption / Investigation DC\nBasic concealed door | 10\nAverage concealed door | 15\nAdvanced concealed door | 20\nBasic secret door | 15\nAverage secret door | 20\nAdvanced secret door | 25\nFind a concealed item | Varies",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Research Information",
+          "description": "Investigate can also be usedto pore through ancient scrolls and books in a library in search of an information or a fragment of knowledge. The DC highly depends on the information to be uncovered or how well the hidden object is. The following table gives a number of guidelines.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Investigation DCs",
+              "table": ">>Research piece of information / Investigation DC\nCommon or popular | 10\nUncommon or unfamiliar | 15\nObscure or hidden | 20",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Knowledge",
+      "parent_skill": null,
+      "ability_score": "Int/Wis",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Monster lore, recall knowledge",
+      "description": "You are educated in a field of study and can answer questions and identify monsters related to it. Knowledge actually encompasses a number of different specialties. Below are listed typical fields of study and what information you can get both for Monster Lore and Recall Knowledge activities. Some knowledges can be used to perform additional tasks which are listed afterwards.\n\nThe appropriate Knowledge can also be used to help someone to Investigate for information in a library as per the aid another rules.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [
+        {
+          "name": "Knowledge DC's",
+          "table": ">>Task / Knowledge Skill / DC\nIdentify auras while using detect magic | Arcana | 15 + spell level\nIdentify a spell effect that is in place | Arcana | 20 + spell level\nIdentify materials manufactured by magic | Arcana | 20 + spell level\nIdentify a spell that just targeted you | Arcana | 25 + spell level\nIdentify the spells cast using a specific material component | Arcana | 20\nIdentify a creature's ethnicity or accent | Culture | 10\nKnow local laws, common rumor or local tradition | Culture | 15\nDetermine approximate date of a specific event related to a region | Culture | 15\nKnow proper etiquette | Culture | 15\nKnow line of succession | Culture | 20\nIdentify underground hazard | Dungeoneering | 15 + hazard's CR\nIdentify mineral, stone, or metal | Dungeoneering | 10\nDetermine slope | Dungeoneering | 15\nDetermine depth underground | Dungeoneering | 20\nIdentify dangerous construction | Engineering | 10\nDetermine a structure's style or age | Engineering | 15\nDetermine a structure's weakness | Engineering | 20\nIdentify natural hazard | Nature | 15 + hazard's CR\nIdentify a common plant or animal | Nature | 10\nIdentify unnatural weather phenomenon | Nature | 15\nDetermine artificial nature of feature | Nature | 20\nRecognize regional terrain features | Nature | 15\nKnow the names of the planes | Planes | 10\nRecognize current plane | Planes | 15\nIdentify a creature's planar origin | Planes | 20\nRecognize a common deity's symbol or clergy | Religion | 10\nKnow common mythology and tenets | Religion | 15\nAppraise the value of an item | Underworld | see below\nKnow hidden organizations, fencers, smugglers, etc. | Underworld | 15\nAcquire illicit or restricted items | Underworld | 20\nKnow the relative strength and/or composition of a realm's army | Tactics | 10\nIdentify military tactics or strategies used to attack or defend a location | Tactics | 15\nKnow specific details about some individual usual combat tactics | Tactics | 20\nKnow current rulers and their symbols | Culture or Dungeoneering or Planes or Underworld | 10\nKnow recent or historically significant event | Culture or Dungeoneering or Planes or Underworld | 15\nKnow obscure or ancient historical event | Culture or Dungeoneering or Planes or Underworld | 20\nKnow location of nearest community or noteworthy site | Culture or Dungeoneering or Planes or Underworld | 20",
+          "notes": []
+        }
+      ],
+      "specializations": [
+        "Arcana: ancient mysteries, magic traditions, arcane symbols, constructs, dragons, magical beasts",
+        "Culture: proper etiquette, heraldry, lineages, personalities, royalty, personalities, laws, customs, traditions, inhabitants, founding of cities, legends",
+        "Dungeoneering: aberrations, caverns, oozes, spelunking",
+        "Engineering: buildings, aqueducts, bridges, fortifications, robots",
+        "Nature: animals, climate, fey, lands, monstrous humanoids, plants, seasons and cycles, terrain, weather, vermin",
+        "Planes: astronomy, Inner Planes, Outer Planes, Astral Plane, Ethereal Plane, outsiders, planar magic",
+        "Religion: gods and goddesses, mythic history, ecclesiastic tradition, holy symbols, undead",
+        "Tactics: military tactics, strategies to maneuver troops in battle, mass combats",
+        "Underworld: thieves guilds, criminal organizations, smugglers, fencers, streetwise, illegal goods"
+      ],
+      "uses": [
+        {
+          "name": "Monster Lore",
+          "description": "You can use this skill to identify monsters and their special powers or vulnerabilities.",
+          "action": "1 action.",
+          "retry": "No. The check represents what you know and thinking about a topic a second time doesn't let you know something that you never learned in the first place.",
+          "check": "In general, the DC of such a check equals 10 + the monster's CR. For common monsters, such as goblins, the DC of this check equals 5 + the monster's CR. For particularly rare monsters, such as the tarrasque, the DC of this check equals 15 + the monster's CR or more. A successful check allows you to remember a bit of useful information about that monster. For every 5 points by which your check result exceeds the DC, you recall another piece of useful information.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Monster Lore by Knowledge",
+              "table": ">>Creature Type / Field of Study\nConstructs, dragons, magical beasts | Arcana\nAberrations, oozes | Dungeoneering\nRobots | Engineering\nHumanoids | Culture\nAnimals, fey, monstrous humanoids, plants, vermin | Nature\nOutsiders | Planes\nUndead | Religion",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Recall Knowledge",
+          "description": "Answering a question within your field of study has a DC of 10 (for really easy questions), 15 (for basic questions) or 20 to 30 (for really tough questions).",
+          "action": "Usually none.",
+          "retry": "No. The check represents what you know and thinking about a topic a second time doesn't let you know something that you never learned in the first place.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Knowledge (Engineering)",
+      "parent_skill": "Knowledge",
+      "ability_score": "Int",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Identify technological object and creatures",
+      "description": "Field of study: buildings, aqueducts, bridges, fortifications, robots",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Identify Technological Object",
+          "description": "This is the most important skill with regard to technological subjects. You can use it to identify and understand unknown technological objects in a similar manner to how Spellcraft is used to identify the properties of a magic item. The DC to correctly identify and understand an unknown technological object is equal to the object's Craft DC. An object with a Craft DC of 15 or less can be automatically identified and understood by someone trained in Knowledge (engineering) who also has the Technologist feat.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Knowledge (Nature)",
+      "parent_skill": "Knowledge",
+      "ability_score": "Wis",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Handle animal (push an animal, teach an animal a trick, rear a wild animal)",
+      "description": "Field of study: animals, climate, fey, lands, monstrous humanoids, plants, seasons and cycles, terrain, weather, vermin\n\nThe following actions are related to handling animals in many way.",
+      "requirement": null,
+      "check": "The DC depends on what you are trying to do.",
+      "action": "Varies. Handling an animal requires 1 action, while \"pushing\" an animal requires 3 actions. (A druid or ranger can handle his animal companion as a free action or push it as 1 action.) For tasks with specific time frame, you must spend half this time (at the rate of 3 hours per day per animal being handled) working toward completion of the task before you attempt the Knowledge (nature) check. If the check fails, your attempt to teach, rear or train the animal fails and you need not complete the teaching, rearing or training time. If the check succeeds, you must invest the remainder of the time to complete the teaching, rearing or training. If the time is interrupted or the task is not followed through to completion, the attempt to teach, rear or train the animal automatically fails.",
+      "retry": "Yes, except for rearing an animal.",
+      "special": null,
+      "restriction": null,
+      "untrained": "If you have no ranks in Knowledge (nature), you can use a Charisma check to handle and push domestic animals, but you can't teach, rear or train animals. A druid or ranger with no ranks in Knowledge (nature) can use a Charisma check to handle and push his animal companion.",
+      "modifiers": [
+        {
+          "name": "Low Intelligence Non-Animals",
+          "description": "You can use this skill on a creature with an Intelligence score of 1 or 2 that is not an animal, but the DC of any such check increases by 5. Such creatures have the same limit on tricks known."
+        },
+        {
+          "name": "Animal Companions",
+          "description": "A druid or ranger gains +4 Conviction on Knowledge (nature) checks involving his animal companion. In addition, a druid's or ranger's animal companion knows one or more bonus tricks, which don't count against the normal limit on tricks known and don't require any training time or Knowledge (nature) checks to teach."
+        }
+      ],
+      "tables": [
+        {
+          "name": "Handle Animal Tasks DCs",
+          "table": ">>Task / Handle Animal DC\nHandle an animal | 10\nPush an animal | 25\nTeach an animal a trick | 15 or 20*\nTrain an animal for a general purpose | 15 or 20*\nRear a wild animal | 15 + HD of animal",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Handle Animal",
+          "description": "This task involves commanding an animal to perform a task or trick that it knows. If the animal is wounded or has taken any nonlethal damage or ability score damage, the DC increases by 2. If your check succeeds, the animal performs the task or trick on its next action.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Push an Animal",
+          "description": "To push an animal means to get it to perform a task or trick that it doesn't know but is physically capable of performing. This category also covers making an animal perform a forced march or forcing it to hustle for more than 1 hour. If the animal is wounded or has taken any nonlethal damage or ability score damage, the DC increases by 2. If your check succeeds, the animal performs the task or trick on its next action.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Teach an Animal a Trick",
+          "description": "You can teach an animal a specific trick with one week of work and a successful Knowledge (nature) check against the indicated DC. An animal with an Intelligence score of 1 can learn a maximum of three tricks, while an animal with an Intelligence score of 2 can learn a maximum of six tricks.\n\nThe tricks can be taught to animals by training the animal for a week and making a successful Knowledge (nature) skill check against the listed DC.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Rear a Wild Animal",
+          "description": "To rear an animal means to raise a wild creature from infancy so that it becomes domesticated. A handler can rear as many as three creatures of the same kind at once. A successfully domesticated animal can be taught tricks at the same time it's being raised or it can be taught as a domesticated animal later.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Knowledge (Underworld)",
+      "parent_skill": "Knowledge",
+      "ability_score": "Int",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Appraise the value of items, illicit activities and organizations",
+      "description": "Field of study: thieves guilds, criminal organizations, smugglers, fencers, streetwise, illegal goods",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Appraise the Value of an Item",
+          "description": "A DC 20 Knowledge (underworld) check determines the value of a common item. If you succeed by 5 or more, you also determine if the item has magic properties, although this success doesn't grant knowledge of the magic item's abilities. If you fail the check by less than 5, you determine the price of that item to within 20% of its actual value. If you fail this check by 5 or more, the price is wildly inaccurate, subject to GM discretion. Particularly rare or exotic items might increase the DC of this check by 5 or more.\n\nYou can also use this check to determine the most valuable item visible in a treasure hoard. The DC of this check is generally 20 but can increase to as high as 30 for a particularly large hoard.",
+          "action": "Appraising an item takes 3 actions. Determining the most valuable object in a treasure hoard takes 1 minute or more depending on the treasure hoard size.",
+          "retry": "Additional attempts to Appraise an item reveal the same result.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Linguistics",
+      "parent_skill": null,
+      "ability_score": "Int",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Learn a language, create or detect a forgery, decipher script",
+      "description": "You are skilled at working with language, in both its spoken and written forms. You can speak multiple languages and can decipher nearly any tongue given enough time. Your skill in writing allows you to create and detect forgeries as well.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Create a Forgery",
+          "description": "To forge a signature, you need an autograph of that person to copy and you gain +4 Conviction on the check. To forge a longer document written in the hand of some particular person, a large sample of that person's handwriting is needed.",
+          "action": "Creating a forgery can take anywhere from 1 minute to 1d4 minutes per page.",
+          "retry": null,
+          "check": "The Linguistics check is made secretly, so that you're not sure how good your forgery is. Your Linguistics check is opposed by the Linguistics check of the person who examines the document to verify its authenticity. The examiner gains modifiers on the table below.",
+          "success": null,
+          "failure": null,
+          "requirement": "You Forgery requires writing materials appropriate to the document being forged. To forge a document on which the handwriting is not specific to a person, you need only to have seen a similar document before and you gain +4 Conviction on your check.",
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Detect a Forgery",
+          "description": "You can try to validate the authenticity of a document.",
+          "action": "Detecting a forgery usually takes 1 round of examination per page, but more complex documents can require more time.",
+          "retry": "Usually, no. Unless new relevant information comes to light as a copy of an original document.",
+          "check": "Your Linguistics check is opposed by the Linguistics check of the person who created the forgery. You gain the modifiers listed on the table above.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Detecting Forgeries",
+              "table": ">>Condition (from the reader perspective) / Linguistics Check Modifier\nType of document unknown | -2\nType of document somewhat known | 0\nType of document well known | +2\nHandwriting not known | -2\nHandwriting somewhat known | 0\nHandwriting intimately known | +2\nOnly casually reviews the document | -2\nDocument contradicts orders or knowledge | +2",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Learn a Language",
+          "description": "Whenever you put a rank into this skill, you learn to speak and read a new language. Common languages (and their typical speakers) are listed below.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Languages by Creature type",
+              "table": ">>Language / Creature\nAboleth | Aboleth and other deep sea (aquatic) aberrations\nAbyssal | Demons and other chaotic evil outsiders\nAklo | Derro, inhuman or otherworldly monsters, evil fey\nAquan | Aquatic and water-based creatures\nAuran | Flying creatures, air-based creatures\nBoggard | Boggards\nCelestial | Angels and other good outsiders\nCommon | humans and the other core races\nCyclops | Cyclops and their kin\nDark Folk | Dark creepers, dark slayers, and dark stalkers (Dark Folk subtype)\nDraconic | dragons, reptilian humanoids\nDrow Sign Language | Drow\nDruidic | Druids (only)\nDwarven | Dwarves\nD'ziriak | D'ziriak\nElven | Elves, half-elves\nGiant | Cyclops, ettins, giants, ogres, trolls\nGnoll | Gnolls\nGnome | Gnomes\nGoblin | Bugbears, goblins, hobgoblins\nGrippli | Grippli\nHalfling | Halflings\nIgnan | Fire-based creatures\nInfernal | Devils and other lawful evil outsiders\nNecril | undead\nOrc | Orcs, half-orcs\nProtean | Proteans\nSphinx | Sphinxes\nSylvan | Centaurs, fey creatures, plant creatures, unicorns\nTengu | Tengu\nTerran | Earth-based creatures\nTreant | Treants\nUndercommon | Drow, duergar, morlocks, svirfneblin\nVegepygmy | Vegepygmies",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Decipher Script",
+          "description": "You can decipher writing in an unfamiliar language or a message written in an incomplete or archaic form.\n\nBoth the Linguistics check and (if necessary) the Wisdom check is made secretly by the GM, so that you can't tell whether the conclusion you draw is true or false.",
+          "action": "Varies. Deciphering a page of ordinary text takes 1 minute (10 consecutive rounds).",
+          "retry": "Usually, no. If new relevant information comes to light or if proof that your interpretations are wrong.",
+          "check": "The base DC is 20 for the simplest messages, 25 for standard texts and 30 or higher for intricate, exotic or very old writing.",
+          "success": "You understand the general content of a piece of writing about one page long.",
+          "failure": "The GM makes a secret DC 5 Wisdom check to see if you avoid drawing a false conclusion about the text.",
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Medicine",
+      "parent_skill": null,
+      "ability_score": "Wis",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Identify harmful effects, provide first aid, treat disease/poison/wounds",
+      "description": "You are skilled at tending to the ailments of others.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [
+        {
+          "name": "Medicine DCs",
+          "table": ">>Task / DC\nIdentify harmful effects | Item's craft DC\nProvide first aid | 15\nTreat disease | Disease's save DC\nTreat poison | Poison's save DC\nTreat wounds | 15 + 1/HD\nfrom caltrops or spike growth | 15",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Identify Harmful Effects",
+          "description": "The Medicine skill is used to identify and understand the effects of diseases, poisons, drugs and pharmaceuticals on its victim. The DC is the same as the DC to resist the effect (diseases) or craft the substance.",
+          "action": "1 action.",
+          "retry": "Usually no, unless you witness some changes or gain additional information about the harmful effect.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Provide First Aid",
+          "description": "You usually use first aid to save a dying character. If a character has negative Hit Points and is losing Hit Points, you can make him stable. A stable character regains no Hit Points but stops losing them. First aid also stops a character from losing Hit Points due to effects like bleed.",
+          "action": "2 actions.",
+          "retry": "You can always retry a check to provide first aid, assuming the target of the previous attempt is still alive.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": "You must expend one use from a healer's kit. If you don't, you have Disadvantage on your check.",
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Treat Disease",
+          "description": "To treat a disease means to tend to a single diseased character. Every time the diseased character makes a saving throw against disease effects, you make a Medicine check. If your Medicine check exceeds the DC of the disease, the character gains +4 Conviction on his saving throw against the disease.",
+          "action": "10 minutes.",
+          "retry": "Varies. Generally, you can't retry a Medicine check without witnessing proof of the original check's failure.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": "You must expend one use from a healer's kit. If you don't, you have Disadvantage on your check. If you didn't identify the disease beforehand, you also suffer -4 Conviction on this check.",
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Treat Poison",
+          "description": "To treat poison means to tend to a single character who has been poisoned and who is going to take more damage from the poison (or suffer some other effect). Every time the poisoned character makes a saving throw against the poison, you make a Medicine check. If your Medicine check exceeds the DC of the poison, the character gains +4 Conviction on his next saving throw against the poison.",
+          "action": "2 actions.",
+          "retry": "Varies. Generally, you can't retry a Medicine check without witnessing proof of the original check's failure.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": "You must expend one use from a healer's kit. If you don't, you have Disadvantage on your check. If you didn't identify the poison beforehand, you also suffer -4 Conviction on this check.",
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Treat Wounds",
+          "description": "During a rest, you can spend your Hit Dice to restore Hit Points to a damaged creature. You must choose how many Hit Dice you want to use before the Medicine check. The DC is 15 +1 for every additional Hit Dice after the first. If you fail, these Hit Dice are lost You can't heal more than one creature in this way during a single rest. These Hit Dice are in addition to the Hit Dice spent by the target during the rest.\n\nThis task is considered as a light activity for the healer, so he still benefits from all the benefits of resting, including spending any Hit Dice to heal himself.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": "You must expend one use from a healer's kit for each Hit Dice you are attempting to heal. For each use that you lack, you suffer -2 Conviction on this check.",
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "During a Short Rest",
+              "description": "If you succeed, the creature regains Hit Points equal to the number of Hit Dice spent (using the creature's Hit Dice).",
+              "action": "1 hour.",
+              "retry": "No.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "During a Long Rest",
+              "description": "If you succeed, the creature regains Hit Points equal to the number of Hit Dice spent (using the creature's Hit Dice) adding the creature's Constitution modifier to each die.",
+              "action": "8 hours.",
+              "retry": "No.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Treat Wounds from Caltrops, etc.",
+              "description": "A successful Medicine check against the spell DC or the DC from the effect that caused the wounds removes the movement penalty",
+              "action": "10 minutes.",
+              "retry": "Varies. Generally, you can't try again without witnessing proof of the original check's failure.",
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Perception",
+      "parent_skill": null,
+      "ability_score": "Wis",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Notice someone or something",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Notice Someone or Something",
+          "description": "Perception has a number of uses, which includes noticing, hidden opponent, traps and avoid being surprised. If you are successful, you notice the hidden element and can react accordingly.\n\nPerception is also used to notice fine details in the environment. The DC to notice such details varies depending upon distance, the environment and how noticeable the detail is. The following tables give a number of guidelines.",
+          "action": "Most Perception checks are reactive, made in response to observable stimulus and generally take the form of an opposed check. Intentionally searching for stimulus requires 1 action.",
+          "retry": "Yes. You can try to sense something you missed the first time, so long as the stimulus is still present.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Perception DCs",
+              "table": ">>Detail / Perception DC\nHear the sound of battle | -10\nNotice the stench of rotting garbage | -10\nDetect the smell of smoke | 0\nHear the details of a conversation | 0\nNotice a visible creature | 0\nDetermine if food is spoiled | 5\nHear a creature walking | 10\nHear of a whispered conversation | 15\nHear the sound of a key being turned in a lock | 20\nHear a bow being drawn | 25\nSense a burrowing creature underneath you | 25\nNotice a pickpocket | Opposed by Sleight of Hand\nNotice a creature using Stealth | Opposed by Stealth",
+              "notes": []
+            },
+            {
+              "name": "Perception Modifiers",
+              "table": ">>Perception Modifiers / DC Modifier\nDistance to the source of sound | +1/10 feet\nThrough a closed door | 5\nThrough a wall | +10/foot of thickness\nFavorable conditions* | -2\nUnfavorable conditions* | +2\nTerrible conditions** | +5\nMaking the check while distracted | +5\nCreature making the check is asleep | +10",
+              "notes": [
+                "* Favorable and unfavorable conditions depend upon the sense being used for the check. For example, bright light might increase the DC of checks involving sight, while torchlight or moonlight might give a penalty. Background noise might increase a DC involving hearing as competing odors might for a check involving scent.",
+                "** As for unfavorable conditions, but more extreme. For example, candlelight for DCs involving sight, a roaring dragon for DCs involving hearing and an overpowering stench covering the area for DCs involving scent."
+              ]
+            }
+          ],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Perform",
+      "parent_skill": null,
+      "ability_score": "Cha",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Earn money as a performer",
+      "description": "You are skilled at one form of entertainment, from singing to acting to playing an instrument. Like Craft, Knowledge and Profession, Perform is actually a number of separate skills. You could have several Perform skills, each with its own ranks.\n\nEach of the nine categories of the Perform skill includes a variety of methods, instruments or techniques, a small sample of which is provided for each category below.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [
+        "Act (comedy, drama, pantomime)",
+        "Comedy (buffoonery, limericks, joke-telling)",
+        "Dance (ballet, waltz, jig)",
+        "Keyboard instruments (harpsichord, piano, pipe)",
+        "Oratory (epic, ode, storytelling)",
+        "Percussion instruments (bells, chimes, drums, gong)",
+        "String instruments (fiddle, harp, lute, mandolin)",
+        "Wind instruments (flute, pan pipes, trumpet)",
+        "Sing (ballad, chant, melody)"
+      ],
+      "uses": [
+        {
+          "name": "Earn Money as a Performer",
+          "description": "You can impress audiences with your talent and skill in your chosen performance type.",
+          "action": "Varies. Trying to earn money by playing in public requires anywhere from an evening's work to a full day's performance. The bard's special Perform-based abilities are described in that class's description.",
+          "retry": "Yes. Retries are allowed, but they don't negate previous failures and an audience that has been unimpressed in the past is likely to be prejudiced against future performances.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Perform Skill DCs",
+              "table": ">>Perform DC / Performance\n10 | Routine performance. Trying to earn money by playing in public is akin to begging. You can earn 1d10 cp/day.\n15 | Enjoyable performance. In a prosperous city, you can earn 1d10 sp/day.\n20 | Great performance. In a prosperous city, you can earn 3d10 sp/day. In time, you may be invited to join a professional troupe and may develop a regional reputation.\n25 | Memorable performance. In a prosperous city, you can earn 1d6 gp/day. In time, you may come to the attention of noble patrons and develop a national reputation.\n30 | Extraordinary performance. In a prosperous city, you can earn 3d6 gp/day. In time, you may draw attention from distant patrons or even from extraplanar beings.",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Profession",
+      "parent_skill": null,
+      "ability_score": "Int",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Earn a living",
+      "description": null,
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Earn a Living",
+          "description": "You can earn half your Craft check result in gold pieces per week of dedicated work. You know how to use the tools of a trade related to your Craft skill, how to perform the profession's daily tasks, how to supervise helpers and how to handle common problems. You can also answer questions about your Profession. Basic questions are DC 10, while more complex questions are DC 15 or higher.",
+          "action": "Not applicable. A single check generally represents a week of work.",
+          "retry": "Varies. An attempt to use a Craft skill to earn income can't be retried. You are stuck with whatever weekly wage your check result brought you. Another check may be made after a week to determine a new income for the next period of time. An attempt to accomplish some specific tasks can usually be retried.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": "Untrained laborers and assistants earn an average of 1 silver piece per day.",
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Ride",
+      "parent_skill": null,
+      "ability_score": "Dex",
+      "trained_only": false,
+      "armor_check_penalty": true,
+      "short_description": "Use special mounted actions (guide with knees, cover, soft fall, leap, etc.)",
+      "description": "You are skilled at riding mounts, usually a horse, but possibly something more exotic, like a griffon or pegasus. If you attempt to ride a creature that is ill suited as a mount, you suffer a -5 penalty on your Ride checks.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [
+        {
+          "name": "General",
+          "description": "If you are riding bareback, you suffer a -5 penalty on Ride checks. If you use a military saddle, you gain +2 Conviction on Ride checks related to staying in the saddle."
+        }
+      ],
+      "tables": [
+        {
+          "name": "Ride Skill DC's",
+          "table": ">>Task / Ride DC\nGuide with knees | 5\nStay in saddle | 5\nFight with a combat-trained mount | 10\nCover | 15\nSoft fall | 15\nLeap | 15\nSpur mount | 15\nControl mount in battle | 20\nFast mount or dismount | 20",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Special Action While Mounted",
+          "description": "Typical riding actions don't require checks. You can saddle, mount, ride and dismount from a mount without a problem. The following tasks do require checks.",
+          "action": "Varies. Check description.",
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "Guide with Knees",
+              "description": "You can guide your mount with your knees so you can use both hands in combat. Make your Ride check at the start of your turn. If you fail, you can use only one hand this round because you need to use the other to control your mount. This doesn't take an action.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Stay in Saddle",
+              "description": "You can react instantly to try to avoid falling when your mount rears or bolts unexpectedly or when you take damage (as a free action).",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Fight with a Combat-Trained Mount",
+              "description": "If you direct your war-trained mount to attack in battle, you can still make your own attack or attacks normally. Directing your mount requires the Command a Creature action.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Cover",
+              "description": "You can react instantly to drop down and hang alongside your mount, using it as cover. You can't attack or cast spells while using your mount as cover. If you fail your Ride check, you don't get the cover benefit. Using this option is a reaction, but recovering from this position requires 1 action (no check required).",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Soft Fall",
+              "description": "You negate damage when you fall off a mount. If you fail the Ride check, you take 1d6 points of damage and are prone. This usage doesn't take an action.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Leap",
+              "description": "You can get your mount to leap obstacles as part of its movement. If the Ride check to make the leap succeeds, make a check using your Ride modifier or the mount's Athletics modifier, whichever is lower, to see how far the creature can jump. If you fail your check, you fall off the mount when it leaps and take the appropriate falling damage (at least 1d6 points). This usage doesn't take 1 action but is part of the mount's movement.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Spur Mount",
+              "description": "You can spur your mount to greater speed with 1 action. A successful Ride check increases the mount's speed by 10 feet for 1 round but deals 1d3 points of damage to the creature. You can use this ability every round, but the mount exhaustion level increases by 1 after a number of rounds equal to its Constitution score. This ability can't be used if the mount suffers any level of exhaustion.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Control Mount in Battle",
+              "description": "As 1 action, you can attempt to control a light horse, pony, heavy horse or other mount not trained for combat riding while in battle. If you fail the Ride check, you can do nothing else in that round. You don't need to roll for horses or ponies trained for combat.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Fast Mount or Dismount",
+              "description": "You can attempt to mount or dismount from a mount of up to one size category larger than yourself as a free action, provided that you still have at least 1 action available that round. If you fail the Ride check, mounting or dismounting requires 1 action. You can't use fast mount or dismount on a mount more than one size category larger than yourself.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sense Motive",
+      "parent_skill": null,
+      "ability_score": "Wis",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Hunch, sense enchantment, discern secret message",
+      "description": "You are skilled at detecting falsehoods and true intentions.\n\nA successful check lets you avoid being deceived (see the Deception skill). You can also use this skill to determine when \"something is up\" (that is, something odd is going on) or to assess someone's trustworthiness.",
+      "requirement": null,
+      "check": null,
+      "action": "Trying to gain information generally takes at least 1 minute and you could spend a whole evening trying to get a sense of the people around you.",
+      "retry": "No, though you may make a Sense Motive check for each Deception check made against you.",
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [
+        {
+          "name": "Sense Motive DC's",
+          "table": ">>Task / Sense Motive DC\nHunch | 20\nSense enchantment | 25 or 15\nDiscern secret message | Varies",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Hunch",
+          "description": "This use of the skill involves making a gut assessment of the social situation. You can get the feeling from another's behavior that something is wrong, such as when you're talking to an impostor. Alternatively, you can get the feeling that someone is trustworthy.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Sense Enchantment",
+          "description": "You can tell that someone's behavior is being influenced by an enchantment effect even if that person is not aware of it. The usual DC is 25, but if the target is dominated (see dominate person), the DC is only 15 because of the limited range of the target's activities.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Discern Secret Message",
+          "description": "You may use Sense Motive to detect that a hidden message is being transmitted via the Deception skill. In this case, your Sense Motive check is opposed by the Deception check of the character transmitting the message. For each piece of information relating to the message that you are missing, you suffer a -2 penalty on your Sense Motive check. If you succeed by 4 or less, you know that something hidden is being communicated, but you can't learn anything specific about its content. If you beat the DC by 5 or more, you intercept and understand the message. If you fail by 4 or less, you don't detect any hidden communication. If you fail by 5 or more, you might infer false information.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Sleight of Hand",
+      "parent_skill": null,
+      "ability_score": "Dex",
+      "trained_only": true,
+      "armor_check_penalty": true,
+      "short_description": "Draw hidden weapon, entertain, hide object, palm weapon, tie up someone",
+      "description": "Your training allows you to pick pockets, draw hidden weapons and take some actions without being noticed.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Draw Hidden Weapon",
+          "description": "Drawing a hidden weapon requires 1 action and doesn't provoke Attacks of Opportunity.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Entertain",
+          "description": "You can also use Sleight of Hand to entertain an audience as though you were using the Perform skill. In such a case, your \"act\" encompasses elements of legerdemain, juggling and the like.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Hide Object",
+          "description": "A DC 10 Sleight of Hand check lets you palm a coin-sized, unattended object. Performing a minor feat of legerdemain, such as making a coin disappear, also has a DC of 10 unless an observer is determined to note where the item went.\n\nWhen you use this skill under close observation, your skill check is opposed by the observer's Perception check. The observer's success doesn't prevent you from performing the action, just from doing it unnoticed.\n\nYou can hide a small object (including a light weapon or an easily concealed ranged weapon, such as a dart, sling or hand crossbow) on your body. Your Sleight of Hand check is opposed by the Perception check of anyone observing you or of anyone frisking you. In the latter case, the searcher gains a +4 bonus on the Perception check, since it's generally easier to find such an object than to hide it. A dagger is easier to hide than most light weapons and grants you a +2 bonus on your Sleight of Hand check to conceal it. An extraordinarily small object, such as a coin, shuriken or ring, grants you a +4 bonus on your Sleight of Hand check to conceal it and heavy or baggy clothing (such as a cloak) grants you a +2 bonus on the check.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Palm Weapon",
+          "description": "You can draw a light weapon without anyone noticing.",
+          "action": null,
+          "retry": null,
+          "check": "A successful DC 20 Sleight of Hand check allows you to unobtrusively draw a weapon or other object no larger or longer than a light weapon (which includes potions, but not wands or alchemist bombs). Observers can notice you drawing the item as normal with opposed Perception checks. Creatures carefully observing you gain +4 Conviction on this Perception check.",
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Take Something Unnoticed",
+          "description": "Taking something from a creature out of combat follows the same rules as the steal combat maneuver (see Steal Combat Maneuver) besides the following differences.\n\nWhile in combat, you can also use the steal combat maneuver associated with Sleight of Hands (see Steal Combat Maneuver).",
+          "action": "You can choose to either steal the item directly (1 action) or try do so unnoticed (2 actions). In the latter case, the opponent makes a Perception check to detect the attempt, opposed by the Sleight of Hand check result you achieved when you tried to grab the item. An opponent who succeeds on this check notices the attempt, regardless of whether you got the item.",
+          "retry": "A second attempt against the same target or an observer who noticed your previous attempt increases the DC for the task by 10.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Tie up someone",
+          "description": "You can tie up someone with a Sleight of Hands checks. The DC to Escape the binding is equal to the result of your check. The check is kept secret and not made until the target tries to escape.",
+          "action": "Tying up a creature requires 3 actions and the creature must willingly let you do so or be paralyzed, immobilized, or sufficiently restrained.",
+          "retry": "No, unless some obvious clue is revealed you are convinced you did a great job.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Spellcraft",
+      "parent_skill": null,
+      "ability_score": "Int",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Craft magic items, identify spells being cast, learn/prepare spell from spellbook",
+      "description": "You are skilled at the art of casting spells, identifying magic items, crafting magic items and identifying spells as they are being cast.\n\nSpellcraft is used whenever your knowledge and skill of the technical art of casting a spell or crafting a magic item comes into question. This skill is also used to identify the properties of magic items in your possession through the use of spells such as detect magic and identify. The DC of this check varies depending upon the task at hand.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [
+        {
+          "name": "Spellcraft DCs",
+          "table": ">>Task / Spellcraft DC\nIdentify a spell as it is being cast | 15 + spell level\nLearn a spell from a spellbook or scroll | 15 + spell level\nPrepare a spell from a borrowed spellbook | 15 + spell level\nIdentify the properties of a magic item using detect magic | 15 + item's caster level\nDecipher a scroll | 20 + spell level\nCraft a magic item | Varies by item",
+          "notes": []
+        }
+      ],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Craft Magic Items",
+          "description": "Making a Spellcraft check to craft a magic item is made as part of the creation process.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Determine Properties",
+          "description": "Attempting to ascertain the properties of a magic item takes 3 rounds per item to be identified and you must be able to thoroughly examine the object.",
+          "action": null,
+          "retry": "When using detect magic or identify to learn the properties of magic items, you can only attempt to ascertain the properties of an individual item once per day. Additional attempts reveal the same results.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Identify Spell being Cast",
+          "description": "Identifying a spell as it is being cast requires no action, but you must be able to clearly see the spell as it is being cast and this incurs the same penalties as a Perception skill check due to distance, poor conditions and other factors.",
+          "action": null,
+          "retry": "You can't retry checks made to identify a spell.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Learn Spell from Spellbook",
+          "description": "Learning a spell from a spellbook takes 1 hour per level of the spell (Cantrips take 30 minutes).",
+          "action": null,
+          "retry": "If you fail to learn a spell from a spellbook or scroll, you must wait at least 1 week before you can try again.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Prepare Spell from Spellbook",
+          "description": "Preparing a spell from a borrowed spellbook doesn't add any time to your spell preparation.",
+          "action": null,
+          "retry": "If you fail to prepare a spell from a borrowed spellbook, you can't try again until the next day.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Stealth",
+      "parent_skill": null,
+      "ability_score": "Dex",
+      "trained_only": false,
+      "armor_check_penalty": true,
+      "short_description": "Hide, hide behind creatures, sniping",
+      "description": "You are skilled at avoiding detection, allowing you to slip past foes or strike from an unseen position. This skill covers hiding and moving silently.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [
+        {
+          "name": "Size",
+          "description": "Creatures gain a bonus or penalty on Stealth checks based on their size: Fine +8, Diminutive +4, Tiny +2, Small +1, Medium +0, Large -1, Huge -2, Gargantuan -4, Colossal -8 (See Table: Size Modifiers)."
+        },
+        {
+          "name": "Being Observed",
+          "description": "If people are observing you using any of their senses (but typically sight), you can't use Stealth. Against most creatures, finding cover or concealment allows you to use Stealth. If your observers are momentarily distracted (such as by a Deception check), you can attempt to use Stealth. While the others turn their attention from you, you can attempt a Stealth check if you can get to an unobserved place of some kind. This check, however, is made at a -10 penalty because you have to move fast."
+        }
+      ],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Hide",
+          "description": "Your Stealth check is opposed by the Perception check of anyone who might notice you. Creatures that fail to beat your Stealth check are not aware of you and treat you as if you had total concealment. You can move up to half your normal speed and use Stealth at no penalty. When moving at a speed greater than half but less than your normal speed, you suffer a -5 penalty. It's impossible to use Stealth while attacking, running or charging.\n\nBreaking Stealth: When you start your turn using Stealth, you can leave cover or concealment and remain unobserved as long as you succeed at a Stealth check and end your turn in cover or concealment. Your Stealth immediately ends after you make an attack roll, whether or not the attack is successful (except when sniping as noted below).",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Hide behind Creatures",
+          "description": "Large bodies that break your opponent's line of sight can sometimes be just as useful as darkness for hiding your position.\n\nYou can also hide from a creature by staying under its own body if it is at least two size categories larger than you and you are in its space. Such attempts also suffer a -10 penalty or -20 penalty if the creature is aware you are in the area. If the creature moves away from you, you are automatically revealed, unless you have readied an action to move with it.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": "Normally the lesser cover provided by other creatures is not sufficient to allow you to attempt a Stealth check. Lesser cover provided by creatures at least one size category larger than you does allow you to attempt Stealth checks against other creatures not already aware of your presence at a -10 penalty. If the creature providing the cover knows which square you occupy and is trying to avoid concealing you, this penalty increases to -20.",
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "Create Diversion to Hide",
+              "description": "Deception can allow you to use Stealth while people are aware of you (see Deception).",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Sniping",
+          "description": "If you've already successfully used Stealth at least 10 feet from your target, you can make one ranged attack and then immediately use Stealth again. You suffer a -20 penalty on your Stealth check to maintain your location unknown.",
+          "action": "Using Stealth immediately after a ranged attack requires 1 action.",
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        }
+      ]
+    },
+    {
+      "name": "Survival",
+      "parent_skill": null,
+      "ability_score": "Wis",
+      "trained_only": false,
+      "armor_check_penalty": false,
+      "short_description": "Avoid getting lost/natural hazards, follow tracks, survive in the wilderness",
+      "description": "You are skilled at surviving in the wild and at navigating in the wilderness. You also excel at following trails and tracks left by others.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Avoid Getting Lost/Natural Hazards",
+          "description": "You can use the Survival skill to avoid getting lost or avoid natural hazards and you make a Survival check whenever the situation calls for one.",
+          "action": null,
+          "retry": "To avoid getting lost or avoid natural hazards, you make a Survival check whenever the situation calls for one. Retries to avoid getting lost in a specific situation or to avoid a specific natural hazard are not allowed. For finding tracks, you can retry a failed check after 1 hour (outdoors) or 10 minutes (indoors) of searching.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Follow Tracks",
+          "description": "To find tracks or to follow them for 1 mile requires a successful Survival check. You must make another Survival check every time the tracks become difficult to follow. If you are not trained in this skill, you can make untrained checks to find tracks, but you can follow them only if the DC for the task is 10 or lower. Alternatively, you can use the Perception skill to find a footprint or similar sign of a creature's passage using the same DCs, but you can't use Perception to follow tracks, even if someone else has already found them.\n\nYou move at half your normal speed while following tracks (or at your normal speed with a -5 penalty on the check or at up to twice your normal speed with a -20 penalty on the check). The DC depends on the surface and the prevailing conditions, as given on table.",
+          "action": "A Survival check made to find tracks requires at least 1 round and it may take even longer.",
+          "retry": "For finding tracks, you can retry a failed check after 1 hour (outdoors) or 10 minutes (indoors) of searching.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Modifiers when Tracking",
+              "table": ">>Surface / Survival DC\nVery soft ground | 5\nSoft ground | 10\nFirm ground | 15\nHard ground | 20",
+              "notes": []
+            },
+            {
+              "name": "Poor visibility",
+              "table": ">>Poor visibility / Survival DC Modifier\nOvercast or moonless night | +6\nMoonlight | +3\nFog or precipitation | +3\nTracked party hides trail (and moves at half speed) | +5",
+              "notes": []
+            },
+            {
+              "name": "Size of creature or creatures being tracked",
+              "table": ">>Size of creature or creatures being tracked / Survival DC Modifier\nFine | +8\nDiminutive | +4\nTiny | +2\nSmall | +1\nMedium | 0\nLarge | -1\nHuge | -2\nGargantuan | -4\nColossal | -8\nEvery three creatures in the group being tracked | -1\nEvery 24 hours since the trail was made | +1\nEvery hour of rain since the trail was made | +1\nFresh snow since the trail was made | +10",
+              "notes": []
+            }
+          ],
+          "sub_uses": []
+        },
+        {
+          "name": "Survive in the Wilderness",
+          "description": "You can keep yourself and others safe and fed in the wild. See Table: Survival DCs by Task for DCs for various tasks that require Survival checks.",
+          "action": "Varies. A single Survival check may represent activity over the course of hours or a full day.",
+          "retry": "For getting along in the wild or for gaining the Fortitude save bonus noted in Table: Survival DCs by Task, you make a Survival check once every 24 hours. The result of that check applies until the next check is made.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Survival DCs by Task",
+              "table": ">>Survival DC / Task\n10 | Get along in the wild. Move up to half your overland speed while hunting and foraging (no food or water supplies needed). You can provide food and water for one other person for every 2 points by which your check result exceeds 10.\n15 | Gain a +2 bonus on all Fortitude saves against severe weather while moving up to half your overland speed or gain a +4 bonus if you remain stationary. You may grant the same bonus to one other character for every 1 point by which your Survival check result exceeds 15.\n15 | Keep from getting lost or avoid natural hazards, such as quicksand.\n15 | Predict the weather up to 24 hours in advance. For every 5 points by which your Survival check result exceeds 15, you can predict the weather for one additional day in advance.",
+              "notes": []
+            }
+          ],
+          "sub_uses": [
+            {
+              "name": "Finding Water",
+              "description": "One of the most vital tasks in traveling deserts is locating the next water source. An individual requires roughly a gallon of water a day while traveling in a desert's heat or more if he wishes to have enough to bathe or cool off. The temperatures around oases are often cooler due to the presence of water and shade, making them important resources for resting, treating sunburn and so on. A gallon of water weighs about 8 pounds, meaning that 3 to 4 days' worth of water constitutes a light load or half of a Medium load, for an average PC. Create water can only conjure 2 gallons per caster level, which makes scrolls or even wands of create water limited in their usefulness when multiple people require water.\n\nThe Survival skill can help characters find water and survive in the wilds, but in deep deserts off of established trade routes, water and food alike are difficult to come by. In these harsh, remote regions, the DCs of Survival checks to get along in the wild increase to 20 and an adventurer can provide food and water for one other person for every 4 points by which the check result exceeds the DC. At the GM's discretion, a roll of a natural 20 can indicate the discovery of a small but reliable oasis.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Use Magic Device",
+      "parent_skill": null,
+      "ability_score": "Cha",
+      "trained_only": true,
+      "armor_check_penalty": false,
+      "short_description": "Activate magic item, cause mishap, read spell, emulate characteristics",
+      "description": "You are skilled at activating magic items, even if you are not otherwise trained in their use.",
+      "requirement": null,
+      "check": null,
+      "action": null,
+      "retry": null,
+      "special": null,
+      "restriction": null,
+      "untrained": null,
+      "modifiers": [],
+      "tables": [],
+      "specializations": [],
+      "uses": [
+        {
+          "name": "Activate Magic Item",
+          "description": "You can use this skill to activate a magic item. Use Magic Device lets you use a magic item as if you had the spell ability or class features of another class, as if you were a different race or as if you were of a different alignment.\n\nYou make a Use Magic Device check each time you activate a device such as a wand. If you are using the check to emulate an alignment or some other quality in an ongoing manner, you need to make the relevant Use Magic Device check once per hour.\n\nYou must consciously choose which requirement to emulate. That is, you must know what you are trying to emulate when you make a Use Magic Device check for that purpose. The DCs for various tasks involving Use Magic Device checks are summarized on the table below.",
+          "action": "None. The Use Magic Device check is made as part of the action required to activate the magic item.",
+          "retry": "Yes, but if you ever roll a natural 1 while attempting to activate an item and you fail, then you can't try to activate that item again for 24 hours.",
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": "You can't take 10 with this skill. You can't aid another on Use Magic Device checks. Only the user of the item may attempt such a check.",
+          "untrained": null,
+          "modifiers": [],
+          "tables": [
+            {
+              "name": "Use Magic Device Skill DCs",
+              "table": ">>Task / Use Magic Device DC\nActivate blindly | 25\nDecipher a written spell | 25 + spell level\nUse a scroll | 20 + caster level\nUse a wand | 20\nEmulate a class feature | 20\nEmulate an ability score | See text\nEmulate a race | 25\nEmulate an alignment | 30",
+              "notes": []
+            }
+          ],
+          "sub_uses": [
+            {
+              "name": "Mishap",
+              "description": "A mishap means that magical energy gets released but doesn't do what you wanted it to do. The default mishaps are that the item affects the wrong target or that uncontrolled magical energy is released, dealing 2d6 points of damage to you. This mishap is in addition to the chance for a mishap that you normally risk when you cast a spell from a scroll that you could not otherwise cast.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Activate Blindly",
+              "description": "Some magic items are activated by special words, thoughts or actions. You can activate such an item as if you were using the activation word, thought or action, even when you're not and even if you don't know it. You do have to perform some equivalent activity in order to make the check. That is, you must speak, wave the item around or otherwise attempt to get it to activate.",
+              "action": "2 actions.",
+              "retry": null,
+              "check": "You get a +2 bonus on your Use Magic Device check if you've activated the item in question at least once before.",
+              "success": "The magic item activates normally.",
+              "failure": "If you fail by 9 or less, you can't activate the device. If you fail by 10 or more, you suffer a mishap.",
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            },
+            {
+              "name": "Use a Wand, Staff or Other Spell Trigger Item",
+              "description": "Normally, to use a wand, you must have the wand's spell on your class spell list. This use of the skill allows you to use a wand as if you had a particular spell on your class spell list. Failing the roll doesn't expend a charge.",
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Cause Mishap",
+          "description": "You can intentionally cause a magic item to produce a mishap.",
+          "action": "Attempting to create a mishap is like activating an item blindly and requires 2 actions during which you try out magic words or other appropriate actions.",
+          "retry": null,
+          "check": "You can cause a magic item to have an intentional magic mishap, as if you had attempted to activate it blindly and failed by 10 or more. The DC to produce an intentional mishap is 30.",
+          "success": "You have some control over the mishap. The item deals 2d6 points of damage to any one creature or object that the item could have targeted if activated normally. You can attempt to aim it, but if you select an invalid target, you take the damage instead.",
+          "failure": "If you fail the check by 9 or less, you create a normal mishap you don't control. If you fail by 10 or more, nothing happens.",
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": []
+        },
+        {
+          "name": "Read Spell",
+          "description": "You can use this skill to read a spell or magical writings.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "Decipher a Written Spell",
+              "description": "This usage works just like deciphering a written spell with Spellcraft, except that the DC is increased by 5.",
+              "action": "1 minute.",
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": []
+            }
+          ]
+        },
+        {
+          "name": "Use a Scroll",
+          "description": "Normally, to cast a spell from a scroll, you must have the scroll's spell on your class spell list. Use Magic Device allows you to use a scroll as if you had a particular spell on your class spell list. The DC is equal to 20 + the caster level of the spell you are trying to cast from the scroll. In addition, casting a spell from a scroll requires a minimum score (10 + spell level) in the appropriate ability. If you don't have a sufficient score in that ability, you must emulate the ability score with a separate Use Magic Device check.",
+          "action": null,
+          "retry": null,
+          "check": null,
+          "success": null,
+          "failure": null,
+          "requirement": null,
+          "special": null,
+          "restriction": null,
+          "untrained": null,
+          "modifiers": [],
+          "tables": [],
+          "sub_uses": [
+            {
+              "name": "Emulating Characteristics",
+              "description": null,
+              "action": null,
+              "retry": null,
+              "check": null,
+              "success": null,
+              "failure": null,
+              "requirement": null,
+              "special": null,
+              "restriction": null,
+              "untrained": null,
+              "modifiers": [],
+              "tables": [],
+              "sub_uses": [
+                {
+                  "name": "Emulate an Ability Score",
+                  "description": "To cast a spell from a scroll, you need a high score in the appropriate ability (Intelligence for wizard spells, Wisdom for divine spells or Charisma for sorcerer or bard spells). Your effective ability score (appropriate to the class you're emulating when you try to cast the spell from the scroll) is your Use Magic Device check result minus 15. If you already have a high enough score in the appropriate ability, you don't need to make this check.",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                },
+                {
+                  "name": "Emulate an Alignment",
+                  "description": "Some magic items have positive or negative effects based on the user's alignment. Use Magic Device lets you use these items as if you were of an alignment of your choice. You can emulate only one alignment at a time.",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                },
+                {
+                  "name": "Emulate a Class Feature",
+                  "description": "Sometimes you need to use a class feature to activate a magic item. In this case, your effective level in the emulated class equals your Use Magic Device check result minus 20. This skill doesn't let you actually use the class feature of another class. It just lets you activate items as if you had that class feature. If the class whose feature you are emulating has an alignment requirement, you must meet it, either honestly or by emulating an appropriate alignment with a separate UMD check (see above).",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                },
+                {
+                  "name": "Emulate a Race",
+                  "description": "Some magic items work only for members of certain races or work better for members of those races. You can use such an item as if you were a member of a race of your choice. You can emulate only one race at a time.",
+                  "action": null,
+                  "retry": null,
+                  "check": null,
+                  "success": null,
+                  "failure": null,
+                  "requirement": null,
+                  "special": null,
+                  "restriction": null,
+                  "untrained": null,
+                  "modifiers": [],
+                  "tables": [],
+                  "sub_uses": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

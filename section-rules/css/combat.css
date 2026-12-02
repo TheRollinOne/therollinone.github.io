@@ -1,0 +1,122 @@
+.combat-details {
+  margin-top: 14px;
+}
+
+#combatSidebarToc ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.combat-overview,
+.combat-section,
+.combat-entry {
+  padding: 16px 18px;
+  border: 1px solid var(--hairline);
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  background: var(--ink-2);
+}
+
+.combat-overview-title,
+.combat-section-title,
+.combat-entry-title {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+}
+
+.combat-overview-title,
+.combat-section-title {
+  font-size: 1.725rem;
+}
+
+.combat-section,
+.combat-rule {
+  margin-top: 18px;
+}
+
+.combat-section {
+  padding-top: 14px;
+}
+
+.combat-rule-title {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 1.35rem;
+}
+
+.combat-rule--nested {
+  margin: 12px 0 0 14px;
+  padding: 10px 0 10px 14px;
+  border-left: 1px solid var(--hairline);
+}
+
+.combat-rule--nested .combat-rule-title {
+  font-size: 1.2rem;
+}
+
+.combat-text {
+  color: var(--parchment-dim);
+  line-height: 1.55;
+}
+
+.combat-entry {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-left-width: 3px;
+}
+
+.combat-entry-title {
+  margin-bottom: 4px;
+  font-size: 1.3rem;
+}
+
+.combat-entry-summary,
+.combat-entry-meta {
+  margin: 0 0 8px;
+  color: var(--parchment-dim);
+}
+
+.combat-entry-meta b {
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-variant: small-caps;
+}
+
+.combat-entry-field {
+  margin-top: 10px;
+}
+
+.combat-entry-field .entry-section-title,
+.combat-table-section .entry-section-title {
+  margin: 0 0 6px;
+}
+
+.combat-tables {
+  margin-top: 12px;
+}
+
+.combat-table-section + .combat-table-section {
+  margin-top: 18px;
+}
+
+.combat-table-notes {
+  margin: 6px 0 0;
+  padding-left: 0;
+  color: var(--parchment-dim);
+  list-style: none;
+  line-height: 1.55;
+}
+
+.combat-action-link,
+.combat-maneuver-link {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.combat-action-link:hover,
+.combat-maneuver-link:hover {
+  color: var(--parchment);
+}

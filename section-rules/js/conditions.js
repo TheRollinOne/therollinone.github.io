@@ -10,6 +10,7 @@
     { type: 'death', label: 'Death' }
   ];
 
+  // Start with the first available condition in the sidebar's category order.
   conditions.forEach((condition, index) => {
     condition._idx = index;
   });
@@ -20,47 +21,51 @@
     .find(Boolean);
   state.selectedIndex = firstCondition ? firstCondition._idx : null;
 
-  function render(){
-    const title = document.getElementById('conditionsTitle');
-    if (title) title.textContent = 'Conditions';
-    const list = document.getElementById('conditionList');
-    list.innerHTML = conditionGroups.map((group) => {
+  function renderSidebarToc(){
+    const toc = document.getElementById('conditionSidebarToc');
+    if (!toc) return;
+
+    // The row count makes grid auto-flow fill column one before column two.
+    toc.innerHTML = conditionGroups.map((group) => {
       const groupedConditions = conditions.filter((condition) =>
         String(condition.type || '').toLowerCase() === group.type
       );
 
       return `
-        <section class="condition-group condition-group--${group.type}">
-          <h2 class="condition-group-title">${group.label}</h2>
-          <div class="condition-button-grid">
+        <section class="condition-sidebar-group">
+          <h2 class="categoryheading">${group.label}</h2>
+          <ul style="--toc-rows: ${Math.max(1, Math.ceil(groupedConditions.length / 2))}">
             ${groupedConditions.map((condition) => `
-              <button
-                type="button"
-                class="condition-button${state.selectedIndex === condition._idx ? ' selected' : ''}"
-                data-condition-index="${condition._idx}"
-                aria-pressed="${state.selectedIndex === condition._idx}"
-                ${state.selectedIndex === condition._idx ? 'disabled' : ''}
-              >${escapeHtml(condition.name)}</button>
-            `).join('') || '<p class="condition-group-empty">No conditions listed.</p>'}
-          </div>
+              <li>
+                <a
+                  class="link${state.selectedIndex === condition._idx ? ' selected' : ''}"
+                  href="#conditions"
+                  data-sidebar-condition-index="${condition._idx}"
+                  ${state.selectedIndex === condition._idx ? 'aria-current="location"' : ''}
+                >${escapeHtml(condition.name)}</a>
+              </li>
+            `).join('')}
+          </ul>
         </section>`;
     }).join('');
 
-    list.querySelectorAll('[data-condition-index]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const index = Number(button.dataset.conditionIndex);
-        if (state.selectedIndex === index) return;
-        state.selectedIndex = index;
-        render();
-        if (state.selectedIndex !== null) {
-          document.getElementById('conditionDetails')?.scrollIntoView({
-            block: 'nearest',
-            behavior: 'smooth'
-          });
+    toc.querySelectorAll('[data-sidebar-condition-index]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const index = Number(link.dataset.sidebarConditionIndex);
+        if (state.selectedIndex !== index) {
+          state.selectedIndex = index;
+          render();
         }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       });
     });
+  }
 
+  function render(){
+    const title = document.getElementById('conditionsTitle');
+    if (title) title.textContent = 'Conditions';
+    renderSidebarToc();
     renderDetails();
   }
 
@@ -76,7 +81,6 @@
 
     const description = condition.description
       ? `<section class="condition-details-section">
-          <div class="entry-section-title">Description</div>
           <div class="condition-details-description">${htmlFormatDescription(condition.description)}</div>
         </section>`
       : '';
@@ -106,9 +110,10 @@
 
   window.RULES_ROUTE_MOUNT = window.RULES_ROUTE_MOUNT || {};
   window.RULES_ROUTE_MOUNT.conditions = function(mount){
-    const list = mount.querySelector('#conditionList');
     const details = mount.querySelector('#conditionDetails');
-    if (!list || !details) return;
+    if (!details) return;
     render();
   };
+
+  renderSidebarToc();
 })();
