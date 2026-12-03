@@ -41,6 +41,14 @@ function htmlFormatItalic(escapedHtml){
   return (escapedHtml || '').replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<i>$1</i>');
 }
 
+// Wrap every "At X level" reference, not just a paragraph-opening one.
+function htmlFormatLevelReferences(escapedHtml){
+  return (escapedHtml || '').replace(
+    /At (?:1st|2nd|3rd|(?:4|5|6|7|8|9|1[0-9]|20)th) level\b/g,
+    match => `<strong class="level-opening">${match}</strong>`
+  );
+}
+
 // Short leading "Label:" (up to 5 words) -> <b>Label:</b>. An optional
 // leading "- " bullet is kept outside the bold. A label that contains "**"
 // is skipped (that line is already explicit bold markup).
@@ -54,14 +62,17 @@ function htmlFormatLabelBold(escapedLine){
 // Escapes plain text, then applies **bold** and *italic*. For table cells and
 // any single field that should only get inline markup (no label bolding).
 function htmlFormatInline(text){
-  return htmlFormatItalic(htmlFormatBold(escapeHtml(text || '')));
+  return htmlFormatItalic(htmlFormatBold(htmlFormatLevelReferences(escapeHtml(text || ''))));
 }
 
 // One line: ">> Heading" -> bold heading; otherwise escape + Label: + ** + *.
 function htmlFormatLine(line){
   const heading = String(line || '').match(/^\s*>>\s*(.*)$/);
   if(heading) return `<b>${htmlFormatInline(heading[1])}</b>`;
-  return htmlFormatItalic(htmlFormatBold(htmlFormatLabelBold(escapeHtml(line || ''))));
+  const escapedLine = escapeHtml(line || '');
+  return htmlFormatItalic(htmlFormatBold(htmlFormatLabelBold(
+    htmlFormatLevelReferences(escapedLine)
+  )));
 }
 
 // Multi-line text without tables: every line through htmlFormatLine.

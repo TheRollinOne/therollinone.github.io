@@ -2,17 +2,34 @@
   initThemeToggle();
 
   const routes = {
-    conditions: { template: 'conditions', title: 'Conditions' },
-    skills: { template: 'skills', title: 'Skills' },
-    'how-skills-work': { template: 'skills', title: 'How Skills Work' },
-    combat: { template: 'combat', title: 'Combat' },
-    magic: { template: 'magic', title: 'Magic' },
+    conditions: { template: 'conditions', title: 'Conditions', section: 'conditions' },
+    skills: { template: 'skills', title: 'Skills', section: 'skills', defaultRoute: 'how-skills-work' },
+    'how-skills-work': { template: 'skills', title: 'How Skills Work', section: 'skills' },
+    combat: { template: 'combat', title: 'Combat', section: 'combat' },
+    magic: { template: 'magic', title: 'Magic', section: 'magic' },
+    classes: { template: 'classes', title: 'Classes', section: 'classes' },
     navigation: { template: 'navigation', title: 'Navigation' }
   };
 
   function getRoute(){
     const route = String(location.hash || '').replace(/^#/, '').trim();
     return routes[route] ? route : 'navigation';
+  }
+
+  function getSidebarRoute(link, currentRoute){
+    const route = link.dataset.rulesRoute;
+    const config = routes[route];
+    if (!config) return route;
+
+    const currentConfig = routes[currentRoute];
+    const currentSection = currentConfig && currentConfig.section
+      ? currentConfig.section
+      : currentRoute;
+    const targetSection = config.section || route;
+    if (link.classList.contains('pageheading') && targetSection === currentSection) {
+      return 'navigation';
+    }
+    return config.defaultRoute || route;
   }
 
   function updateRouteNavigation(route, pageTitle){
@@ -36,6 +53,8 @@
     });
     const overviewLink = document.querySelector('[data-rules-route="how-skills-work"]');
     if (overviewLink) overviewLink.hidden = route !== 'skills' && route !== 'how-skills-work';
+    const classOverviewLink = document.querySelector('.class-overview-link');
+    if (classOverviewLink) classOverviewLink.hidden = route !== 'classes';
   }
 
   function renderRouteContent(route, config, mount){
@@ -65,23 +84,7 @@
   document.querySelectorAll('[data-rules-route]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      const currentRoute = getRoute();
-      const isSelectedParent = (
-        link.dataset.rulesRoute === 'conditions' && currentRoute === 'conditions'
-      ) || (
-        link.dataset.rulesRoute === 'skills' &&
-        (currentRoute === 'skills' || currentRoute === 'how-skills-work')
-      ) || (
-        link.dataset.rulesRoute === 'combat' && currentRoute === 'combat'
-      ) || (
-        link.dataset.rulesRoute === 'magic' && currentRoute === 'magic'
-      );
-      const route = isSelectedParent
-        ? 'navigation'
-        : link.dataset.rulesRoute === 'skills'
-          ? 'how-skills-work'
-          : link.dataset.rulesRoute;
-      navigate(route);
+      navigate(getSidebarRoute(link, getRoute()));
     });
   });
 

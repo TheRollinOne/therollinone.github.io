@@ -1,0 +1,247 @@
+.class-sidebar-group + .class-sidebar-group,
+.class-sidebar-group:first-child {
+  margin-top: 12px;
+}
+
+.class-details {
+  margin-top: 14px;
+}
+
+.class-overview,
+.class-entry {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--hairline);
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  background: var(--ink);
+}
+
+.class-overview-title,
+.class-entry-title,
+.class-rule-title {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+}
+
+.class-overview-title,
+.class-entry-title {
+  font-size: 1.725rem;
+}
+
+.class-rule-title {
+  font-size: 1.35rem;
+}
+
+.class-text {
+  color: var(--parchment-dim);
+  line-height: 1.55;
+}
+
+.class-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0;
+  color: var(--parchment-dim);
+}
+
+.class-fact {
+  white-space: nowrap;
+}
+
+.class-fact + .class-fact::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--gold);
+}
+
+.class-detail-section .entry-section-title {
+  color: var(--gold);
+}
+
+.class-detail-section {
+  margin-top: 16px;
+}
+
+.class-detail-section > .entry-section-title {
+  margin: 0 0 6px;
+}
+
+.class-skills-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.class-skill-ranks {
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  font-weight: 400;
+}
+
+.class-skill-ranks-value {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.class-skills {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--parchment-dim);
+  columns: 3;
+  column-gap: 24px;
+  line-height: 1.55;
+}
+
+.class-skills li {
+  break-inside: avoid;
+}
+
+.class-rule {
+  margin-top: 14px;
+}
+
+.class-entry > .class-rule {
+  margin-top: 22.4px;
+}
+
+.class-rule--nested {
+  margin: 12px 0 0 14px;
+  padding: 10px 0 10px 14px;
+  border-left: 2.5px solid color-mix(in srgb, var(--gold) 75%, var(--ink-2));
+  border-radius: 0 6px 6px 0;
+  background: var(--ink-2);
+}
+
+.class-rule:not(.class-rule--nested) > .class-rule--nested {
+  margin-top: 17px;
+}
+
+.class-rule--nested .class-rule-title {
+  font-size: 1.2rem;
+}
+
+.class-table-section {
+  margin-top: 18px;
+}
+
+.class-table-section .entry-section-title {
+  margin: 0 0 6px;
+}
+
+.class-table--level .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.class-table--level .desc-table th,
+.class-table--level .desc-table td,
+.class-table--spell-slots .desc-table th,
+.class-table--spell-slots .desc-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.class-table--level .desc-table th:nth-child(-n+5),
+.class-table--level .desc-table td:nth-child(-n+5) {
+  width: 7rem;
+  min-width: 7rem;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+.class-table--level .desc-table th:nth-child(6),
+.class-table--level .desc-table td:nth-child(6) {
+  width: auto;
+  min-width: 8rem;
+}
+
+.class-table--level .desc-table th:nth-child(n+7),
+.class-table--level .desc-table td:nth-child(n+7) {
+  width: 6rem;
+  min-width: 6rem;
+}
+
+.class-table--level .desc-table th:nth-child(n+7) {
+  white-space: normal;
+}
+
+.class-table--spell-slots .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.class-table--spell-slots .desc-table th:first-child,
+.class-table--spell-slots .desc-table td:first-child {
+  width: 7rem;
+  min-width: 7rem;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+.class-table--spell-slots .desc-table th:not(:first-child),
+.class-table--spell-slots .desc-table td:not(:first-child) {
+  width: auto;
+  min-width: 0;
+}
+
+.class-table--spell-slots .desc-table th:not(:first-child) {
+  white-space: normal;
+}
+
+.class-table--spell-slots .desc-table td.class-table-value-change,
+.class-table--level .desc-table td.class-table-value-change {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.class-table-notes {
+  margin: 6px 0 0;
+  padding-left: 0;
+  color: var(--parchment-dim);
+  list-style: none;
+  line-height: 1.55;
+}
+
+.class-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.class-list-link {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.class-list-link:hover {
+  text-decoration: underline;
+}
+
+.class-list-description {
+  margin: 2px 0 0;
+  color: var(--parchment-dim);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .class-skills {
+    columns: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .class-skills {
+    columns: 1;
+  }
+}

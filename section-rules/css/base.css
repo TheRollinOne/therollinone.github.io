@@ -1213,6 +1213,11 @@ select.select-filter:disabled {
   color: var(--parchment);
 }
 
+.level-opening {
+  color: var(--gold);
+  font-weight: 700;
+}
+
 /* 10.5 Monster / NPC stat block (modifier: .entry-card--statblock) */
 .entry-card--statblock .entry-section-title {
   margin-bottom: 4px;

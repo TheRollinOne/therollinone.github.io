@@ -39,12 +39,12 @@
     </div>`;
   }
 
-  function renderRule(rule, depth, isPageRoot){
+  function renderRule(rule, depth, isPageRoot, firstNestedDepth){
     const headingTag = depth === 0 ? 'h3' : depth === 1 ? 'h4' : 'h5';
     const subRules = Array.isArray(rule.sub_rules) ? rule.sub_rules : [];
     const className = isPageRoot
       ? 'magic-rule magic-rule--root'
-      : `magic-rule${depth ? ' magic-rule--nested' : ''}`;
+      : `magic-rule${depth > firstNestedDepth ? ' magic-rule--nested' : ''}`;
 
     return `<section class="${className}">
       ${rule.name ? `<${headingTag} class="magic-rule-title">${escapeHtml(rule.name)}</${headingTag}>` : ''}
@@ -52,7 +52,9 @@
         ? `<div class="magic-text">${htmlFormatDescription(rule.description)}</div>`
         : ''}
       ${renderTables(rule.tables)}
-      ${subRules.map(subRule => renderRule(subRule, depth + 1, false)).join('')}
+      ${subRules.map(subRule =>
+        renderRule(subRule, depth + 1, false, firstNestedDepth)
+      ).join('')}
     </section>`;
   }
 
@@ -69,7 +71,7 @@
   function renderRulePage(index){
     const rule = rules[index];
     if (!rule) throw new Error(`Could not find magic rule ${index}.`);
-    return renderRule(rule, 0, true);
+    return renderRule(rule, 0, true, 1);
   }
 
   function renderSectionPage(index){
@@ -82,7 +84,7 @@
           ? `<div class="magic-text">${htmlFormatDescription(section.description)}</div>`
           : ''}
         ${(Array.isArray(section.rules) ? section.rules : [])
-          .map(rule => renderRule(rule, 0, false))
+          .map(rule => renderRule(rule, 0, false, 0))
           .join('')}
       </section>`;
   }

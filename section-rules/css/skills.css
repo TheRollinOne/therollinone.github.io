@@ -4,7 +4,7 @@
   border: 1px solid var(--hairline);
   border-left: 5px solid var(--gold);
   border-radius: 8px;
-  background: var(--ink-2);
+  background: var(--ink);
 }
 
 .skill-details h2 {
@@ -136,6 +136,13 @@
   border-top: 1px solid var(--hairline);
 }
 
+.skill-use:not(.skill-use--depth-0) {
+  padding: 10px 14px;
+  border-left: 2.5px solid color-mix(in srgb, var(--gold) 75%, var(--ink-2));
+  border-radius: 0 6px 6px 0;
+  background: var(--ink-2);
+}
+
 .skill-use > h3,
 .skill-use > h4,
 .skill-use > h5 {
@@ -167,6 +174,10 @@
   padding-top: 10px;
 }
 
+.skill-subuses > .skill-use--depth-1 {
+  margin-top: 17px;
+}
+
 .skill-children {
   margin-top: 18px;
   padding-top: 14px;
@@ -178,6 +189,10 @@
   color: var(--gold);
   font-family: 'Cinzel', serif;
   font-size: 1.38rem;
+}
+
+.skill-children > .skill-use--depth-1 {
+  margin-top: 25px;
 }
 
 .skills-overview-link {
@@ -223,7 +238,7 @@
   border: 1px solid var(--hairline);
   border-left: 5px solid var(--gold);
   border-radius: 8px;
-  background: var(--ink-2);
+  background: var(--ink);
 }
 
 .skills-overview[hidden] {
@@ -254,11 +269,17 @@
 .skills-overview-rule--nested {
   margin: 12px 0 0 14px;
   padding: 10px 0 10px 14px;
-  border-left: 1px solid var(--hairline);
+  border-left: 2.5px solid color-mix(in srgb, var(--gold) 75%, var(--ink-2));
+  border-radius: 0 6px 6px 0;
+  background: var(--ink-2);
 }
 
 .skills-overview-rule--nested + .skills-overview-rule--nested {
-  margin-top: 8px;
+  margin-top: 11px;
+}
+
+.skills-overview-rule:not(.skills-overview-rule--nested) > .skills-overview-rule--nested:first-of-type {
+  margin-top: 17px;
 }
 
 .skills-overview-table {
