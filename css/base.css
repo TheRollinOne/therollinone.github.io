@@ -85,6 +85,19 @@ body {
   line-height: 1.5;
 }
 
+.content-link,
+.content-link:visited,
+.content-link:hover,
+.content-link:active {
+  color: var(--gold);
+  font-style: normal;
+  text-decoration: underline;
+}
+
+.format-label {
+  color: var(--gold);
+}
+
 ::selection {
   background: var(--gold);
   color: var(--ink);
@@ -128,7 +141,7 @@ body {
   padding: 20px 22px 40px;
 
   background: var(--ink-2);
-  border-right: 1px solid var(--hairline);
+  border-right: 2px solid var(--gold);
 }
 
 /* Narrow screens: sidebar becomes a normal block above the list */

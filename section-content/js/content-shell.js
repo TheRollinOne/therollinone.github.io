@@ -1,0 +1,508 @@
+// Content section shell: persistent sidebar + SPA-style main content.
+//
+// Everything is driven by the page list in data/pages.json, injected by the
+// build as window.CONTENT_PAGE_LIST = [{ id, title }]. For each listed page
+// the build also injects its HTML template (CONTENT_PAGE_TEMPLATES[id]) and
+// JSON data (CONTENT_PAGE_DATA[id]), and loads js/<id>.js, which registers:
+//
+//   window.CONTENT_PAGE_HANDLERS[id] = {
+//     getEntries(data) -> [{ label, depth? }]   // optional: sub-pages shown in
+//                                               // the sidebar and navigation
+//     render(mount, { page, data, entries, selectedIndex })  // optional
+//     decorate(mount, { page, entries, selectedIndex })     // optional: runs after render
+//   }
+//
+// The shell renders the sidebar headings, each page's entry list, and the
+// navigation page from that information, so adding a page needs no shell edits.
+(function(){
+  initThemeToggle();
+
+  const NAVIGATION_ROUTE = 'navigation';
+  // Pages show in data/pages.json order in the sidebar and on the navigation page.
+  const pageList = Array.isArray(window.CONTENT_PAGE_LIST) ? window.CONTENT_PAGE_LIST : [];
+  const templates = window.CONTENT_PAGE_TEMPLATES || {};
+  const pageData = window.CONTENT_PAGE_DATA || {};
+  const handlers = window.CONTENT_PAGE_HANDLERS || {};
+
+  const pagesById = new Map(pageList.map(page => [page.id, page]));
+  const entryCache = new Map();
+  const selectedEntry = new Map();
+
+  function getPage(id){
+    if (id === NAVIGATION_ROUTE) return { id: NAVIGATION_ROUTE, title: 'Navigation' };
+    return pagesById.get(id) || null;
+  }
+
+  // Entries are computed once per page. A failing page throws here, and the
+  // caller shows the error instead of breaking the whole shell.
+  function getEntries(id){
+    if (entryCache.has(id)) return entryCache.get(id);
+    const handler = handlers[id];
+    const entries = handler && typeof handler.getEntries === 'function'
+      ? handler.getEntries(pageData[id])
+      : [];
+    if (!Array.isArray(entries)) throw new Error(`Page "${id}" getEntries() must return an array.`);
+    entryCache.set(id, entries);
+    return entries;
+  }
+
+  function tocRows(count){
+    return Math.max(1, Math.ceil(count / 2));
+  }
+
+  // Entries may carry their own `index` (e.g. a subset from getChildEntries);
+  // otherwise their position in the array is used. With showSummary, an
+  // entry's data.summary is shown under its link.
+  function entryListHtml(id, entries, selectedIndex, linkClass, listClass = '', { showSummary = false, columns = 1 } = {}){
+    const nested = entries.some(entry => entry.depth);
+    const classes = [listClass, nested ? 'content-entry-list--nested' : '', columns === 2 ? 'content-entry-list--two-columns' : ''];
+    return `
+      <ul class="${classes.filter(Boolean).join(' ')}" style="--toc-rows: ${tocRows(entries.length)}">
+        ${entries.map((entry, position) => {
+          const index = Number.isInteger(entry.index) ? entry.index : position;
+          return `
+          <li><a
+            class="${linkClass}${entry.depth ? ' content-entry-link--nested' : ''}${index === selectedIndex ? ' selected' : ''}"
+            href="#${id}"
+            data-content-page="${id}"
+            data-content-entry="${index}"
+            ${entry.depth ? `style="margin-left: ${entry.depth * 12}px"` : ''}
+            ${index === selectedIndex ? 'aria-current="location"' : ''}
+          >${escapeHtml(entry.label || '')}</a>${showSummary && entry.data && typeof entry.data.summary === 'string' && entry.data.summary.trim()
+            ? `<span class="content-entry-summary">${htmlFormatInline(entry.data.summary)}</span>`
+            : ''}</li>`;
+        }).join('')}
+      </ul>`;
+  }
+
+  // Page index (sidebar and navigation page): entries split into groups.
+  // - Pinned top-level entries without sub-pages form a group, in the page's
+  //   column layout, with a stylised line under it.
+  // - A pinned top-level entry with sub-pages is a sub-heading (with its own
+  //   line) that breaks the list; its sub-pages follow in their own list.
+  // - Other entries keep the page's column layout.
+  function hasOwnContent(data){
+    return Boolean(data && (
+      (typeof data.content === 'string' && data.content.trim()) ||
+      (Array.isArray(data.sections) && data.sections.length) ||
+      (Array.isArray(data.embeds) && data.embeds.length)
+    ));
+  }
+
+  // Entry shown when a page is opened without a chosen entry: the first one
+  // with its own content, so a group heading such as Conditions' "Negative"
+  // opens its first condition ("Bleeding") instead of an empty page.
+  function selectedIndexFor(id, entries){
+    if (selectedEntry.has(id)) return selectedEntry.get(id) || 0;
+    const index = entries.findIndex(entry => hasOwnContent(entry.data));
+    return index < 0 ? 0 : index;
+  }
+
+  // Every content page: an explicit bold label at the start of a line
+  // (e.g. "**Hit Dice:** d8") gets the same theme-coloured style as the labels
+  // format.js bolds automatically (.format-label).
+  function mergeSingleHeadings(root){
+    // Every content page: a table whose header has text only in its first cell
+    // (e.g. ">>Elemental Arcane Schools List" over name rows) gets one merged,
+    // centred title cell, and its columns share the width equally.
+    root.querySelectorAll('.desc-table').forEach(table => {
+      const head = table.tHead && table.tHead.rows[0];
+      if (!head || head.cells.length < 2 || !head.cells[0].textContent.trim()) return;
+      if (Array.from(head.cells).slice(1).some(cell => cell.textContent.trim())) return;
+      const columns = head.cells.length;
+      while (head.cells.length > 1) head.deleteCell(-1);
+      head.cells[0].colSpan = columns;
+      const wrap = table.closest('.desc-table-wrap');
+      if (wrap) wrap.classList.add('desc-table-wrap--single-heading');
+    });
+  }
+
+  function markBoldLabels(root){
+    root.querySelectorAll('b:not(.format-label), strong:not(.format-label)').forEach(bold => {
+      if (!/:\s*$/.test(bold.textContent)) return;
+      let previous = bold.previousSibling;
+      while (previous && previous.nodeType === Node.TEXT_NODE && /^\s*(?:-\s*)?$/.test(previous.textContent)) {
+        previous = previous.previousSibling;
+      }
+      if (!previous || previous.nodeName === 'BR') bold.classList.add('format-label');
+    });
+  }
+
+  function entryIndexHtml(id, entries, selectedIndex, linkClass, listClass = '', { columns = 1, pinnedColumns = columns, linkEmptyHeadings = true } = {}){
+    const groups = [];
+    let current = null;
+    function push(type, entry){
+      if (!current || current.type !== type) {
+        current = { type, entries: [] };
+        groups.push(current);
+      }
+      current.entries.push(entry);
+    }
+
+    for (let index = 0; index < entries.length; index++) {
+      const entry = Object.assign({}, entries[index], { index });
+      const depth = entry.depth || 0;
+      const isPinned = depth === 0 && entry.data && entry.data.pinned === true;
+      const children = depth === 0 ? getChildEntries(entries, index) : [];
+
+      if (isPinned && children.length) {
+        groups.push({ type: 'heading', heading: entry, entries: children });
+        current = null;
+        index += children.length;
+      } else if (isPinned) {
+        push('pinned', entry);
+      } else {
+        push('plain', entry);
+      }
+    }
+
+    return `<div class="content-entry-groups">${groups.map((group, position) => {
+      if (group.type === 'heading') {
+        const { heading } = group;
+        const selected = heading.index === selectedIndex;
+        // With linkEmptyHeadings: false, a sub-heading whose page has no text of
+        // its own (only sub-pages, e.g. Conditions > Negative) is a plain label.
+        if (!linkEmptyHeadings && !hasOwnContent(heading.data)) {
+          return `
+          <span class="${linkClass} content-entry-heading content-entry-heading--static">${escapeHtml(heading.label || '')}</span>
+          ${entryListHtml(id, group.entries, selectedIndex, linkClass, listClass, { columns })}`;
+        }
+        return `
+          <a class="${linkClass} content-entry-heading${selected ? ' selected' : ''}"
+            href="#${id}"
+            data-content-page="${id}"
+            data-content-entry="${heading.index}"
+            ${selected ? 'aria-current="location"' : ''}
+          >${escapeHtml(heading.label || '')}</a>
+          ${entryListHtml(id, group.entries, selectedIndex, linkClass, listClass, { columns })}`;
+      }
+      if (group.type === 'pinned') {
+        const lined = position < groups.length - 1 && groups[position + 1].type !== 'heading';
+        return `<div class="content-entry-pinned${lined ? ' content-entry-pinned--lined' : ''}">
+          ${entryListHtml(id, group.entries, selectedIndex, linkClass, listClass, {
+            // A single pinned entry (e.g. How Skills Work) takes the full width.
+            columns: group.entries.length > 1 ? pinnedColumns : 1
+          })}
+        </div>`;
+      }
+      return entryListHtml(id, group.entries, selectedIndex, linkClass, listClass, { columns });
+    }).join('')}</div>`;
+  }
+
+  // All entries nested under entries[parentIndex] (they follow it with a
+  // greater depth), with depth made relative to the parent's children.
+  function getChildEntries(entries, parentIndex){
+    const parentDepth = entries[parentIndex].depth || 0;
+    const children = [];
+    for (let index = parentIndex + 1; index < entries.length; index++) {
+      const depth = entries[index].depth || 0;
+      if (depth <= parentDepth) break;
+      children.push(Object.assign({}, entries[index], { index, depth: depth - parentDepth - 1 }));
+    }
+    return children;
+  }
+
+  // Shared "Contents" index of an entry's sub-pages, for any page to place
+  // after its own content. Hidden by default: shown only when the entry's data
+  // sets "show_index": true (e.g. Conditions > Negative).
+  function subPageIndexHtml(pageId, entries, selectedIndex){
+    const entry = entries[selectedIndex];
+    if (!entry || !entry.data || entry.data.show_index !== true) return '';
+    const children = getChildEntries(entries, selectedIndex);
+    if (!children.length) return '';
+    return `
+      <nav class="content-page-subpages" aria-label="${escapeHtml(entry.label || '')} pages">
+        <h2 class="categoryheading">Contents</h2>
+        ${entryListHtml(pageId, children, -1, 'navigation-page-link', 'navigation-page-list', { showSummary: true })}
+      </nav>`;
+  }
+
+  // ---- Embeds ("content bubbles") ----------------------------------------------
+  // An entry or section with "embeds": [{ page, path, id?, expanded? }] shows
+  // each referenced section of another page in a bubble, read live from that
+  // page's data. Every bubble is collapsible: its header ("From ..." + title)
+  // stays visible and clicking it toggles the body.
+  //   expanded: true  the body starts open; otherwise it starts collapsed.
+  //   id: "x"         a content link to it written like any page link
+  //                   ([Counterspell Action](#counterspell-action)) toggles it too.
+  // Pages render a list with embedsHtml(embeds), or one bubble with
+  // embedHtml(ref), both on window.ContentShell.
+
+  function embedSectionHtml(node, depth){
+    const headingLevel = Math.min(depth + 4, 6);
+    return `<section class="content-embed-section">
+      ${node.name ? `<h${headingLevel} class="content-embed-subtitle">${escapeHtml(node.name)}</h${headingLevel}>` : ''}
+      ${typeof node.content === 'string' && node.content.trim()
+        ? `<div class="content-embed-text">${htmlFormatDescription(node.content)}</div>`
+        : ''}
+      ${(node.sections || []).map(child => embedSectionHtml(child, depth + 1)).join('')}
+    </section>`;
+  }
+
+  let embedBodyCount = 0; // unique body ids for bubbles without an "id"
+
+  function embedHtml(ref){
+    const embedId = typeof ref.id === 'string' && ref.id ? ref.id : '';
+    const expanded = ref.expanded === true;
+    try {
+      const { node, pageNode } = window.ContentEmbeds.resolveEmbed(pageData, ref);
+      const entries = getEntries(ref.page);
+      const entryIndex = entries.findIndex(entry => entry.data === pageNode);
+      const page = getPage(ref.page);
+      const sourceLabel = `${page ? page.title : ref.page}${entryIndex >= 0 ? ` › ${entries[entryIndex].label}` : ''}`;
+      const source = entryIndex >= 0
+        ? `<a href="#${ref.page}" data-content-page="${ref.page}" data-content-entry="${entryIndex}">${escapeHtml(sourceLabel)}</a>`
+        : escapeHtml(sourceLabel);
+      const title = node.name || node.sub_page_name || node.page_name || '';
+      const header = `
+        <div class="content-embed-source">From ${source}</div>
+        ${title ? `<h3 class="content-embed-title">${escapeHtml(title)}</h3>` : ''}`;
+      const body = `
+        ${typeof node.content === 'string' && node.content.trim()
+          ? `<div class="content-embed-text">${htmlFormatDescription(node.content)}</div>`
+          : ''}
+        ${(node.sections || []).map(child => embedSectionHtml(child, 0)).join('')}`;
+
+      const bodyId = `content-embed-body-${embedId ? escapeHtml(embedId) : `auto-${++embedBodyCount}`}`;
+      return `<aside class="content-embed content-embed--collapsible${expanded ? ' content-embed--open' : ''}"${embedId ? ` data-embed-id="${escapeHtml(embedId)}"` : ''}>
+        <div class="content-embed-header" role="button" tabindex="0" aria-expanded="${expanded}"
+          aria-controls="${bodyId}">${header}</div>
+        <div class="content-embed-body" id="${bodyId}"${expanded ? '' : ' hidden'}>${body}</div>
+      </aside>`;
+    } catch (error) {
+      console.error(error);
+      return `<aside class="content-embed content-embed--error"${embedId ? ` data-embed-id="${escapeHtml(embedId)}"` : ''}><p class="content-error">${escapeHtml(error.message)}</p></aside>`;
+    }
+  }
+
+  // Expands/collapses a collapsible bubble and syncs every control for it.
+  function toggleEmbed(bubble){
+    const body = bubble.querySelector('.content-embed-body');
+    if (!body) return;
+    body.hidden = !body.hidden;
+    const expanded = String(!body.hidden);
+    bubble.classList.toggle('content-embed--open', !body.hidden);
+    const header = bubble.querySelector('.content-embed-header');
+    if (header) header.setAttribute('aria-expanded', expanded);
+    syncEmbedLinks(bubble);
+  }
+
+  // Content links to a bubble with an id ([label](#id)) mirror its open state.
+  function syncEmbedLinks(bubble){
+    const embedId = bubble.dataset.embedId;
+    const main = document.getElementById('contentRouteContent');
+    if (!embedId || !main) return;
+    const body = bubble.querySelector('.content-embed-body');
+    main.querySelectorAll(`a[href="#${CSS.escape(embedId)}"]`).forEach(link => {
+      link.setAttribute('aria-expanded', String(!!body && !body.hidden));
+    });
+  }
+
+  // Bubbles for an entry/section's "embeds" list (empty string when none).
+  function embedsHtml(embeds){
+    return Array.isArray(embeds) && embeds.length ? embeds.map(embedHtml).join('') : '';
+  }
+
+  // ---- Sidebar -------------------------------------------------------------
+
+  function renderSidebar(){
+    const nav = document.getElementById('contentSidebarNav');
+    if (!nav) throw new Error('The content sidebar is missing.');
+    nav.innerHTML = pageList.map(page => `
+      <a class="pageheading" href="#${page.id}" data-rules-route="${page.id}">${escapeHtml(page.title)}</a>
+      <nav class="rules-sidebar-toc" data-rules-toc="${page.id}" aria-label="${escapeHtml(page.title)} sections" hidden></nav>
+    `).join('');
+  }
+
+  function updateSidebar(route){
+    // Only sidebar headings track the open page; other route links (top menu,
+    // content links) keep their own styling.
+    document.querySelectorAll('#contentSidebarNav [data-rules-route]').forEach((link) => {
+      const isCurrent = link.dataset.rulesRoute === route;
+      link.classList.toggle('current', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    document.querySelectorAll('#contentSidebarNav [data-rules-toc]').forEach((toc) => {
+      const id = toc.dataset.rulesToc;
+      if (id !== route) {
+        toc.hidden = true;
+        toc.innerHTML = '';
+        return;
+      }
+      let entries = [];
+      try { entries = getEntries(id); } catch (error) { /* shown in main */ }
+      toc.hidden = entries.length === 0;
+      toc.innerHTML = entries.length
+        ? entryIndexHtml(id, entries, selectedIndexFor(id, entries), 'link', '', {
+            columns: getPage(id).sidebarColumns || getPage(id).columns,
+            pinnedColumns: getPage(id).sidebarPinnedColumns || getPage(id).sidebarColumns || getPage(id).columns
+          })
+        : '';
+    });
+  }
+
+  // ---- Main content ----------------------------------------------------------
+
+  function renderMain(route){
+    const mount = document.getElementById('contentRouteContent');
+    if (!mount) return;
+    const page = getPage(route);
+    mount.innerHTML = templates[route] || '';
+
+    const handler = handlers[route];
+    if (!handler || typeof handler.render !== 'function') return;
+    try {
+      const entries = getEntries(route);
+      const selectedIndex = Math.max(0, Math.min(selectedIndexFor(route, entries), entries.length - 1));
+      handler.render(mount, { page, data: pageData[route], entries, selectedIndex });
+      markBoldLabels(mount);
+      mergeSingleHeadings(mount);
+      mount.querySelectorAll('.content-embed--collapsible[data-embed-id]').forEach(syncEmbedLinks);
+      // Optional page-specific touch-ups after rendering (e.g. table styling).
+      if (typeof handler.decorate === 'function') handler.decorate(mount, { page, entries, selectedIndex });
+    } catch (error) {
+      mount.innerHTML = `<p class="content-error">${escapeHtml(error.message || `Could not load ${page.title}.`)}</p>`;
+      console.error(`Unable to render content page "${route}":`, error);
+    }
+  }
+
+  // ---- Routing ---------------------------------------------------------------
+
+  function getRoute(){
+    const route = String(location.hash || '').replace(/^#/, '').trim();
+    return getPage(route) ? route : NAVIGATION_ROUTE;
+  }
+
+  function navigate(route, { entry, updateHash = true } = {}){
+    const page = getPage(route);
+    if (!page) return;
+    if (entry !== undefined) selectedEntry.set(route, Number(entry) || 0);
+
+    const title = document.getElementById('contentTitle');
+    if (title) title.textContent = page.title;
+    updateSidebar(route);
+    renderMain(route);
+
+    if (updateHash) history.replaceState(null, '', `#${route}`);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
+  // Section link "#<page>/<entry>/<section>/…" (each step a slug of its name,
+  // e.g. #combat/combat-actions/counterspell): opens the entry on that page and
+  // scrolls to the section, following nested section names in order.
+  const slugOf = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function followSectionLink(href){
+    const steps = decodeURIComponent(href.replace(/^#/, '')).split('/').map(step => step.trim()).filter(Boolean);
+    if (steps.length < 2 || !getPage(steps[0]) || steps[0] === NAVIGATION_ROUTE) return false;
+    let entries = [];
+    try { entries = getEntries(steps[0]); } catch (error) { return false; }
+    const entryIndex = entries.findIndex(entry => slugOf(entry.label) === steps[1]);
+    if (entryIndex < 0) return false;
+    navigate(steps[0], { entry: entryIndex });
+
+    const main = document.getElementById('contentRouteContent');
+    let target = null;
+    let scope = main;
+    for (const step of steps.slice(2)) {
+      const title = scope && Array.from(scope.querySelectorAll('.content-page-rule-title'))
+        .find(heading => slugOf(heading.textContent.split('(')[0]) === step || slugOf(heading.textContent) === step);
+      if (!title) break;
+      target = title;
+      scope = title.closest('.content-page-rule');
+    }
+    if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    return true;
+  }
+
+  document.addEventListener('click', (event) => {
+    const sectionLink = event.target.closest('a[href^="#"]:not([data-rules-route])');
+    if (sectionLink && sectionLink.getAttribute('href').includes('/') && followSectionLink(sectionLink.getAttribute('href'))) {
+      event.preventDefault();
+      return;
+    }
+
+    const entryLink = event.target.closest('[data-content-entry]');
+    if (entryLink) {
+      event.preventDefault();
+      navigate(entryLink.dataset.contentPage, { entry: entryLink.dataset.contentEntry });
+      return;
+    }
+
+    // Link to a collapsible embed on this page (href="#<embed id>"): toggle it.
+    const main = document.getElementById('contentRouteContent');
+    const hashLink = event.target.closest('a[href^="#"]');
+    if (hashLink && main) {
+      const embedId = decodeURIComponent(hashLink.getAttribute('href').slice(1));
+      const bubble = embedId
+        ? main.querySelector(`.content-embed--collapsible[data-embed-id="${CSS.escape(embedId)}"]`)
+        : null;
+      if (bubble) {
+        event.preventDefault();
+        toggleEmbed(bubble);
+        return;
+      }
+    }
+
+    // Click on a collapsible bubble's header (but not on its "From" link): toggle it.
+    const embedHeader = !hashLink && event.target.closest('.content-embed-header');
+    if (embedHeader) {
+      toggleEmbed(embedHeader.closest('.content-embed'));
+      return;
+    }
+
+    // In-page anchor (e.g. a table cell linking to #universal-monster-rule-x):
+    // scroll to it without replacing the route in the URL.
+    const anchor = event.target.closest('a[href^="#"]:not([data-rules-route])');
+    if (anchor) {
+      const targetId = decodeURIComponent(anchor.getAttribute('href').slice(1));
+      const main = document.getElementById('contentRouteContent');
+      const target = targetId && document.getElementById(targetId);
+      if (target && main && main.contains(target)) {
+        event.preventDefault();
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+        return;
+      }
+    }
+
+    const routeLink = event.target.closest('[data-rules-route]');
+    if (!routeLink) return;
+    event.preventDefault();
+    const route = routeLink.dataset.rulesRoute;
+    // Clicking the heading of the page already open returns to navigation.
+    const isOpenHeading = routeLink.classList.contains('pageheading') &&
+      routeLink.closest('#contentSidebarNav') && route === getRoute();
+    navigate(isOpenHeading ? NAVIGATION_ROUTE : route);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const header = event.target.closest && event.target.closest('.content-embed-header');
+    if (!header || event.target !== header) return;
+    event.preventDefault();
+    toggleEmbed(header.closest('.content-embed'));
+  });
+
+  window.addEventListener('hashchange', () => {
+    const route = String(location.hash || '').replace(/^#/, '').trim();
+    if (getPage(route)) navigate(route, { updateHash: false });
+  });
+
+  // Read-only API for the navigation page (and any page that needs it).
+  window.ContentShell = {
+    pages: () => pageList.slice(),
+    getEntries,
+    getChildEntries,
+    subPageIndexHtml,
+    embedHtml,
+    embedsHtml,
+    entryListHtml,
+    entryIndexHtml,
+    navigate
+  };
+
+  renderSidebar();
+  navigate(getRoute(), { updateHash: false });
+})();

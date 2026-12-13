@@ -1,0 +1,213 @@
+/* Classes page: progression table layouts and highlights. The page script's
+   decorate() adds these classes to table wraps by their title. */
+
+/* Level progression tables (".. Level Progression"). */
+.class-table--level .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.class-table--level .desc-table th,
+.class-table--level .desc-table td,
+.class-table--spell-slots .desc-table th,
+.class-table--spell-slots .desc-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.class-table--level .desc-table th:nth-child(-n+5),
+.class-table--level .desc-table td:nth-child(-n+5) {
+  width: 7rem;
+  min-width: 7rem;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+.class-table--level .desc-table th:nth-child(6),
+.class-table--level .desc-table td:nth-child(6) {
+  width: auto;
+  min-width: 8rem;
+}
+
+.class-table--level .desc-table th:nth-child(n+7),
+.class-table--level .desc-table td:nth-child(n+7) {
+  width: 6rem;
+  min-width: 6rem;
+}
+
+.class-table--level .desc-table th:nth-child(n+7) {
+  white-space: normal;
+}
+
+/* Spell / extract slot tables (".. Slots Progression"). */
+.class-table--spell-slots .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.class-table--spell-slots .desc-table th:first-child,
+.class-table--spell-slots .desc-table td:first-child {
+  width: 7rem;
+  min-width: 7rem;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+.class-table--spell-slots .desc-table th:not(:first-child),
+.class-table--spell-slots .desc-table td:not(:first-child) {
+  width: auto;
+  min-width: 0;
+}
+
+.class-table--spell-slots .desc-table th:not(:first-child) {
+  white-space: normal;
+}
+
+.class-table--spell-slots-compact .desc-table {
+  width: max-content;
+  max-width: none;
+}
+
+.class-table--spell-slots.class-table--spell-slots-compact .desc-table th,
+.class-table--spell-slots.class-table--spell-slots-compact .desc-table td {
+  width: 80px;
+  min-width: 60px;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+/* Value that changed from the row above. */
+.class-table--spell-slots .desc-table td.class-table-value-change,
+.class-table--level .desc-table td.class-table-value-change {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Character Advancement > Character Level Bonuses table: even columns. */
+.class-rule--character-advancement-level .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.class-rule--character-advancement-level .desc-table th,
+.class-rule--character-advancement-level .desc-table td {
+  width: 16.6667%;
+  min-width: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.class-rule--character-advancement-level .desc-table th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Prestige class list: multi-column. */
+.prestige-class-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--page-muted, var(--parchment-dim));
+  line-height: 1.4;
+}
+
+.prestige-class-list li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Base Classes / Hybrid Classes index: class name + summary grid,
+   like the Rules class lists (tagged by js/classes.js decorate()). */
+.class-list-index .navigation-page-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-rows: none;
+  grid-auto-flow: row;
+  gap: 8px 18px;
+}
+
+.class-list-index .navigation-page-link {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.class-list-index .navigation-page-link:hover {
+  text-decoration: underline;
+}
+
+.class-list-index .content-entry-summary {
+  margin: 2px 0 0;
+  color: var(--parchment-dim);
+  line-height: 1.4;
+}
+
+/* Hit Dice / Alignment / Starting Gold on one line (js/classes.js decorate()). */
+.class-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.class-fact + .class-fact::before {
+  content: "·";
+  margin-right: 14px;
+  color: var(--gold);
+}
+
+/* Class Skills (js/classes.js decorate()): skill ranks on the heading line,
+   skills sorted alphabetically in 2–4 equal columns, read top to bottom. */
+.class-skill-ranks {
+  margin-left: 10px;
+}
+
+.class-skill-list {
+  columns: 4 170px; /* up to 4 equal columns, at least 170px wide; filled top to bottom */
+  column-gap: 26px;
+  margin: 4px 0 0;
+  padding: 0 0 0 18px;
+}
+
+.class-skill-list li {
+  break-inside: avoid;
+  padding: 1px 0;
+}
+
+.class-skill-list li::marker {
+  color: var(--gold);
+}
+
+/* Shifter "Alternate Natural Attacks" (js/classes.js decorate()): one card per
+   animal, 2–5 per row depending on the available width. */
+.natural-attack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(min(150px, calc((100% - 10px) / 2)), calc((100% - 4 * 10px) / 5)), 1fr));
+  /* tracks: at least 150px (but always 2 fit), never more than 5 per row */
+  gap: 10px;
+  margin: 10px 0 4px;
+}
+
+.natural-attack-card {
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+}
+
+.natural-attack-name {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.natural-attack-attacks {
+  font-size: .9em;
+  line-height: 1.35;
+}

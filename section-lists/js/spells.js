@@ -60,6 +60,31 @@
     dataAttr: 'cls', clearId: 'clearClasses', render, labelOf: formatCapitalize
   });
 
+  const classParam = new URLSearchParams(window.location.search).get('class');
+  if(classParam){
+    const aliases = {
+      arcanist: 'wizard',
+      investigator: 'alchemist'
+    };
+    const requested = String(aliases[classParam.toLowerCase()] || classParam).toLowerCase();
+    const composites = {
+      cleric: 'cleric/oracle',
+      oracle: 'cleric/oracle',
+      sorcerer: 'sorcerer/wizard',
+      wizard: 'sorcerer/wizard'
+    };
+    const exact = allClasses.find(value => value.toLowerCase() === requested);
+    const resolved = exact || allClasses.find(value =>
+      value.toLowerCase() === (composites[requested] || requested)
+    );
+    if(resolved){
+      state.classes.add(resolved);
+      document.querySelectorAll('#classChips .chip').forEach(chip => {
+        chip.classList.toggle('active', chip.dataset.cls === resolved);
+      });
+    }
+  }
+
   const resetLevels = buildPlainChips([0,1,2,3,4,5,6,7,8,9], state.levels, 'levelChips', {
     dataAttr: 'level', clearId: 'clearLevels', render, parse: Number
   });

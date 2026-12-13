@@ -1,0 +1,32 @@
+/* Skill heading line (js/skills.js): key ability in "()" and attribute tags. */
+.skill-key-ability {
+  color: var(--page-muted);
+  font-size: .7em;
+  font-variant: normal;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.skill-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: 12px;
+  vertical-align: middle;
+}
+
+.skill-tag {
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--hairline));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  font-variant: normal;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+

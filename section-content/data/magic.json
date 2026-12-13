@@ -1,0 +1,537 @@
+{
+  "pages": [
+    {
+      "page_name": "How Magic Works",
+      "pinned": true,
+      "content": "Spells are one-time magical effect that possess tremendous power ranging from hurling elemental attacks, granting the ability to fly or breath underwater to healing your allies. Their effects vary widely and their power increase as you gain new levels. There are two distinct types of spells; arcane and divine.\n\nArcane magic is a form of mystic power derived from arcane studies, ancient tomes and intricate spellcasting techniques. It taps into the raw energy of the multiverse, granting spellcasters great versatility and control over reality, but often requiring rigorous study and discipline. Bards, sorcerers and wizards are arcane spellcasters.\n\nDivine magic draws its strength from deities and divine beings. It flows through devoted clerics and paladins who channel the will of their patron entities. Divine magic emphasizes faith, prayer and devotion, granting healing abilities, divine blessings and potent spells that can smite enemies or protect allies. Clerics, druids, oracles, paladins and rangers are divine spellcasters.\n\nThere are two distinct categories of spellcasters; prepared and spontaneous. Bards, oracles and sorcerers are spontaneous spellcasters. While, clerics, druids, paladins, rangers and wizards are prepared spellcasters. The differences between both are described below.",
+      "sections": [],
+      "sub_pages": []
+    },
+    {
+      "page_name": "Spell Preparation",
+      "content": "",
+      "sections": [
+        {
+          "name": "Spell Known",
+          "content": "Prepared spellcasters either have access to all the spells on their class spell list, like clerics and druids or they have a repertoire of known spells kept in a way or another. For example, the wizard keeps all his known spells in a spellbook. As you gain new levels, you will gain access to more spells and of higher-levels. Some class features like the cleric's domains or the sorceress's bloodlines also give access to additional spells. In addition, most spellcasting class has access to a certain number of known cantrips.",
+          "sections": []
+        },
+        {
+          "name": "Prepared Spellcasters",
+          "content": "To prepare any spell, you must have enough peace, quiet and comfort to be able to concentrate. The surroundings don't need to be luxurious, but they must be free from distractions. Exposure to inclement weather prevents the necessary concentration, as does any injury or failed saving throw you might experience while studying.\n\nYou can have a limited number of spells prepared at once depending on your class and class level. You can only prepare a spell if your class relevant ability score is at least 10 + the spell's level. Once a spell is prepared, you can cast it as many times as you have spell slots to spare of an equal level or higher. Your prepared spells stay prepared as long as you don't modify them via daily spell preparation.",
+          "sections": [
+            {
+              "name": "Arcane Spellcasters",
+              "content": "Rest: To prepare your daily spells, you must first sleep for 8 hours. You don't have to slumber for every minute, but you must refrain from movement, combat, spellcasting, skill use, conversation or any other fairly demanding physical or mental task during the rest period. If your rest is interrupted, each interruption adds 1 hour to the total amount of time you have to rest in order to clear your mind and you must have at least 1 hour of uninterrupted rest immediately prior to preparing your spells. If you don't need to sleep for some reason, you must still have 8 hours of restful calm before preparing any spells.\n\nSpell Preparation Time: After resting, you must study your repertoire, in whichever form it takes, to prepare any spells that day. Each spell takes 15 minutes to prepare, up to a maximum of 1 hour to prepare all your spells. You can choose not to prepare all your spells and prepare them later, but you need to do so under similar favorable conditions to achieve the proper state of mind.",
+              "sections": []
+            },
+            {
+              "name": "Divine Spellcasters",
+              "content": "Time of Day: As a divine spellcaster, you don't require a period of rest to prepare your spells. Instead, you choose a particular time of day to pray or meditate. The time is usually associated with some daily event. If some event prevents you from praying at the proper time, you must do so as soon as possible. If you don't stop to pray at the first opportunity, you must wait until the next day to prepare your spells.",
+              "sections": []
+            }
+          ]
+        },
+        {
+          "name": "Spontaneous Spellcasters",
+          "content": "Spontaneous spellcasters don't need to prepare spells ahead of time. They have a smaller number of spells known and they are all considered prepared at all time.",
+          "sections": []
+        }
+      ],
+      "sub_pages": []
+    },
+    {
+      "page_name": "Magical Writings",
+      "content": "To record an arcane or divine spell in written form, a character uses complex notation that describes the magical forces involved in the spell. The writer uses the same system no matter what his native language or culture. However, each character uses the system in his own way. Another person's magical writing remains incomprehensible to even the most powerful wizard until he takes time to study and decipher it.",
+      "sections": [
+        {
+          "name": "Decipher Magical Writings",
+          "content": "To decipher a magical writing (such as a single spell in another's spellbook or on a scroll), a character must make a Spellcraft check (DC 20 + the spell's level). If the skill check fails, the character can't attempt to read that particular spell again until the next day. A read magic spell automatically deciphers magical writing without a skill check. If the person who created the magical writing is on hand to help the reader, success is also automatic.\n\nOnce a character deciphers a particular piece of magical writing, he doesn't need to decipher it again. Deciphering magical writing allows the reader to identify the spell and gives a description of its effects. If the magical writing is a scroll and the reader has the spell, in the right form (arcane or divine) on their class spell list, he can use the scroll. Alternatively, a character could attempt to cast the spell with Use Magic Device.",
+          "sections": []
+        },
+        {
+          "name": "Wizard and Borrowed Spellbooks",
+          "content": "A wizard can use a borrowed spellbook to prepare a spell he already knows and has recorded in his own spellbook, but preparation success is not assured. First, the wizard must decipher the writing in the book. Once a spell is deciphered, the reader must make a Spellcraft check (DC 15 + spell's level) to prepare the spell. If the check succeeds, the wizard can prepare the spell. He must repeat the check to prepare the spell again, no matter how many times he has prepared it before. If the check fails, he can't try to prepare the spell from the same source again until the next day.",
+          "sections": []
+        },
+        {
+          "name": "Adding Spells to a Spellbook",
+          "content": "Wizards can add new spells to their spellbooks through several methods. A wizard can only learn new spells that belong to the wizard spell list.",
+          "sections": [
+            {
+              "name": "From Another Spellbook or Scroll",
+              "content": "A wizard can also add a spell to his book whenever he encounters one on a magic scroll or in another wizard's spellbook. No matter what the spell's source, the wizard must first decipher the magical writing. Next, he must spend 1 hour studying the spell. At the end of the hour, he must make a Spellcraft check (DC 15 + spell's level). A wizard who has specialized in a school of spells gains a +2 bonus on the Spellcraft check if the new spell is from his specialty school. If the check succeeds, the wizard understands the spell and can copy it into his spellbook, see Writing a New Spell into a Spellbook. The process leaves a spellbook that was copied from unharmed, but a spell successfully copied from a magic scroll disappears from the parchment.\n\nIf the check fails, the wizard can't understand or copy the spell. He can't attempt to learn or copy that spell again until one week has passed. If the spell was from a scroll, a failed Spellcraft check doesn't cause the spell to vanish.\n\nIn most cases, wizards charge a fee for the privilege of copying spells from their spellbooks. This fee is usually equal to half the cost to write the spell into a spellbook. Rare and unique spells might cost significantly more.",
+              "sections": []
+            },
+            {
+              "name": "Independent Research",
+              "content": "A wizard can also research a spell independently, duplicating an existing spell or creating an entirely new one. The cost to research a new spell and the time required, are left up to GM discretion, but it should take at least 1 week and cost at least 1,000 gp per level of the spell. This should also require a number of Spellcraft and Knowledge checks.\n\nA divine spellcaster can also research a spell independently, much as an arcane spellcaster can. Only the creator of such a spell can prepare and cast it, unless he decides to share it with others (see Research and Designing Spells).",
+              "sections": []
+            },
+            {
+              "name": "Writing a New Spell into a Spellbook",
+              "content": "Once a wizard understands a new spell, he can record it into his spellbook.\n\nTime: The process takes 1 hour per spell level. Cantrips take 30 minutes to record.\n\nSpace in the Spellbook: A spell takes up one page of the spellbook per spell level. Even a Cantrip takes one page. A spellbook has 100 pages.\n\nMaterials and Costs: The cost for writing a new spell into a spellbook depends on the level of the spell, as noted on Table: Spell Level and Writing Costs. Note that a wizard doesn't have to pay these costs in time or gold for spells he gains for free at each new level.\n\nSpell Level and Writing Costs\n\n>>Spell Level / Writing Cost\nCantrips | 5 gp\n1 | 10 gp\n2 | 40 gp\n3 | 90 gp\n4 | 160 gp\n5 | 250 gp\n6 | 360 gp\n7 | 490 gp\n8 | 640 gp\n9 | 810 gp",
+              "sections": []
+            }
+          ]
+        },
+        {
+          "name": "Replacing and Copying Spellbooks",
+          "content": "A wizard can use the procedure for learning a spell to reconstruct a lost spellbook. If he already has a particular spell prepared, he can write it directly into a new book at the same cost required to write a spell into a spellbook. The process wipes the prepared spell from his mind, just as casting it would. If he doesn't have the spell prepared, he can prepare it from a borrowed spellbook and then write it into a new book.\n\nDuplicating an existing spellbook uses the same procedure as replacing it, but the task is much easier. The time requirement and cost per page are halved.",
+          "sections": []
+        },
+        {
+          "name": "Selling a Spellbook",
+          "content": "Captured spellbooks can be sold for an amount equal to half the cost of purchasing and inscribing the spells within.",
+          "sections": []
+        }
+      ],
+      "sub_pages": []
+    },
+    {
+      "page_name": "Research & Designing Spells",
+      "nav_label": "Research & Design",
+      "content": "The subject of designing spells is touched on only briefly in Magical Writings. While some guidance on cost and time is provided, a GM needs to consider balance and design factors before allowing a PC to introduce a new spell into the game. As a first step, request a detailed write-up of the spell using the standard rules. Based on this write-up, you can determine whether or not the spell is balanced for its level and appropriate for the game.",
+      "sections": [
+        {
+          "name": "Spell Categories",
+          "content": "When considering a new spell, first determine the category into which it fits. Spells can be divided into the broad categories of offensive magic (spells that deal direct damage, enhance combat abilities or summon allies to fight), defensive magic (spells that protect the caster or his allies, control or impede enemies or heal damage) and utility magic (spells of general use outside of combat, such as travel magic and most divinations). Some spells fit into multiple categories, such as teleport, with both defensive and utility applications.",
+          "sections": []
+        },
+        {
+          "name": "Level-Appropriate",
+          "content": "Compare the new spell to other spells in the same category and at or near the desired spell level. Pay close attention to \"must have\" choices like fireball, dimension door and wall of force. If the spell is more powerful or more useful than other spells of the desired level, increase the level. If it seems weak, consider lowering the level. If there is already a similar spell in the game, pay particularly close attention to the new spell's relative power.",
+          "sections": []
+        },
+        {
+          "name": "Saving Throw or Attack Roll",
+          "content": "Most spells that are usable against others should require either a saving throw or an attack roll (generally touch or ranged touch). Spells that are quite powerful for their level, like disintegrate or phantasmal killer, may require both or allow two saving throws. Watch out for spells that effectively take the target out of the fight and are negated by a saving throw. Consider adding a minor effect even on a successful save and toning down the result of a failed save. Spells that automatically affect the target should be higher-level or limited in their consequences.",
+          "sections": []
+        },
+        {
+          "name": "Components",
+          "content": "Unless there's a good reason, almost all spells should require both verbal and somatic components and most divine spells should require a divine focus. Spells with no verbal component are particularly rare. If the spell-as-designed lacks them, consider adding material component or focus requirements as a means of adding flavor. Expensive components and foci are a good way to adjust the effective power of a spell without changing the level.",
+          "sections": []
+        },
+        {
+          "name": "Good Spells and Bad Spells",
+          "content": "The best spells do something interesting even when the casting is not fully successful. They should have fairly simple mechanics without many ambiguities, special cases or qualifications. If a spell takes a half-page or more to describe, it is probably too complicated and should be rejected or revised.\n\nWatch out for spells that counter or otherwise render useless equal or higher-level magics. For defensive spells, countering an equal level spell is fine (like shield negating magic missile), but an offensive spell generally should only overcome lower-level defenses or higher-level spells that duplicate those defenses (like disintegrate destroying both wall of force and force cage).\n\nGood spells expand upon the existing themes of magic, but in a novel manner. The game doesn't really need more ways to throw damage around, but a spell that hurls adjacent enemies away from the caster is both interesting and useful. Watch for spells that break the implied limits of the game. Most arcane casters have poor healing abilities and divine spells rarely excel at direct damage. With rare exception, spells shouldn't duplicate existing class features or feats.\n\nWhile as a general rule overly specialized spells are a bad idea, there's much to be said for researching specialized spells like a brewer's blessing or a charm to hold a shoe on a horse. If a player is particularly excited about the spell, consider approving it even if it doesn't have much in-game application.",
+          "sections": []
+        },
+        {
+          "name": "Creating a Spell",
+          "content": "Successfully researching a new spell requires time and expensive research. An optional system for researching new spells is outlined below.\n\nThe research should cost at least 1,000 gp per spell level (or even more for particularly exotic spells) and require both the Spellcraft skill and a Knowledge skill appropriate to the researcher's class. The actual research process varies by the type of spell, often involving magical experimentation, the purchase and study of moldy scrolls and grimoires, contact with powerful magical beings or outsiders and extensive meditation or rituals.\n\nFor each week of research, the caster makes separate Knowledge and Spellcraft checks against a DC of 20 plus twice the level of the spell being researched, modified according to Table: Spell Research Modifiers. To successfully research the spell, the caster must succeed at both checks. Failure indicates the week was wasted. Spells of 4th−6th level requires 2 weeks of successful research, while spells of 7th−9th level require 4 weeks. The researcher may employ up to two assistants in the research process to assist on the skill checks using the aid another action.\n\nSpell Research Modifiers\n\n>>Condition / DC Modifier\nCaster already knows a similar spell | −2\nPer material component required | −2 (max. −6)\nFocus required | −2 to −5 (based on cost and rarity)\nNo verbal component | +10\nNo somatic component | +5\nAdditional research materials | −1 per 100 gp per spell level (max. +5)",
+          "sections": []
+        }
+      ],
+      "sub_pages": []
+    },
+    {
+      "page_name": "Spell Slots",
+      "content": "The number of spell slots you have determines how many spells of each level you can cast each day. You can only cast spells that you have prepared. Once you have used all your available spell slots for a particular spell level, you can't cast any more spells of that level until you regain your spell slots. On the other hand, you can use a higher-level spell slot to cast a lower-level spell. You can also use a higher-level spell slot to cast a heightened version of a lower-level spell.",
+      "sections": [
+        {
+          "name": "Regaining Spell Slots",
+          "content": "To regain your spell slots, you must complete a Long Rest (see Resting).",
+          "sections": [
+            {
+              "name": "Recent Casting Limit",
+              "content": "If you have cast spells recently, the drain on your resources reduces your capacity to regain your spell slots. After a long rest, all the spell slots you used within the last 8 hours count against your daily allotment.",
+              "sections": []
+            }
+          ]
+        },
+        {
+          "name": "Cantrips",
+          "content": "A cantrip is a special type of spell that doesn't use spell slots. You can cast a cantrip at will, any number of times per day. A cantrip is always automatically heightened to the highest-level spell slot you have. It is considered a 1st level spell for heightening purposes and its' heightened level is used for metamagic.\n\nFor example, the highest spell slot a 1st level sorcerer has access to is 1st level, so his cantrips are considered 1st level spells. A 5th level wizard has access to 3rd level spell slots so his cantrips are heightened to 3rd level.",
+          "sections": []
+        },
+        {
+          "name": "Heightening Spells",
+          "content": "When you gain spell slots of 2nd level and higher, you can use those spell slots to cast heightened versions of lower-level spells. Details about the benefits of heightening a spell can be found at the end of their descriptions. Heightening a spell increases its spell level to match the spell slot used. Some spells can be heightened to specific levels, which is noted as follow; Heightened (4th). These spells gain the listed benefits when you use a spell slot of that level. Others can be heightened incrementally, which is noted Heightened (+1). These spells gain the listed benefits for each spell slot increase. For example, if you cast a 1st level spell listed with a Heightened (+2) value, you would gain the benefits once if you spend a 3rd level spell slot, twice with a 5th level spell slot and so on. Some spells can be heightened in multiple ways, in those cases you can mix and match which versions you want.\n\nYou can also use a higher spell slot than necessary to cast a spell even if it doesn't have any heightened versions. The spell won't get any additional benefits, but will be considered a spell of that level nonetheless. This can be useful to cast a spell of a level you don't have any spell slot left or to increase a spell level making it harder to counterspell.",
+          "sections": []
+        },
+        {
+          "name": "Metamagic Spells",
+          "content": "When you cast a spell, you can choose to alter its effects in some way with a Metamagic feat. To do so, you must use a Metamagic action directly before using the Cast a Spell action you want to alter. If you use any other action, including free actions and reactions, in between you waste the benefits of the metamagic. Any additional effects added by a Metamagic action are part of the spell's effect, not of the Metamagic action itself (see Metamagic Feats).",
+          "sections": []
+        },
+        {
+          "name": "Rituals",
+          "content": "Certain spells can be cast as rituals. The ritual version of a spell takes 10 minutes longer to cast than normal and doesn't expend a spell slot. The spell is cast at his base level and can't be heightened.\n\nTo cast a spell as a ritual, a spellcaster must have a class feature that grants the ability to do so. The cleric, the druid and the wizard, for example, have such a feature. The caster must also have the spell prepared (for prepared spellcasters) or on his list of spells known (for spontaneous spellcasters), unless the character's ritual feature specifies otherwise, as the wizard's does.\n\nRitual spells are marked with a \"R\" in the class spell list section and with a \"(ritual)\" tag next to their names in the spell description section.",
+          "sections": []
+        }
+      ],
+      "sub_pages": []
+    },
+    {
+      "page_name": "Casting Spells",
+      "content": "Whether the spellcaster prepares his spells in advance or is a spontaneous caster, whether the spell is arcane or divine, casting a spell follows the same rules.",
+      "sections": [
+        {
+          "name": "Choosing a Spell",
+          "content": "First you must choose which spell to cast. If you are a prepared spellcaster, you must have that spell prepared. Spontaneous casters must simply have the spell in their list of known spells. To cast a spell, you must be able to speak (if the spell has a verbal component), gesture (if it has a somatic component) and manipulate the material components or focus (if any). If a spell has multiple versions, you choose which version to use and if you want to cast a heightened version of it. You must also designate your target(s) or the area to be affected by the spell. Finally, you must spend a spell slot according to the chosen spell's level.",
+          "sections": []
+        },
+        {
+          "name": "Spell Save DC",
+          "content": "When a spell requires a saving throw, the spell's DC is equal to 10 + 1/2 your Caster Level + your relevant ability modifier (Int, Wis or Cha). The DC is the same, independently of the spell level.",
+          "sections": []
+        },
+        {
+          "name": "Special Spell Effects",
+          "content": "",
+          "sections": [
+            {
+              "name": "Antimagic",
+              "content": "An antimagic field spell or effect cancels magic altogether and has the following powers and characteristics:\n- No supernatural ability, spell-like ability or spell works in an area of antimagic, but extraordinary abilities still work.\n- Antimagic doesn't dispel magic; it suppresses it. Once a magical effect is no longer affected by the antimagic, the magic returns. Spells that still have part of their duration left begin functioning again.\n- Spell areas that include both an antimagic area and a normal area, but are not centered in the antimagic area, still function in the normal area, but the spell is suppressed if its center is in the antimagic area.\n- Golems and other constructs, elementals, outsiders and undead, still function in an antimagic area (it suppresses their spellcasting and their supernatural and spell-like abilities normally).\n- Summoned or conjured creatures of any type, as well as incorporeal creatures, wink out if they enter the area of an antimagic effect. They reappear in the same spot once the field goes away.\n- Magic items with continuous effects don't function in the area of an antimagic effect, but their effects are not canceled (the content of a bag of holding is unavailable, but neither spill out nor disappear).\n- Two antimagic areas in the same place don't cancel each other out, nor do they stack.\n- Wall of force, prismatic wall and prismatic sphere are not affected by antimagic. Break enchantment and dispel magic spells don't dispel antimagic. Mage's disjunction has a 1% chance per caster level of destroying an antimagic field. If the antimagic field survives, no items within it are disjoined.",
+              "sections": []
+            },
+            {
+              "name": "Attacks",
+              "content": "Some spell descriptions refer to attacking. All offensive combat actions, even those that don't damage opponents, are considered attacks. All spells that opponents resist with saving throws, that deal damage or that otherwise harm or hamper subjects are attacks. Spells that summon monsters or cure allies are not attacks because the spells themselves don't harm anyone.",
+              "sections": []
+            },
+            {
+              "name": "Extradimensional Spaces",
+              "content": "A number of spells and magic items utilize extradimensional spaces, such as rope trick, a bag of holding, a handy haversack and a portable hole. These spells and magic items create a tiny pocket space that doesn't exist in any dimension. Such items don't function inside another extradimensional space. If placed inside such a space, they cease to function until removed from the extradimensional space. For example, if a bag of holding is brought into a rope trick, the contents of the bag of holding become inaccessible until the bag of holding is taken outside the rope trick. The only exception to this is when a bag of holding and a portable hole interact, forming a rift to the Astral Plane.",
+              "sections": []
+            },
+            {
+              "name": "Combining Magic Effects",
+              "content": "Except in special cases, spells or magical effects usually work as described, no matter how many other spells or magical effects happen to be operating in the same area or on the same recipient. Whenever a spell has a specific effect on other spells, the spell description explains that effect. Several other general rules apply when spells or magical effects operate in the same place:",
+              "sections": []
+            },
+            {
+              "name": "Stacking Effects",
+              "content": "Spells that provide bonuses or penalties on attack rolls, damage rolls, saving throws and other attributes usually don't stack with themselves. Two bonuses of the same type don't stack even if they come from different spells or from effects other than spells.\n\nSame Effects with Different Strengths: In cases when two or more identical spells are operating in the same area or on the same target, but at different strengths, only the one with the highest strength applies.\n\nSame Effect with Differing Results: The same spell can sometimes produce varying effects if applied to the same recipient more than once. Usually, the last spell in the series trumps the others. None of the previous spells are actually removed or dispelled, but their effects become irrelevant while the final spell in the series lasts.\n\nOne Effect Makes Another Irrelevant: Sometimes, one spell can render a later spell irrelevant. Both spells are still active, but one has rendered the other useless.\n\nMultiple Mental Control Effects: Sometimes magical effects that establish mental control render each other irrelevant, such as spells that remove the subject's ability to act. Mental controls that don't remove the recipient's ability to act usually don't interfere with each other. If a creature is under the mental control of two or more creatures, it tends to obey each to the best of its ability and to the extent of the control each effect allows. If the controlled creature receives conflicting orders simultaneously, the competing controllers must make opposed Charisma checks to determine which one the creature obeys.\n\nSpells with Opposite Effects: Spells with opposite effects apply normally, with all bonuses, penalties or changes accruing in the order that they apply. Some spells negate or counter each other. This is a special effect that is noted in a spell's description.",
+              "sections": []
+            }
+          ]
+        }
+      ],
+      "sub_pages": [
+        {
+          "sub_page_name": "Concentration",
+          "content": "",
+          "sections": [
+            {
+              "name": "When Casting A Spell",
+              "content": "To cast a spell, you must concentrate. If something interrupts your concentration while you're casting, you must make a Concentration check. The more distracting the interruption, the higher the DC. If you fail the check, you lose the spell slot with no effect.\n\nTo make a Concentration check, roll 1d20 + your Caster Level + your Constitution modifier. You must beat the appropriate DC or lose the spell with no effect. A result of 1 on the dice is always a failure.",
+              "sections": [
+                {
+                  "name": "Attacks of Opportunity",
+                  "content": "If you cast a spell, you provoke Attacks of Opportunity from threatening enemies, but remember that not every creature can take such an action. Spells that require only a free action to cast don't provoke Attacks of Opportunity. If you take damage from an Attack of Opportunity, you must succeed a Concentration check or lose the spell. If you are maintaining a spell, you will also have to make a Concentration check to keep that spell active.",
+                  "sections": [
+                    {
+                      "name": "Casting Defensively",
+                      "content": "Casting a spell while on the defensive doesn't provoke Attacks of Opportunity. However, you must make a Concentration check with a DC equal to 15 + twice the spell level you are attempting to cast. Failure means that you lose the spell slot with no effect. Immediately before casting a spell defensively, you can spend an additional action to gain a +4 bonus on the check.",
+                      "sections": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Situations Requiring a Check",
+              "content": "Concentration check DCs\n\n>>Situation / Check DC\nCasting Defensively | \nCasting defensively | 15 + (2 x spell level)\n- with an extra action | 11 + (2 x spell level)\nCasting while being… | \nEntangled | 15 + spell level\nGrappled | 15 + spell level\nPinned | 15 + spell level\nCasting in unfavorable conditions | \nWind with rain or sleet | 5 + spell level\nWind with hail and debris | 10 + spell level\nWeather caused by spell | see spell\nInjuried while casting | \nInjury | 10 +SL or 1/2 damage + SL (whichever is higher)\nContinuous damage[1] | 5 + SL or 1/2 damage + SL (whichever is higher)\nNon-damaging spell | Spell save DC\nCasting while in motion | \nVigorous | 10 + spell level\nViolent | 15 + spell level\nExtremely violent | 20 + spell level\nFalling | 20 + spell level\n\n*[1] Only applies when maintaining a spell*",
+              "sections": [
+                {
+                  "name": "Entangled, Grappled or Pinned",
+                  "content": "Casting a spell while you have the entangled, grappled or pinned condition requires a Concentration check with a DC equal to 15 + the spell level you are attempting to cast. Pinned creatures can only cast spells that don't have somatic and material components.",
+                  "sections": []
+                },
+                {
+                  "name": "Injury",
+                  "content": "If you take damage while trying to cast a spell, you must make a Concentration check with a DC equal to 10 + the spell level you are attempting to cast or 1/2 the damage taken + the spell level you are attempting to cast, whichever is higher. This is usually damage taken from an Attack of Opportunity or a contingent attack, such as a readied action. For a spell with a casting time that extends over 1 round, the interrupting event strikes during spellcasting if it comes between when you started casting and the time you complete the spell.\n\nIf you are taking continuous damage, such as acid from an acid arrow or by standing in a lake of lava, you must make a Concentration check with a DC equal to 5 + the spell level you are attempting to maintain or 1/2 the damage taken + the spell level you are attempting to maintain, whichever is higher.",
+                  "sections": []
+                },
+                {
+                  "name": "Non Damaging Spell",
+                  "content": "Some spell effects might interfere or distract you while you are casting without doing any damage. If it's the case, a Concentration check is required. The DC is equal to the spell's saving throw DC. For a spell with no saving throw, use the spell's DC as if a save was allowed.",
+                  "sections": []
+                },
+                {
+                  "name": "Vigorous Motion",
+                  "content": "If you are taking a bouncy ride in a wagon, on a small boat in rough water, below-decks in a storm-tossed ship or simply being jostled in a similar fashion, you must make a Concentration check with a DC equal to 10 + the spell level you are attempting to cast.",
+                  "sections": []
+                },
+                {
+                  "name": "Violent Motion",
+                  "content": "If you are taking a very rough ride in a wagon, on a small boat in rapids or in a storm, on deck in a storm-tossed ship or being pitched roughly about in a similar fashion, you must make a Concentration check with a DC equal to 15 + the spell level you are attempting to cast. If the motion is extremely violent, such as that caused by an earthquake, the DC is equal to 20 + the level of the spell you're casting.",
+                  "sections": []
+                },
+                {
+                  "name": "Violent Weather",
+                  "content": "You must make a Concentration check if you try to cast a spell in violent weather. If you are in a high wind carrying blinding rain or sleet, the DC is 5 + the level of the spell you're casting. If you are in wind-driven hail, dust or debris, the DC is 10 + the level of the spell you're casting. In either case, you lose the spell if you fail the Concentration check. If the weather is caused by a spell, use the rules as described in the spell's description.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "When Maintaining a Spell",
+              "content": "Some spells require you to maintain concentration in order to keep their magic active. If a spell can be maintained, it is noted in its description under the spell's duration entry and specifies how long you can maintain it. Maintaining a spell is a free action, but if you lose concentration, the spell ends. You can choose to end concentration at any time as a free action. Maintaining a spell requires the same Concentration checks as when casting a spell, but you have a +4 bonus on the checks. The following situations automatically make you lose concentration:\n- If you cast another spell that must be maintained, unless you have the Dual Concentration feat\n- If you become unconscious or if you die\n\nThe GM might also decide that certain circumstances require you to succeed on a Concentration check with an appropriate DC to maintain a spell.",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Counterspells",
+          "content": "When a creature casts a spell, it is possible for others to try to interrupt it. They must have the counterspell feat and be in range of the target as it casts the spell (see [Counterspell Action](#combat/combat-actions/counterspell)).",
+          "embeds": [
+            {
+              "id": "counterspell-action",
+              "expanded": true,
+              "page": "combat",
+              "path": [
+                "Combat Actions",
+                "Counterspell"
+              ]
+            }
+          ],
+          "sections": [],
+          "sub_pages": []
+        }
+      ]
+    },
+    {
+      "page_name": "Spell Specifications",
+      "content": "",
+      "sections": [
+        {
+          "name": "Name",
+          "content": "The name by which the spell is generally known. If the spell is a ritual, the name is followed by a “(ritual)” tag.",
+          "sections": []
+        },
+        {
+          "name": "Level",
+          "content": "The next line of a spell description gives the spell's level, a number between 0 and 9 that defines the spell's relative power. This number is preceded by a list of classes whose members can cast the spell. A spell's level affects the DC for any save allowed against its effects.",
+          "sections": []
+        },
+        {
+          "name": "Schools (Subschools)",
+          "content": "The school of magic and the subschool, if any, to which the spell belongs. Almost all spells belong to one of the eight different schools of magic. Spells belonging to no specific school are universal.",
+          "sections": [
+            {
+              "name": "Abjuration",
+              "content": "Abjurations are protective spells. They create physical or magical barriers, negate magical or physical abilities, harm trespassers or even banish the subject of the spell to another plane of existence.\n\nIf an abjuration creates a barrier that keeps certain types of creatures at bay, that barrier can't be used to push away those creatures. If you force the barrier against such a creature, you feel a discernible pressure against the barrier. If you continue to apply pressure, you end the spell.",
+              "sections": []
+            },
+            {
+              "name": "Conjuration",
+              "content": "Each conjuration spell belongs to one of five subschools. Conjurations transport creatures from another plane of existence to your plane (calling); create objects or effects on the spot (creation); heal (healing); bring manifestations of objects, creatures or forms of energy to you (summoning); or transport creatures or objects over great distances (teleportation). Creatures you conjure usually obey your commands.\n\nA creature or object brought into being or transported to your location by a conjuration spell can't appear inside another creature or object. It must arrive in an open location on a surface capable of supporting it. The creature or object must appear within the spell's range, but it doesn't have to remain within the range.",
+              "sections": [
+                {
+                  "name": "Subschools",
+                  "content": "Calling: a calling spell transports a creature from another plane to the plane you are on. The spell grants the creature the one-time ability to return to its plane of origin, although the spell may limit the circumstances under which this is possible. Creatures who are called actually die when they are killed; they don't disappear and reform, as do those brought by a summoning spell (see below). The duration of a calling spell is instantaneous, which means that the called creature can't be dispelled.\n\nCreation: a creation spell manipulates matter to create an object or creature in the place the spellcaster designates. If the spell has a duration other than instantaneous, magic holds the creation together and when the spell ends, the conjured creature or object vanishes without a trace. If the spell has an instantaneous duration, the created object or creature is merely assembled through magic. It lasts indefinitely and doesn't depend on magic for its existence.\n\nHealing: Certain divine conjurations heal creatures or even bring them back to life.\n\nSummoning: a summoning spell instantly brings a creature or object to a place you designate. When the spell ends or is dispelled, a summoned creature is instantly sent back to where it came from, but a summoned object is not sent back unless the spell description specifically indicates this. A summoned creature also goes away if it is killed or if its Hit Points drop to 0 or lower, but it is not really dead. It takes 24 hours for the creature to reform, during which time it can't be summoned again.\n\nWhen the spell that summoned a creature ends and the creature disappears, all the spells it has cast expire. A summoned creature can't use any innate summoning abilities it may have.\n\nTeleportation: a teleportation spell transports one or more creatures or objects a great distance. The most powerful of these spells can cross planar boundaries. Unlike summoning spells, the transportation is, unless otherwise noted, one-way and not dispellable. Teleportation is instantaneous travel through the Astral Plane. Anything that blocks astral travel also blocks teleportation.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "Divination",
+              "content": "Divination spells enable you to learn secrets long forgotten, predict the future, find hidden things and foil deceptive spells.\n\nMany divination spells have cone-shaped areas. These move with you and extend in the direction you choose. The cone defines the area that you can sweep each round. If you study the same area for multiple rounds, you can often gain additional information, as noted in the descriptive text for the spell.",
+              "sections": [
+                {
+                  "name": "Subschools",
+                  "content": "Scrying: a scrying spell creates an invisible magical sensor that sends you information. Unless noted otherwise, the sensor has the same powers of sensory acuity that you possess. This level of acuity includes any spells or effects that target you, but not spells or effects that emanate from you. The sensor, however, is treated as a separate, independent sensory organ of yours and thus functions normally even if you have been blinded or deafened or otherwise suffered sensory impairment.\n\nA creature can notice the sensor by making a Perception check with a DC 20 + the spell level. The sensor can be dispelled as if it were an active spell.\n\nLead sheeting or magical protection blocks a scrying spell and you sense that the spell is blocked.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "Enchantment",
+              "content": "Enchantment spells affect the minds of others, influencing or controlling their behavior. All enchantments are mind-affecting spells. Two subschools of enchantment spells grant you influence over a subject creature.",
+              "sections": [
+                {
+                  "name": "Subschools",
+                  "content": "Charm: A charm spell changes how the subject views you, typically making it see you as a good friend.\n\nCompulsion: a compulsion spell forces the subject to act in some manner or changes the way its mind works. Some compulsion spells determine the subject's actions or the effects on the subject, others allow you to determine the subject's actions when you cast the spell and still others give you ongoing control over the subject.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "Evocation",
+              "content": "Evocation spells manipulate magical energy or tap an unseen source of power to produce a desired end. In effect, an evocation draws upon magic to create something out of nothing. Many of these spells produce spectacular effects and evocation spells can deal large amounts of damage.",
+              "sections": []
+            },
+            {
+              "name": "Illusion",
+              "content": "Illusion spells deceive the senses or minds of others. They cause people to see things that are not there, not see things that are there, hear phantom noises or remember things that never happened.",
+              "sections": [
+                {
+                  "name": "Subschools",
+                  "content": "Figment: A figment spell creates a false sensation. Those who perceive the figment perceive the same thing, not their own slightly different versions of the figment. It is not a personalized mental impression. Figments can't make something seem to be something else. A figment that includes audible effects can't duplicate intelligible speech unless the spell description specifically says it can. If intelligible speech is possible, it must be in a language you can speak. If you try to duplicate a language you can't speak, the figment produces gibberish. Likewise, you can't make a visual copy of something unless you know what it looks like or copy another sense exactly unless you have experienced it.\n\nBecause figments and glamers are unreal, they can't produce real effects the way that other types of illusions can. Figments and glamers can't cause damage to objects or creatures, support weight, provide nutrition or provide protection from the elements. Consequently, these spells are useful for confounding foes, but useless for attacking them directly.\n\nA figment's AC is equal to 10 + its size modifier.\n\nGlamer: A glamer spell changes a subject's sensory qualities, making it look, feel, taste, smell or sound like something else or even seem to disappear.\n\nPattern: Like a figment, a pattern spell creates an image that others can see, but a pattern also affects the minds of those who see it or are caught in it. All patterns are mind-affecting spells.\n\nPhantasm: A phantasm spell creates a mental image that usually only the caster and the subject(s) of the spell can perceive. This impression is totally in the minds of the targets. It is a personalized mental impression, all in their heads and not a fake picture or something that they actually see. Third parties viewing or studying the scene don't notice the phantasm. All phantasms are mind-affecting spells.\n\nShadow: A shadow spell creates something that is partially real from extradimensional energy. Such illusions can have real effects. Damage dealt by a shadow illusion is real.",
+                  "sections": []
+                },
+                {
+                  "name": "Saving Throws and Illusions (Disbelief)",
+                  "content": "Creatures encountering an illusion usually don't receive saving throws to recognize it as illusory until they study it carefully or interact with it in some fashion.\n\nA successful saving throw against an illusion reveals it to be false, but a figment or phantasm remains as a translucent outline.\n\nA failed saving throw indicates that a character fails to notice something is amiss. a character faced with proof that an illusion is not real needs no saving throw. If any viewer successfully disbelieves an illusion and communicates this fact to others, each such viewer gains a saving throw with a +4 bonus.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "Necromancy",
+              "content": "Necromancy spells manipulate the power of death, unlife and the life force. Spells involving undead creatures make up a large part of this school.",
+              "sections": []
+            },
+            {
+              "name": "Transmutation",
+              "content": "Transmutation spells change the properties of some creature, thing or condition.",
+              "sections": [
+                {
+                  "name": "Subschools",
+                  "content": "Polymorph: A polymorph spell transforms your physical body to take on the shape of another creature. While these spells make you appear to be the creature, granting you a +8 status bonus on Deception skill checks to pass as a generic member of the chosen type, they don't grant you all of the abilities and powers of the creature. Each polymorph spell allows you to assume the form of a creature of a specific type, granting you a number of bonuses. All ability scores and natural armor bonuses are status bonuses. In addition, each polymorph spell can grant you a number of other benefits, including movement types, resistances and senses. If the form you choose grants these benefits or a greater ability of the same type, you gain the listed benefit. If the form grants a lesser ability of the same type, you gain the lesser ability instead. Your Speed changes to match that of the form you assume. If the form grants a swim or burrow speed, you maintain the ability to breathe if you are swimming or burrowing. The DC for any of these abilities equals your DC for the polymorph spell used to change you into that form.\n\nIn addition to these benefits, you gain any of the natural attacks of the base creature, including proficiency in those attacks. These attacks are based on your base attack bonus, modified by your Strength or Dexterity as appropriate and use your Strength modifier for determining damage bonuses.\n\nYour ability scores are not modified by this change unless noted by the spell. If a polymorph spell causes you to change size, you gain the benefits and penalties of the new size. See Table: Size Modifiers for the relevant size modifiers.\n\nUnless otherwise noted, polymorph spells can't be used to change into specific individuals. Although many of the fine details can be controlled, your appearance is always that of a generic member of that creature's type. Polymorph spells can't be used to assume the form of a creature with a template or an advanced version of a creature.\n\nWhen you cast a polymorph spell that changes you into a creature of the animal, dragon, elemental, magical beast or plant type, all of your gear melds into your body. Items that provide constant bonuses and don't need to be activated continue to function while melded in this way. Armors and shields cease to function, but you still get the armor item bonus from any potency rune your armor holds. Items that require activation can't be used while you maintain that form. Items that require activation can't be used while you maintain that form. While in such a form, you can't cast any spells that require material components unless you have the Eschew Materials or Natural Spell feat and can only cast spells with somatic or verbal components if the form you choose has the capability to make such movements or speak, such as a dragon. Other polymorph spells might be subject to this restriction as well, if they change you into a form that is unlike your original form (subject to GM discretion). If your new form doesn't cause your equipment to meld into your form, the equipment resizes to match your new size.\n\nWhile under the effects of a polymorph spell, you lose all extraordinary and supernatural abilities that depend on your original form (such as keen senses, scent and darkvision), as well as any natural attacks and movement types possessed by your original form. You also lose any class features that depend upon form, but those that allow you to add features, such as sorcerers that can grow claws, still function. While most of these should be obvious, the GM is the final arbiter of what abilities depend on form and are lost when a new form is assumed. Your new form might restore a number of these abilities if they are possessed by the new form.\n\nYou can only be affected by one polymorph spell at a time. If a new polymorph spell is cast on you or you activate a polymorph effect, such as wild shape, you can decide whether or not to allow it to affect you, taking the place of the old spell. In addition, other spells that change your size have no effect on you while you are under the effects of a polymorph spell. If you already had such spells active on you, they are suppressed until the polymorph spell ends. The spell's duration while suppressed still counts toward the total duration.",
+                  "sections": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "[Descriptor]",
+          "content": "Appearing on the same line as the school and sub-school, when applicable, is a descriptor that further categorizes the spell in some way. Some spells have more than one descriptor. Most of these descriptors have no game effect by themselves, but they govern how the spell interacts with other spells, with special abilities, with unusual creatures, with alignment and so on.\n\nAcid: Acid effects deal damage with chemical reactions. This descriptor includes both actual acids and their chemical opposites, called bases or alkalines (such as ammonia and lye).\n\nAir: Spells that create air, manipulate air or conjure creatures from air-dominant planes or with the air subtype should have the air descriptor.\n\nChaotic: Spells that draw upon the power of true chaos or conjure creatures from chaos-aligned planes or with the chaotic subtype should have the chaos descriptor.\n\nCold: Cold effects deal damage by making the target colder, typically by blasting it with supernaturally cooled matter or energy. Cold effects also include those that create ice, sleet or snow out of nothing. They can cause frostbite, numbness, coordination problems, slowed movement and reactions, stupor and death.\n\nDarkness: Spells that create darkness or reduce the amount of light should have the darkness descriptor. Giving a spell the darkness descriptor indicates whether a spell like light (7th) is high enough level to counter or dispel it.\n\nDeath: Spells with the death descriptor directly attack a creature's life force to cause immediate death or to draw on the power of a dead or dying creature. The death ward spell protects against death effects and some creature types are immune to death effects.\n\nEarth: Spells that manipulate earth or conjure creatures from earth-dominant planes or with the earth subtype should have the earth descriptor.\n\nElectricity: Electricity effects involve the presence and flow of electrical charge. Electricity deals damage to creatures by disrupting their biological systems by heating the material it passes through. Electricity effects may stun, paralyze or even kill.\n\nEmotion: Spells with this descriptor create emotions or manipulate the target's existing emotions. Most emotion spells are enchantments, except for fear spells, which are usually necromancy.\n\nEvil: Spells that draw upon evil powers or conjure creatures from evil-aligned planes or with the evil subtype should have the evil descriptor.\n\nCasting an evil spell is an evil act, but simply casting such a spell once is not enough to change your alignment; this only occurs if the spell is used for a truly abhorrent act or if you established a pattern of casting evil spells over a long period. A wizard who uses animate dead to create guardians for defenseless people won't turn evil, but he will if he does it over and over again. The GM decides whether the character's alignment changes, but typically casting two evil spells is enough to turn a good creature non-good and three or more evils spells move the caster from non-good to evil. The greater the amount of time between castings, the less likely alignment will change. Some spells require sacrificing a sentient creature, a major evil act that makes the caster evil in almost every circumstance.\n\nThose who are forbidden from casting spells with an opposed alignment might lose their divine abilities if they circumvent that restriction, depending on how strict their deities are. Though this advice talks about evil spells, it also applies to spells with other alignment descriptors.\n\nFear: Spells with the fear descriptor create, enhance or manipulate fear. Most fear spells are necromancy spells, though some are enchantment spells.\n\nFire: Fire effects make the target hotter by creating fire, directly heating the target with magic or friction. Lava, steam and boiling water all deal fire damage. Fire effects can also cause confusion, dizziness, exhaustion, fatigue, nausea, unconsciousness and death. Spells that manipulate fire or conjure creatures from fire-dominant planes or with the fire subtype should have the fire descriptor.\n\nForce: Spells with the force descriptor create or manipulate magical force. Force spells affect incorporeal creatures normally (as if they were corporeal creatures).\n\nGood: Spells that draw upon the power of true goodness or conjure creatures from good-aligned planes or with the good subtype should have the good descriptor.\n\nLanguage-Dependent: A language-dependent spell uses intelligible language as a medium for communication. If the target can't understand or hear what the caster of a language-dependent spell says, the spell has no effect, even if the target fails its saving throw.\n\nLawful: Spells that draw upon the power of true law or conjure creatures from law-aligned planes or with the lawful subtype should have the law descriptor.\n\nLight: Spells that create significant amounts of light or attack darkness effects should have the light descriptor. Giving a spell the light descriptor indicates whether a spell like darkness is high enough level counter or dispel it.\n\nMind-Affecting: Mindless creatures, those with an Intelligence score of “—” and undead are immune to mind-affecting effects.\n\nPoison: Poison effects use poison, venom, drugs or similar toxic substances to disrupt and damage living creatures through chemical reactions. Technically, acids and poisons are both chemical reactions, but for the purpose of this game, they are categorized as different effects, with acids dealing Hit Point damage and poisons causing ability damage, ability drain, bleeding, confusion, convulsions, nausea, paralysis, reduced healing, suffocation, unconsciousness or death. Creatures with resistance to poison apply that resistance to their saving throws and the effects of poison spells. Creatures with immunity are immune to poisonous aspects of poison spells, but not necessarily all effects of the spell.\n\nShadow: Shadow spells manipulate matter or energy from the Shadow Plane or allow transport with that plane.\n\nSonic: Sonic effects transmit energy to the target through frequent oscillations of pressure through the air, water or ground. Sounds that are too high or too low for the humanoid ear to detect can still transmit enough energy to cause harm, which means that these effects can even affect deafened creatures. Sound effects can cause Hit Point damage, deafness, dizziness, nausea, pain, shortness of breath and temporary blindness and can detect creatures using batlike echolocation.\n\nWater: Spells that manipulate water or conjure creatures from water-dominant planes or with the water subtype should have the water descriptor.",
+          "sections": []
+        },
+        {
+          "name": "Casting Time",
+          "content": "Most spells have a casting time of 2 actions, while a few require only 1 action or a reaction to some trigger. Some spells have a longer casting time reaching from 1 round to several minutes and even hours.\n\nA spell that takes 1 round or longer to cast comes into effect just before your turn after the casting time is completed. When you begin a spell that takes 1 round or longer to cast, you must continue the activity from the current round to just before your turn in the round it completes. You can't use other actions or reactions while casting such a spell, though at the GM's discretion, you might be able to speak a few sentences. These actions must be consecutive and uninterrupted or the spell automatically fails. If you lose concentration before the casting is complete, you lose the spell.\n\nYou make all pertinent decisions about a spell; range, target, area, effect, version and so forth, when the spell comes into effect.",
+          "sections": []
+        },
+        {
+          "name": "Components",
+          "content": "The components entry in a spell description explains what you must do or possess to cast the spell and includes abbreviations that tell you what type of components it requires. Usually, you don't need to worry about components, but when you can't use a component for some reason or when a material or focus component is expensive, then the components are important.\n\nVerbal (V) A verbal component is a spoken incantation. To provide a verbal component, you must be able to speak in a strong voice. A silence spell or a gag spoils the incantation (and thus the spell). a spellcaster who has been deafened has a 20% chance of spoiling any spell with a verbal component that he tries to cast.\n\nSomatic (S) A somatic component is a measured and precise movement of the hand. You must have at least one hand free to provide a somatic component.\n\nMaterial (M) A material component consists of one or more physical substances or objects that are annihilated by the spell energies in the casting process. Unless a cost is given for a material component, the cost is negligible. Don't bother to keep track of material components with negligible cost. Assume you have all you need as long as you have your spell component pouch.\n\nFocus (F) A focus component is a prop of some sort. Unlike a material component, a focus is not consumed when the spell is cast and can be reused. As with material components, the cost for a focus is negligible unless a price is given. Assume that focus components of negligible cost are in your spell component pouch.\n\nDivine Focus (DF) A divine focus component is an item of spiritual significance. The divine focus for a cleric or a paladin is a holy symbol appropriate to the character's faith. The divine focus for a druid or a ranger is a sprig of holly or some other sacred plant.\n\nIf the Components line includes F/DF or M/DF, the arcane version of the spell has a focus component or a material component (the abbreviation before the slash) and the divine version has a divine focus component (the abbreviation after the slash).",
+          "sections": []
+        },
+        {
+          "name": "Range",
+          "content": "A spell's range indicates how far from you it can reach, as defined in the range entry of the spell description. a spell's range is the maximum distance from you that the spell's effect can occur, as well as the maximum distance at which you can designate the spell's point of origin. Possible ranges include the following:\n- Personal: The spell affects only you.\n- Unlimited: The spell reaches anywhere on the same plane of existence.\n- Range Expressed in Feet: The spell reaches anywhere within the specified range.\n- Touch: You must touch the target.",
+          "sections": [
+            {
+              "name": "Touch Spells",
+              "content": "Touch spells requires that you cast the spell and then touch the target(s). When you cast the spell, you can touch up to 6 adjacent willing targets as free actions. You can also use Move actions to reach them, but all targets must be touched in the round you finished casting the spell.",
+              "sections": [
+                {
+                  "name": "Touch Attacks",
+                  "content": "Touching an opponent with a touch spell is considered to be an armed attack and therefore doesn't provoke Attacks of Opportunity. The act of casting a spell, however, does provoke Attacks of Opportunity. A touch spell that deals damage can score a critical hit and threatens a critical hit on a natural roll of 20 and deals double damage on a successful critical hit.",
+                  "sections": []
+                },
+                {
+                  "name": "Holding the Charge",
+                  "content": "If you don't discharge the spell in the round when you cast it, you can hold the charge indefinitely. If you touch anything or anyone while holding a charge, even unintentionally, the spell discharges. If you cast another spell, the touch spell dissipates. You can touch up to two willing creatures as part of a Move action, to a maximum of 6 creatures in a round.\n\nIf the spell requires an attack, you can continue to make touch attacks round after round. Alternatively, you may make a normal unarmed attack or an attack with a natural weapon while holding a charge. In this case, you are not considered armed and you provoke Attacks of Opportunity as normal. If your unarmed attack or natural weapon attack normally doesn't provoke Attacks of Opportunity, neither does this attack. If the attack hits, you deal normal damage for your unarmed attack or natural weapon and the spell discharges. If the attack misses, you are still holding the charge.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "Aiming a Spell",
+              "content": "You must make choices about whom a spell is to affect or where an effect is to originate, depending on a spell's type. The next entry in a spell description defines the spell's target (or targets), its effect or its area, as appropriate.",
+              "sections": [
+                {
+                  "name": "Target or Targets",
+                  "content": "Some spells have a target or targets. You cast these spells on creatures or objects, as defined by the spell itself. You must be able to see or touch the target. You don't have to select your target until you finish casting the spell. If the target of a spell is yourself, you don't receive a saving throw and spell resistance doesn't apply.\n\nSome spells restrict you to willing targets only. Declaring yourself as a willing target is something that can be done at any time (even if you're Flat-Footed or it is not your turn). Unconscious creatures are automatically considered willing, but a character who is conscious but immobile or helpless is not automatically willing.\n\nSome spells allow you to redirect the effect to new targets or areas after you cast the spell. Redirecting a spell requires 1 action that doesn't provoke Attacks of Opportunity.",
+                  "sections": []
+                },
+                {
+                  "name": "Effect",
+                  "content": "Some spells create or summon things rather than affecting things that are already present. You must designate the location where these things are to appear, either by seeing it or defining it. Range determines how far away an effect can appear, but if the effect is mobile, after it appears it can move regardless of the spell's range.",
+                  "sections": []
+                },
+                {
+                  "name": "Ray",
+                  "content": "You aim a ray as if using a ranged weapon, though typically you make a ranged touch attack rather than a normal ranged attack. As with a ranged weapon, you can fire into the dark or at an invisible creature and hope you hit something. You don't have to see the creature you're trying to hit, as you do with a targeted spell. Intervening creatures and obstacles, however, can block your line of sight or provide cover for the creature at which you're aiming.\n\nIf a ray spell has a duration, it's the duration of the effect that the ray causes, not the length of time the ray itself persists.\n\nIf a ray spell deals damage, you can score a critical hit just as if it were a weapon. A ray spell threatens a critical hit on a natural roll of 20 and deals double damage on a successful critical hit. Rays are treated as weapons for the purpose of spells and effects that affect weapons. The same rule applies to weapon-like spells such as flame blade, mage's sword and spiritual weapon–effects that affect weapons work on these spells.",
+                  "sections": []
+                },
+                {
+                  "name": "Spread",
+                  "content": "Some effects, notably clouds and fogs, spread out from a point of origin, which must be a grid intersection. The effect can extend around corners and into areas that you can't see. Figure distance by actual distance traveled, taking into account turns the spell effect takes. When determining distance for spread effects, count around walls, not through them. As with movement, don't trace diagonals across corners. You must designate the point of origin for such an effect, but you need not have line of effect to all portions of the effect.",
+                  "sections": []
+                },
+                {
+                  "name": "Area",
+                  "content": "Some spells affect an area, regardless of the shape of the area, you select the point where the spell originates, but otherwise you don't control which creatures or objects the spell affects. The point of origin of a spell is always a grid intersection. When determining whether a given creature is within the area of a spell, count out the distance from the point of origin in squares just as you do when moving a character or when determining the range for a ranged attack. The only difference is that instead of counting from the center of one square to the center of the next, you count from intersection to intersection.\n\nYou can count diagonally across a square, but remember that every second diagonal counts as 2 squares of distance. If the far edge of a square is within the spell's area, anything within that square is within the spell's area. If the spell's area only touches the near edge of a square, , anything within that square is unaffected by the spell.",
+                  "sections": [
+                    {
+                      "name": "Burst, Emanation or Spread",
+                      "content": "A burst spell affects whatever it catches in its area, including creatures that you can't see. It can't affect creatures with total cover from its point of origin, its effects don't extend around corners. A burst's area defines how far from the point of origin the spell's effect extends.\n\nAn emanation spell functions like a burst spell, except that the effect continues to radiate from the point of origin for the duration of the spell. Most emanations are cones or spheres.\n\nA spread spell extends out like a burst but can turn corners. You select the point of origin and the spell spreads out a given distance in all directions. Figure the area the spell effect fills by taking into account any turns the spell effect takes.\n\nLarger Creatures: The rules often assume that creatures are Medium or Small. When a creature casts an emanation or burst spell with the text “centered on you,” treat the creature's entire space as the spell's point of origin and measure the spell's area or effect from the edge of the creature's space. For instance, an antimagic field cast by a fire giant would extend 10 feet beyond his space, effectively increasing the emanation's radius by 5 feet.",
+                      "sections": []
+                    },
+                    {
+                      "name": "Cone, Cylinder, Line or Sphere",
+                      "content": "A cone-shaped spell shoots away from you in a quarter-circle in the direction you designate. It starts from any corner of your square and widens out as it goes. Most cones are either bursts or emanations and thus won't go around corners.\n\nWhen casting a cylinder-shaped spell, you select the spell's point of origin. This point is the center of a horizontal circle and the spell shoots down from the circle, filling a cylinder. A cylinder-shaped spell ignores any obstructions within its area.\n\nA line-shaped spell shoots away from you in a line in the direction you designate. It starts from any corner of your square and extends to the limit of its range or until it strikes a barrier that blocks line of effect. A line-shaped spell affects all creatures in squares through which the line passes.\n\nA sphere-shaped spell expands from its point of origin to fill a spherical area. Spheres may be bursts, emanations or spreads.",
+                      "sections": []
+                    },
+                    {
+                      "name": "Creatures",
+                      "content": "A spell with this kind of area affects creatures directly, like a targeted spell, but it affects all creatures in an area of some kind rather than individual creatures you select. The area might be a spherical burst, a cone-shaped burst or some other shape.\n\nMany spells affect “living creatures,” which means all creatures other than constructs and undead. Creatures in the spell's area that are not of the appropriate type don't count against the creatures affected.",
+                      "sections": []
+                    },
+                    {
+                      "name": "Objects",
+                      "content": "A spell with this kind of area affects objects within an area you select.",
+                      "sections": []
+                    },
+                    {
+                      "name": "Other",
+                      "content": "A spell can have a unique area, as defined in its description. In some cases, like walls, you can shape the spell. A shaped effect or area can have no dimension smaller than 5 feet. Many effects or areas are given as cubes to make it easy to model irregular shapes.",
+                      "sections": []
+                    }
+                  ]
+                },
+                {
+                  "name": "Line of Effect",
+                  "content": "A line of effect is a straight, unblocked path that indicates what a spell can affect. A line of effect is canceled by a solid barrier. It's like line of sight for ranged weapons, except that it's not blocked by fog, darkness and other factors that limit normal sight.\n\nYou must have a clear line of effect to any target that you cast a spell on or to any space in which you wish to create an effect. You must have a clear line of effect to the point of origin of any spell you cast. A burst, cone, cylinder or emanation spell affects only an area, creature or object to which it has line of effect from its origin.\n\nAn otherwise solid barrier with a hole of at least 1 square foot through it doesn't block a spell's line of effect. Such an opening means that the 5-foot length of wall containing the hole is no longer considered a barrier for purposes of a spell's line of effect.",
+                  "sections": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Duration",
+          "content": "A spell's duration entry tells you how long the magical energy of the spell lasts.\n\nTimed Durations: Many durations are measured in rounds, minutes, hours or other increments. When the time is up, the magic goes away and the spell ends. If a spell's duration is variable, the duration is rolled secretly so the caster doesn't know how long the spell will last.\n\nInstantaneous: The spell energy comes and goes the instant the spell is cast, though the consequences might be long-lasting.\n\nPermanent The energy remains as long as the effect does. This means the spell is vulnerable to dispel magic.\n\nMaintain: The spell lasts as long as you concentrate on it. Concentrating to maintain a spell is a free action that doesn't provoke Attacks of Opportunity. Anything that could break your concentration when casting a spell can also break your concentration while you're maintaining one, causing the spell to end. See Concentration for more details.\n\nSubjects, Effects and Areas: If the spell affects creatures directly, the result travels with the subjects for the spell's duration. If the spell creates an effect, the effect lasts for the duration. The effect might move or remain still. Such an effect can be destroyed prior to when its duration ends. If the spell affects an area, then the spell stays with that area for its duration.\n\nCreatures become subject to the spell when they enter the area and are no longer subject to it when they leave.\n\nTouch Spells and Holding the Charge: In most cases, if you don't discharge a touch spell on the round you cast it, you can hold the charge indefinitely. You can make touch attacks round after round until the spell is discharged. If you cast another spell, the touch spell dissipates.\n\nSome touch spells allow you to touch multiple targets as part of the spell. You can't hold the charge of such a spell; you must touch all targets of the spell in the same round that you finish casting the spell.\n\nDischarge: Occasionally a spell lasts for a set duration or until triggered or discharged.",
+          "sections": []
+        },
+        {
+          "name": "Saving Throws",
+          "content": "Usually, a harmful spell allows a target to make a saving throw to avoid some or all of the effect. This entry defines which type of saving throw the spell allows and describes how saving throws against the spell work.\n- Negates: The spell has no effect on a subject that makes a successful saving throw.\n- Partial: The spell has an effect on its subject. A successful saving throw means that some lesser effect occurs.\n- Half: The spell deals damage and a successful saving throw halves the damage taken.\n- None: No saving throw is allowed.\n- Disbelief: A successful save lets the subject ignore the spell's effect.\n- (object): The spell can be cast on objects, which receive saving throws only if they are magical or if they are attended (held, worn, grasped or the like) by a creature resisting the spell, in which case the object uses the creature's saving throw bonus unless its own bonus is greater. This notation doesn't mean that a spell can be cast only on objects. Some spells of this sort can be cast on creatures or objects. A magic item's saving throw bonuses are each equal to 2 + 1/2 the item's caster level.\n- (harmless): The spell is usually beneficial, not harmful, but a creature can attempt a saving throw if it desires.",
+          "sections": [
+            {
+              "name": "Succeeding on a Saving Throw",
+              "content": "A creature that successfully saves against a spell that has no obvious physical effects feels a hostile force or a tingle, but can't deduce the exact nature of the attack. Likewise, if a creature's saving throw succeeds against a targeted spell, you sense that the spell has failed. You don't sense when creatures succeed on saves against effect and area spells.",
+              "sections": []
+            },
+            {
+              "name": "Automatic Failures and Successes",
+              "content": "A natural 1 on a saving throw is always a failure and a natural 20 is always a success.",
+              "sections": []
+            },
+            {
+              "name": "Voluntarily Giving up a Saving Throw",
+              "content": "A creature can voluntarily forgo a saving throw and willingly accept a spell's result. Even a character with a special resistance to magic can suppress this quality.",
+              "sections": []
+            }
+          ]
+        },
+        {
+          "name": "Spell Resistance (SR)",
+          "content": "Spell resistance is a special defensive ability. If your spell is being resisted by a creature with spell resistance, you must make a caster level check. Roll 1d20 + your caster level, the result must be at least equal to the creature's spell resistance for the spell to affect it. The defender's spell resistance is like an Armor Class against magical attacks. Include any adjustments to your caster level to this caster level check.\n\nThe spell resistance entry and the descriptive text of a spell description tell you whether spell resistance protects creatures from the spell. In many cases, spell resistance applies only when a resistant creature is targeted by the spell, not when a resistant creature encounters a spell that is already in place.\n\nThe terms “object” and “harmless” mean the same thing for spell resistance as they do for saving throws.",
+          "sections": []
+        },
+        {
+          "name": "Descriptive Text",
+          "content": "This portion of a spell description details what the spell does and how it works. If one of the previous entries in the description includes “see text,” this is where the explanation is found.",
+          "sections": []
+        },
+        {
+          "name": "Size Modifiers",
+          "content": "Size modifiers apply to many combat statistics and to fly and stealth skill checks as summarized below.\n\nSize Modifiers\n\n>>Size / Attack Rolls / Armor / CMD / Fly & Stealth\nFine | +8 | +8 | –8 | +8\nDiminutive | +4 | +4 | –4 | +6\nTiny | +2 | +2 | –2 | +4\nSmall | +1 | +1 | –1 | +2\nMedium | +0 | +0 | +0 | +0\nLarge | –1 | –1 | +1 | –2\nHuge | –2 | –2 | +2 | –4\nGargantuan | –4 | –4 | +4 | –6\nColossal | –8 | –8 | +8 | –8",
+          "sections": []
+        }
+      ],
+      "sub_pages": []
+    }
+  ]
+}

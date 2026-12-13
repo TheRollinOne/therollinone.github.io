@@ -1,0 +1,83 @@
+/* Class Features page: wide stat tables. format.js tags the Animal Companion
+   and Eidolon tables by title; decorate() tags the point-evolution sections. */
+
+.desc-table-wrap--animal-companion-base-statistics .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.desc-table-wrap--animal-companion-base-statistics .desc-table th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.desc-table-wrap--animal-companion-base-statistics .desc-table th:nth-child(-n+12),
+.desc-table-wrap--animal-companion-base-statistics .desc-table td:nth-child(-n+12) {
+  width: 70px;
+  min-width: 70px;
+  padding-right: 2px;
+  padding-left: 2px;
+  text-align: center;
+}
+
+.desc-table-wrap--animal-companion-base-statistics .desc-table th:last-child,
+.desc-table-wrap--animal-companion-base-statistics .desc-table td:last-child {
+  width: auto;
+  min-width: 0;
+}
+
+/* Value that changed from the row above. */
+.desc-table-wrap--animal-companion-base-statistics .desc-table td.class-table-value-change,
+.desc-table-wrap--eidolon-base-statistics .desc-table td.class-table-value-change {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.desc-table-wrap--eidolon-base-statistics .desc-table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+}
+
+.desc-table-wrap--eidolon-base-statistics .desc-table th {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.desc-table-wrap--eidolon-base-statistics .desc-table th:nth-child(-n+10),
+.desc-table-wrap--eidolon-base-statistics .desc-table td:nth-child(-n+10) {
+  box-sizing: border-box;
+  width: 75px;
+  min-width: 75px;
+  max-width: 75px;
+  padding-right: 2px;
+  padding-left: 2px;
+  text-align: center;
+}
+
+.desc-table-wrap--eidolon-base-statistics .desc-table th:last-child,
+.desc-table-wrap--eidolon-base-statistics .desc-table td:last-child {
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+
+/* Summoner 1-4 point evolutions: fixed column width. */
+.class-rule--point-evolutions > .content-page-rule-description .desc-table th,
+.class-rule--point-evolutions > .content-page-rule-description .desc-table td {
+  box-sizing: border-box;
+  width: 180px;
+  min-width: 180px;
+  max-width: 180px;
+}
+
+/* "- item" runs turned into bullets by js/class_features.js decorate(). */
+.class-feature-bullets {
+  margin: 4px 0 10px;
+  padding-left: 22px;
+  line-height: 1.55;
+}
+
+.class-feature-bullets li::marker {
+  color: var(--gold);
+}

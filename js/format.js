@@ -41,6 +41,20 @@ function htmlFormatItalic(escapedHtml){
   return (escapedHtml || '').replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<i>$1</i>');
 }
 
+// [Magic](#magic) -> <a href="#magic" data-rules-route="magic">Magic</a>
+function htmlFormatRulesLinks(escapedHtml){
+  return (escapedHtml || '').replace(
+    /\[([^\]]+)\]\(([^)\s]+)\)/g,
+    (match, label, target) => {
+      const routeMatch = target.match(/^#([a-z0-9_-]+)$/i);
+      if(routeMatch){
+        return `<a class="content-link" href="#${routeMatch[1]}" data-rules-route="${routeMatch[1]}">${label}</a>`;
+      }
+      return `<a class="content-link" href="${escapeHtml(target)}">${label}</a>`;
+    }
+  );
+}
+
 // Wrap every "At X level" reference, not just a paragraph-opening one.
 function htmlFormatLevelReferences(escapedHtml){
   return (escapedHtml || '').replace(
@@ -55,14 +69,14 @@ function htmlFormatLevelReferences(escapedHtml){
 function htmlFormatLabelBold(escapedLine){
   return (escapedLine || '').replace(
     /^(\s*(?:-\s*)?)((?:\S+\s+){0,4}\S*?:)/,
-    (m, lead, label) => label.includes('**') ? m : `${lead}<b>${label}</b>`
+    (m, lead, label) => label.includes('**') ? m : `${lead}<b class="format-label">${label}</b>`
   );
 }
 
 // Escapes plain text, then applies **bold** and *italic*. For table cells and
 // any single field that should only get inline markup (no label bolding).
 function htmlFormatInline(text){
-  return htmlFormatItalic(htmlFormatBold(htmlFormatLevelReferences(escapeHtml(text || ''))));
+  return htmlFormatRulesLinks(htmlFormatItalic(htmlFormatBold(htmlFormatLevelReferences(escapeHtml(text || '')))));
 }
 
 // One line: ">> Heading" -> bold heading; otherwise escape + Label: + ** + *.
@@ -70,9 +84,9 @@ function htmlFormatLine(line){
   const heading = String(line || '').match(/^\s*>>\s*(.*)$/);
   if(heading) return `<b>${htmlFormatInline(heading[1])}</b>`;
   const escapedLine = escapeHtml(line || '');
-  return htmlFormatItalic(htmlFormatBold(htmlFormatLabelBold(
+  return htmlFormatRulesLinks(htmlFormatItalic(htmlFormatBold(htmlFormatLabelBold(
     htmlFormatLevelReferences(escapedLine)
-  )));
+  ))));
 }
 
 // Multi-line text without tables: every line through htmlFormatLine.
@@ -83,13 +97,28 @@ function htmlFormatText(text){
 
 // Builds a table from header cells and rows (arrays of cell strings).
 // Rows shorter than the widest row are padded with empty cells.
-function htmlFormatTable(headers, rows){
+function htmlFormatTable(headers, rows, tableClass){
   const cols = Math.max(headers.length, ...rows.map(r => r.length));
   const pad = arr => Array.from({length: cols}, (_, k) => arr[k]);
-  const cell = (tag, v) => `<${tag}>${htmlFormatInline(v || '')}</${tag}>`;
+  const cell = (tag, v) => {
+    const text = String(v || '').trim();
+    if(tableClass === 'equal-columns' && tag === 'td'){
+      const slug = text
+        .split('(')[0]
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      return slug
+        ? `<${tag}><a class="content-link" href="#universal-monster-rule-${slug}">${htmlFormatInline(text)}</a></${tag}>`
+        : `<${tag}>${htmlFormatInline(text)}</${tag}>`;
+    }
+    return `<${tag}>${htmlFormatInline(text)}</${tag}>`;
+  };
   const head = pad(headers).map(h => cell('th', h)).join('');
   const body = rows.map(r => `<tr>${pad(r).map(c => cell('td', c)).join('')}</tr>`).join('');
-  return `<div class="desc-table-wrap"><table class="desc-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const wrapClass = tableClass ? ` desc-table-wrap--${tableClass}` : '';
+  return `<div class="desc-table-wrap${wrapClass}"><table class="desc-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 // ---- Group function -----------------------------------------------------
@@ -116,6 +145,21 @@ function htmlFormatDescription(text){
   for(let i = 0; i < lines.length; i++){
     const head = lines[i].match(/^\s*>>\s*(.*)$/);
     if(head && isRow(lines[i + 1])){
+      let tableTitle = '';
+      if(i >= 1){
+        const separatedByBlank = i >= 2 && !lines[i - 1].trim();
+        const titleIndex = separatedByBlank ? i - 2 : i - 1;
+        const candidate = String(lines[titleIndex] || '').trim();
+        if(candidate &&
+          candidate.length <= 120 &&
+          !/[.!?:]$/.test(candidate)){
+          while(buf.length && !buf[buf.length - 1].trim()) buf.pop();
+          if(String(buf[buf.length - 1] || '').trim() === candidate){
+            buf.pop();
+            tableTitle = candidate;
+          }
+        }
+      }
       const headers = head[1].split('/').map(h => h.trim());
       const rows = [];
       let j = i + 1;
@@ -124,7 +168,17 @@ function htmlFormatDescription(text){
         j++;
       }
       flush(true);
-      pieces.push(htmlFormatTable(headers, rows));
+      if(tableTitle){
+        pieces.push(`<h4 class="entry-section-title">${htmlFormatInline(tableTitle)}</h4>`);
+      }
+      const tableClass = /^Special Abilities$/i.test(head[1].trim())
+        ? 'equal-columns'
+        : /^Animal Companion Base Statistics$/i.test(tableTitle)
+          ? 'animal-companion-base-statistics'
+          : /^Eidolon Base Statistics$/i.test(tableTitle)
+            ? 'eidolon-base-statistics'
+            : '';
+      pieces.push(htmlFormatTable(headers, rows, tableClass));
       afterTable = true;
       i = j - 1;
     } else {

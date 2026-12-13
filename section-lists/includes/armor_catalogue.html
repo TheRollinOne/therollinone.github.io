@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D20 Revamp â€” Armor Catalogue</title>
+<title>D20 Revamp — Armor Catalogue</title>
 <script>
 (function(){
   var theme = localStorage.getItem('theme');
@@ -24,11 +24,11 @@
   <aside class="sidebar">
     <div class="brand">
       <a href="../../index.html" class="mark">D20 Revamp</a>
-      <div class="sub" id="brandSub">Armor Catalogue Â· 56 Armors & Shields</div>
+      <div class="sub" id="brandSub">Armor Catalogue · 56 Armors & Shields</div>
     </div>
     <div class="search-wrap" id="searchWrap">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="searchInput" type="text" placeholder="Search everythingâ€¦" autocomplete="off">
+      <input id="searchInput" type="text" placeholder="Search everything…" autocomplete="off">
       <svg class="search-clear-icon" id="searchClearIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </div>
 
@@ -37,7 +37,7 @@
         <span>Filters</span>
         <div class="filters-header-actions">
           <button id="clearAll" type="button">clear all</button>
-          <span class="fs-arrow">â–¾</span>
+          <span class="fs-arrow">▾</span>
         </div>
       </div>
       <div class="filters-inner" id="filtersInner">
@@ -81,14 +81,14 @@
           <div class="filter-label"><span>Armor Check Penalties</span><button id="clearACP" type="button">clear</button></div>
           <div class="chip-grid cols-5 level-chip-row" id="acpChips">
             <div class="chip" data-acp="0">None</div>
-            <div class="chip" data-acp="âˆ’1">âˆ’1</div>
-            <div class="chip" data-acp="âˆ’2">âˆ’2</div>
-            <div class="chip" data-acp="âˆ’3">âˆ’3</div>
-            <div class="chip" data-acp="âˆ’4">âˆ’4</div>
-            <div class="chip" data-acp="âˆ’5">âˆ’5</div>
-            <div class="chip" data-acp="âˆ’6">âˆ’6</div>
-            <div class="chip" data-acp="âˆ’7">âˆ’7</div>
-            <div class="chip" data-acp="âˆ’10">âˆ’10</div>
+            <div class="chip" data-acp="−1">−1</div>
+            <div class="chip" data-acp="−2">−2</div>
+            <div class="chip" data-acp="−3">−3</div>
+            <div class="chip" data-acp="−4">−4</div>
+            <div class="chip" data-acp="−5">−5</div>
+            <div class="chip" data-acp="−6">−6</div>
+            <div class="chip" data-acp="−7">−7</div>
+            <div class="chip" data-acp="−10">−10</div>
           </div>
         </div>
 
@@ -112,13 +112,13 @@
     <div class="sidebar-art" aria-hidden="true"></div>
   </aside>
 
-<!-- ===== main (placeholder â€” list rendering comes in the next step) ===== -->
+<!-- ===== main (placeholder — list rendering comes in the next step) ===== -->
   <main class="main">
     <div class="page-title-desktop">
       <div class="page-title-top">
         <nav class="top-menu-nav" aria-label="Site navigation">
           <a class="top-menu-link" href="../../index.html">Homepage</a>
-          <a class="top-menu-link" href="../../section-rules/includes/conditions.html#navigation">Rules</a>
+          <a class="top-menu-link" href="../../section-content/includes/content.html#navigation">Content</a>
           <a class="top-menu-link current" href="./armor_catalogue.html">Armors</a>
           <a class="top-menu-link" href="./feat_library.html">Feats</a>
           <a class="top-menu-link" href="./magic_items_Vault.html">Magic Items</a>
@@ -126,6 +126,7 @@
           <a class="top-menu-link" href="./npc_registry.html">NPCs</a>
           <a class="top-menu-link" href="./rune_repository.html">Runes</a>
           <a class="top-menu-link" href="./spell_compendium.html">Spells</a>
+          <a class="top-menu-link" href="./trait_archive.html">Traits</a>
           <a class="top-menu-link" href="./weapon_arsenal.html">Weapons</a>
         </nav>
       </div>
@@ -135,28 +136,28 @@
           <span class="sort-bar-label">Sort:</span>
           <span class="sort-group">
             <span class="sort-group-label">Name</span>
-            <button type="button" class="sort-btn" data-sort="name" aria-label="Name ascending">â†‘</button>
-            <button type="button" class="sort-btn" data-sort="name_desc" aria-label="Name descending">â†“</button>
+            <button type="button" class="sort-btn" data-sort="name" aria-label="Name ascending">↑</button>
+            <button type="button" class="sort-btn" data-sort="name_desc" aria-label="Name descending">↓</button>
           </span>
           <span class="sort-group">
             <span class="sort-group-label">AC Bonus</span>
-            <button type="button" class="sort-btn" data-sort="armor_bonus" aria-label="AC Bonus ascending">â†‘</button>
-            <button type="button" class="sort-btn" data-sort="armor_bonus_desc" aria-label="AC Bonus descending">â†“</button>
+            <button type="button" class="sort-btn" data-sort="armor_bonus" aria-label="AC Bonus ascending">↑</button>
+            <button type="button" class="sort-btn" data-sort="armor_bonus_desc" aria-label="AC Bonus descending">↓</button>
           </span>
           <span class="sort-group">
             <span class="sort-group-label">Price</span>
-            <button type="button" class="sort-btn" data-sort="price" aria-label="Price ascending">â†‘</button>
-            <button type="button" class="sort-btn" data-sort="price_desc" aria-label="Price descending">â†“</button>
+            <button type="button" class="sort-btn" data-sort="price" aria-label="Price ascending">↑</button>
+            <button type="button" class="sort-btn" data-sort="price_desc" aria-label="Price descending">↓</button>
           </span>
           <span class="sort-group">
             <span class="sort-group-label">Max Dex</span>
-            <button type="button" class="sort-btn" data-sort="max_dex" aria-label="Max Dex ascending">â†‘</button>
-            <button type="button" class="sort-btn" data-sort="max_dex_desc" aria-label="Max Dex descending">â†“</button>
+            <button type="button" class="sort-btn" data-sort="max_dex" aria-label="Max Dex ascending">↑</button>
+            <button type="button" class="sort-btn" data-sort="max_dex_desc" aria-label="Max Dex descending">↓</button>
           </span>
           <span class="sort-group">
             <span class="sort-group-label">Weight</span>
-            <button type="button" class="sort-btn" data-sort="weight" aria-label="Weight ascending">â†‘</button>
-            <button type="button" class="sort-btn" data-sort="weight_desc" aria-label="Weight descending">â†“</button>
+            <button type="button" class="sort-btn" data-sort="weight" aria-label="Weight ascending">↑</button>
+            <button type="button" class="sort-btn" data-sort="weight_desc" aria-label="Weight descending">↓</button>
           </span>
         </div>
         <div class="theme-toggle" id="themeToggle">

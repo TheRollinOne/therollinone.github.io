@@ -1,0 +1,481 @@
+{
+  "pages": [
+    {
+      "page_name": "Negative",
+      "show_index": true,
+      "pinned": true,
+      "content": "",
+      "sections": [],
+      "sub_pages": [
+        {
+          "sub_page_name": "Bleeding [X]",
+          "content": "A creature that is taking bleed damage takes the listed amount of damage at the beginning of its turn. Some bleed effects cause ability damage or even ability drain. Bleeding can be stopped by a DC 15 Medicine check or through the application of any spell that cures Hit Point damage even if the bleed is ability damage. Bleed effects don't stack with each other unless they deal different kinds of damage. When two or more bleed effects deal the same kind of damage, take the worse effect. In this case, ability drain is worse than ability damage.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Takes [X] damage at the beginning of its turn\n- Some bleed effects deal ability damage or ability drain\n- Stopped by a DC 15 Medicine check or any spell that cures Hit Point damage\n- Doesn't stack with bleed of the same damage type (take the worse)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Blinded",
+          "content": "The creature is Flat-Footed and attack rolls against the creature benefit from a +2 bonus. Opponents have total concealment (50% miss chance). The creature suffers −4 penalty on most Str/Dex-based skill checks and opposed Perception checks. All checks and activities that rely on vision automatically fail. Blind creatures must succeed a DC 10 Acrobatics skill check to move faster than half Speed or fall prone and can't run or charge. The creature is immune to visual effects. Characters who remain blinded for a long time grow accustomed to these drawbacks and can overcome some of them.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Considered Flat-Footed\n- +2 on attack rolls against the creature\n- Opponents have total concealment (50% miss chance)\n- −4 penalty on most Str/Dex skill checks and opposed Perception checks\n- Activities that rely on vision automatically fail\n- DC 10 Acrobatics skill check to move faster than half Speed or fall prone\n- Can't run or charge\n- Immune to visual effects",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Broken",
+          "content": "Items that have taken damage in excess of half their total Hit Points gain the broken condition, meaning they are less effective at their task. The broken condition has the following effects, depending upon the item.",
+          "sections": [
+            {
+              "name": "Effects by Item",
+              "content": "",
+              "sections": [
+                {
+                  "name": "Weapon",
+                  "content": "Any attack roll suffers a −4 penalty and deals −2 damage. Such weapons only score a critical hit on a natural 20 and only deal x2 damage on a confirmed critical hit.",
+                  "sections": []
+                },
+                {
+                  "name": "Armor and Shield",
+                  "content": "The bonus it grants to AC is halved, rounding down. Broken armor doubles its armor check penalty on skills.",
+                  "sections": []
+                },
+                {
+                  "name": "Tools",
+                  "content": "Any skill check made with the item suffer a −4 penalty.",
+                  "sections": []
+                },
+                {
+                  "name": "Staff",
+                  "content": "It uses up twice as many charges when used.",
+                  "sections": []
+                },
+                {
+                  "name": "Wand",
+                  "content": "Must be overcharged in order to work. Roll 1d00; on a result between 1-75 the wand is destroyed, on a result of between 76-100 the wand remains broken.",
+                  "sections": []
+                },
+                {
+                  "name": "Others",
+                  "content": "If the item doesn't fit into any of these categories, the broken condition has no effect on it. Broken items regardless of type, are worth 75% of their normal value. If the item is magical, it can only be repaired with a mending spell cast by a character with a caster level equal to or higher than the item's level. Items lose the broken condition if the spell restores the object to half its original Hit Points or higher. Non-magical items can be repaired in a similar fashion or through the Craft skill used to create it. Generally speaking, this requires a DC 20 Craft check and 1 hour of work per point of damage to be repaired. Most craftsmen charge one-tenth the item's total cost to repair such damage and more if the item is badly damaged or destroyed.",
+                  "sections": []
+                }
+              ]
+            },
+            {
+              "name": "Overview",
+              "content": "- Weapon: −4 penalty on attack rolls and −2 damage\n- Weapon: critical hit only on a natural 20, x2 damage on a confirmed critical\n- Armor/Shield: AC bonus halved (round down)\n- Armor/Shield: armor check penalty doubled\n- Tools: −4 penalty on skill checks made with the item\n- Staff: uses twice as many charges\n- Wand: must be overcharged to work (1-75 destroyed, 76-100 remains broken)\n- Worth 75% of its normal value\n- Repaired with mending or a DC 20 Craft check, 1 hour per point of damage (non-magical)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Charmed",
+          "content": "A charmed creature considers the source of the charm's effect as a trusted friend or ally. The charming creature gains the ability to befriend and suggest courses of action to his target, but the servitude is not absolute or mindless.\n\nAdditional details and limitations are listed in the effect that affects the charmed creature.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Treats the source of the charm as a trusted friend or ally\n- The charmer can befriend and suggest courses of action\n- Servitude is not absolute or mindless",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Confused",
+          "content": "A confused creature is mentally befuddled and can't act normally or tell the difference between ally and foe, treating all creatures as enemies. Allies wishing to cast a beneficial spell that requires a touch on a confused creature must succeed on a melee touch attack. If a confused creature is attacked, it automatically attacks its attacker on its next turn as long as it is still confused on its turn. It keeps attacking its attacker until that creature is dead, out of sight or another creature attacks it.\n\nIf the confused creature was not attacked, roll on the following table at the beginning of its turn each round to see what the subject does in that round.\n\n>>d100 / Behavior\n01-25 | Acts normally\n26-50 | Does nothing but babble incoherently\n51-75 | Attack itself with held weapon or deal 1d8 + Str damage to self if unarmed\n76-100 | Attacks nearest creature (for this, a familiar counts as part of the subject's self)\n\nA confused creature who can't carry out the indicated action does nothing but babble incoherently. Attackers don't have any special benefit when attacking a confused creature. Note that a confused creature will not make Attacks of Opportunity against anything that it is not already devoted to attacking, either because of its most recent action or because it has just been attacked.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can't tell ally from foe, treats all creatures as enemies\n- Allies need a melee touch attack to cast touch spells on it\n- If attacked, attacks its attacker on its next turn\n- If not attacked, rolls d100 on the behavior table each turn\n- No Attacks of Opportunity except against its current target",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Cowering",
+          "content": "The creature is frozen in fear and can take no actions. The cowering creature is Flat-Footed and attack rolls against the creature benefit from a +2 bonus.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can take no actions\n- Considered Flat-Footed\n- +2 on attack rolls against the creature",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Dazed",
+          "content": "The creature is unable to act normally. A dazed creature can take no actions, but has no other penalty. A dazed condition typically lasts for 1 round.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can take no actions\n- Typically lasts 1 round",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Dazzled",
+          "content": "The creature is unable to see well because of over-stimulation of the eyes. A dazzled creature suffers a −2 penalty on attack rolls against creatures more than 20 feet away and on sight-based Perception checks.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- −2 penalty on attack rolls against creatures more than 20 feet away\n- −2 penalty on sight-based Perception checks",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Deafened",
+          "content": "A deafened creature can't hear and suffers a −4 penalty on Initiative checks, on opposed Perception checks, and automatically fails Perception checks based on sound. The creature has a 20% chance of spell failure when casting spells with verbal components. Creatures who remain deafened for a long time grow accustomed to these drawbacks and can overcome some of them.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- −4 penalty on Initiative checks and opposed Perception checks\n- Automatically fails sound-based Perception checks\n- 20% spell failure on spells with verbal components",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Entangled",
+          "content": "The creature is ensnared impeding its movement. An entangled creature moves at half Speed and can't run or charge unless the bonds are anchored to an immobile object or tethered by an opposing force in which case its Speed becomes 0-. The creature suffers a −2 penalty on all attack rolls and a −4 penalty to Dexterity. An entangled creature who attempts to cast a spell must succeed a Concentration check (DC 10 + spell level) or (DC 12 + spell level) if the creature is anchored, or lose the spell.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Moves at half Speed\n- Can't run or charge\n- Speed 0 if anchored or tethered\n- −2 penalty on all attack rolls\n- −4 penalty to Dexterity\n- Concentration check (DC 10 + spell level, or DC 12 + spell level if anchored) to cast a spell",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Exhausted [X]",
+          "content": "When adventuring, creatures must make sure to avoid prolonged periods without rest. Some monsters with special abilities and environmental hazards such as cold, high gravity, heat, starvation and thirst can also lead to a special condition called exhaustion.\n\nFor each level of exhaustion, a creature has it suffers a cumulative −1 Conviction on ability checks, skill checks, attack rolls and saving throws. Furthermore, at some thresholds exhausted creatures suffer additional effects as listed in the table below.\n\n>>Level / Exhaustion Effects\n1 | −\n2 | Speed is halved; Can't Run or Charge\n3 | −\n4 | Hit Points maximum is halved\n5 | Speed is reduced to 0\n6 | The creature falls unconscious\n7 | The creature dies!\n\nThere are many ways to reduce exhaustion levels, the most common being to rest. A long rest reduces a creature's exhaustion level by 2, while a short rest reduces it by 1. A creature can't reduce its exhaustion level more than once per day with a short rest. Spells like restoration can also be used to reduce exhaustion.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Cumulative −1 Conviction per level on ability checks, skill checks, attack rolls and saving throws\n- Level X: cumulative effects depending on level\n- Long rest removes 2 levels, short rest removes 1 (once per day)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Fascinated",
+          "content": "A fascinated creature is entranced by a supernatural or spell effect. The creature stands or sits quietly, taking no actions other than to pay attention to the fascinating effect, for as long as the effect lasts. It suffers a −4 penalty on skill checks made as reactions, such as Perception checks. Any potential threat, such as a hostile creature approaching, allows the fascinated creature a new saving throw against the fascinating effect. Any obvious threat, such as someone drawing a weapon, casting a spell or aiming a ranged weapon at the fascinated creature, automatically breaks the effect. As 2 actions, a fascinated creature's ally may shake it free of the effect.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Takes no actions other than paying attention to the effect\n- −4 penalty on skill checks made as reactions (e.g. Perception)\n- New saving throw against any potential threat\n- Any obvious threat automatically breaks the effect\n- An ally can shake it free as 2 actions",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Flat-Footed",
+          "content": "A creature who has not yet acted during a combat is Flat-Footed, unable to react normally to the situation. Attacks against the creature uses its Flat-Footed AC and the creature loses its Dexterity modifier to Combat Maneuver Defense (CMD). The creature also can't take reactions, unless it has the Combat Reflexes feat.\n\nCreatures with Uncanny Dodge are not Flat-Footed and can use reactions before they have acted in the first round of combat.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Attacks against the creature use its Flat-Footed AC\n- Loses its Dexterity modifier to CMD\n- Can't take reactions (unless it has Combat Reflexes)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Frightened",
+          "content": "A frightened creature flees from the source of its fear as best it can using special abilities, including spells, if such means are the only way to escape. If unable to flee, it may fight. The creature suffers a −2 penalty on attack rolls, saving throws, skill checks and ability checks.\n\nFrightened is like shaken, except that the creature must flee if possible. Panicked is a more extreme state of fear.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Must flee from the source of its fear if possible\n- May fight if unable to flee\n- −2 penalty on attack rolls, saving throws, skill checks and ability checks",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Grappled",
+          "content": "A grappled creature is restrained by a creature, trap or effect. The creature suffers a −4 penalty to Dexterity, can't move, take actions that require 2 hands or use reactions. The creature suffers a –2 penalty on attack rolls and combat maneuvers checks, except those made against the grappler. A grappled creature who attempts to cast a spell must succeed a Concentration check (DC 10+ spell level) or lose it. Also, it must succeed a Concentration check at the start of its turn to maintain any active spells.\n\nA grappled creature can't use Stealth to hide from the creature grappling it, even if a special ability, such as hide in plain sight, would normally allow it to do so. If a grappled creature becomes invisible, through a spell or other ability, it gains a +2 bonus on its CMD against grapple checks, but no other benefit.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- −4 penalty to Dexterity\n- Can't move\n- Can't take actions that require 2 hands\n- Can't use reactions\n- −2 penalty on attack rolls and combat maneuver checks (except against the grappler)\n- Concentration check (DC 10 + spell level) to cast a spell\n- Concentration check at the start of its turn to maintain active spells\n- Can't use Stealth against the grappler\n- +2 CMD against grapple checks if invisible",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Helpless",
+          "content": "A helpless creature is paralyzed, held, bound, sleeping, unconscious or otherwise completely at an opponent's mercy. It is Flat-Footed and melee attack rolls against the creature benefit from a +4 bonus. On a hit, the attack is a critical hit, but must be confirmed. Ranged attacks get no special bonus against helpless targets.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Considered Flat-Footed\n- +4 on melee attack rolls against the creature\n- Melee hits are critical hits (must be confirmed)\n- No special bonus for ranged attacks",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Nauseated",
+          "content": "Creatures with the nauseated condition experience stomach distress. Nauseated creatures are unable to attack, concentrate on spells or do anything else requiring attention. The creature can take 1 action per turn. At the beginning of its turn, it must make a Concentration check (DC 10 + spell level) to maintain any active spell.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can't attack or cast spells\n- Can't do anything requiring attention\n- Can take only 1 action per turn\n- Concentration check (DC 10 + spell level) at the start of its turn to maintain active spells",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Panicked",
+          "content": "A panicked creature must drop anything it holds and flee at top speed from the source of its fear, as well as any other dangers it encounters, along a random path. The creature can use special abilities to flee, including spells, if such means are the only way to escape. It can't take any other actions. The creature suffers a −4 penalty on ability checks, saving throws and skill checks. If cornered, a panicked creature cowers and doesn't attack, typically using the Dodge action in combat.\n\nPanicked is a more extreme state of fear than shaken or frightened.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- −4 penalty on ability checks, saving throws and skill checks\n- Must flee at top Speed along a random path. Cowers if cornered\n- Can't take any other actions\n- Drops anything it holds",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Paralyzed",
+          "content": "A paralyzed creature is frozen in place and unable to move or act. A paralyzed creature has effective Dexterity and Strength scores of 0, is helpless and can take purely mental actions. A winged creature flying in the air can't flap its wings and falls. A paralyzed swimmer can't swim and may drown. A creature can move through a space occupied by a paralyzed creature, but each square counts as 2 squares to move through.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can't move or act (purely mental actions only)\n- Effective Dexterity and Strength scores of 0\n- Considered Helpless\n- Winged flyers fall, swimmers may drown\n- Its space counts as 2 squares to move through",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Petrified",
+          "content": "A petrified creature has been turned to stone and can't act, nor sense anything. It becomes an object weighting twice as much as its normal weight. The statue has AC 9, Hardness 8 and the same Hit Points the creature had before behind petrified. When the petrified condition ends, the creature has the number of Hit Points the statue had. If the statue is destroyed, the creature immediately dies. While petrified, the creature's mind and body are in stasis, so it doesn't age or notice the passing of time.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can't act or sense anything\n- Becomes an object (AC 9, Hardness 8, same Hit Points)\n- Weighs twice its normal weight\n- Dies if the statue is destroyed\n- Doesn't age while petrified",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Pinned",
+          "content": "A pinned creature is tightly bound and can take few actions. The creature is denied its Dexterity bonus, can't move, take actions that require 2 hands or use reactions. A pinned character also takes an additional –4 penalty to his Armor Class. The creature suffers a –2 penalty on attack rolls and combat maneuvers checks, except those made against the grappler. A pinned creature can't cast spells with somatic or material component and must succeed a Concentration check (DC 12+ spell level) to cast a spell or lose it. Also, it must succeed a Concentration check at the start of its turn to maintain any active spells.\n\nA pinned creature can't use Stealth to hide from the creature grappling it, even if a special ability, such as hide in plain sight, would normally allow it to do so. If a pinned creature becomes invisible, through a spell or other ability, it gains a +2 bonus on its CMD against grapple checks, but no other benefit.\n\nPinned is a more severe version of grappled and their effects don't stack.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Denied its Dexterity bonus\n- −4 penalty to Armor Class\n- Can't move\n- Can't take actions that require 2 hands\n- Can't use reactions\n- −2 penalty on attack rolls and combat maneuver checks (except against the grappler)\n- Can't cast spells with somatic or material components\n- Concentration check (DC 12 + spell level) to cast a spell\n- Concentration check at the start of its turn to maintain active spells\n- Can't use Stealth against the grappler\n- +2 CMD against grapple checks if invisible\n- Doesn't stack with Grappled",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Prone",
+          "content": "The creature is lying on the ground and is Flat-Footed. Attacks against you are affected as follow; melee attack rolls and ranged attack rolls from within 10 feet gain a +2 bonus while ranged attack rolls from further away suffer a -2 penalty.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Considered Flat-Footed\n- +2 on melee attack rolls against the creature\n- +2 on ranged attack rolls against the creature from within 10 feet\n- −2 penalty on ranged attack rolls against the creature from beyond 10 feet",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Shaken",
+          "content": "A shaken creature suffers a −2 penalty on ability checks, attack rolls, saving throws and skill checks.\n\nShaken is a less severe state of fear than frightened or panicked.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- −2 penalty on ability checks, attack rolls, saving throws and skill checks",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Sickened",
+          "content": "The creature suffers a −2 penalty on ability checks, attack rolls, saving throws, skill check and weapon damage rolls.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- −2 penalty on ability checks, attack rolls, saving throws, skill checks and weapon damage rolls",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Slowed [X]",
+          "content": "The creature's number of actions on its turn is reduced by the slow value. Unless the slowed condition is caused by a continual effect, such as a slow spell, the target loses the slow condition once it has lost a number of actions equal to the slow value.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Loses [X] actions on its turn\n- Ends once [X] actions have been lost (unless caused by a continual effect)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Staggered",
+          "content": "A staggered creature can take a single combat action, requiring 2 actions or less, each round. A staggered creature can still take free actions and reactions.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Can take a single combat action (2 actions or less) each round\n- Can still take free actions and reactions",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Stunned",
+          "content": "A stunned creature drops everything held, can't take any actions and is Flat-Footed. Attack rolls and combat maneuver checks against the creature gain a +4 bonus.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Drops everything held\n- Can't take any actions\n- Considered Flat-Footed\n- +4 on attack rolls and combat maneuver checks against the creature",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Unconscious",
+          "content": "Unconscious creatures are knocked out and helpless. Unconsciousness can result from having negative Hit Points, but not more than the creature's Constitution score, from nonlethal damage in excess of current Hit Points or from reaching an exhaustion level of 6.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Knocked out\n- Considered Helpless",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        }
+      ]
+    },
+    {
+      "page_name": "Positive",
+      "show_index": true,
+      "pinned": true,
+      "content": "",
+      "sections": [],
+      "sub_pages": [
+        {
+          "sub_page_name": "Incorporeal",
+          "content": "Creatures with the incorporeal condition don't have a physical body. Incorporeal creatures are immune to all nonmagical attack forms. Incorporeal creatures take half damage (50%) from magic weapons, spells, spell-like effects and supernatural effects. Incorporeal creatures take full damage from incorporeal creatures and effects, as well as all force effects.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Immune to nonmagical attacks\n- Half damage (50%) from magic weapons, spells, spell-like and supernatural effects\n- Full damage from incorporeal creatures, incorporeal effects and force effects",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Invisible",
+          "content": "Invisible creatures are visually undetectable unless a creature has a way to detect it other than sight. An invisible creature gains a +2 bonus on attacks rolls and its targets are Flat-Footed. It also has total concealment (50% miss chance) (see Invisibility).",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Visually undetectable\n- +2 bonus on attack rolls\n- Its targets are considered Flat-Footed\n- Total concealment (50% miss chance)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Quickened",
+          "content": "The creature metabolism is heightened allowing it to take 1 additional action each round. This action is usually an Attack action, a Move action or a Step action, but. some effects specify the types of action that can be used.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- 1 additional action each round (usually Attack, Move or Step)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        }
+      ]
+    },
+    {
+      "page_name": "Death",
+      "show_index": true,
+      "pinned": true,
+      "content": "",
+      "sections": [],
+      "sub_pages": [
+        {
+          "sub_page_name": "Disabled",
+          "content": "When your current Hit Point total drops to exactly 0, you are disabled.\n\nYou are conscious but can only take a single action each turn. You can take a Move action without further injuring yourself, but if you perform any action that is deemed strenuous by the GM you take 1 point of damage after completing it.\n\nYou can also become disabled when recovering from dying. In this case, it's a step toward recovery, and you can have fewer than 0 Hit Points (see Stable Characters and Recovery).",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Hit Points at exactly 0 (or recovering from dying)\n- Can take only a single action each turn\n- Takes 1 damage after completing a strenuous action",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Dying",
+          "content": "If your Hit Point total is negative, but not equal to or greater than your Constitution score, you're dying.\n\nA dying character immediately falls unconscious and can take no actions.\n\nA dying character loses 1 Hit Point every round. This continues until the character dies or becomes stable (see Stable Characters and Recovery).",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Falls unconscious\n- Can take no actions\n- Loses 1 Hit Point every round until dead or stable",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Dead",
+          "content": "When your character's current Hit Points drop to a negative amount equal to his Constitution score or lower, or if he succumbs to massive damage, he's dead. A character can also die from taking ability damage or suffering an ability drain that reduces his Constitution score to 0 .\n\nCertain types of powerful magic, such as raise dead and resurrection, can restore life to a dead character.",
+          "sections": [
+            {
+              "name": "Overview",
+              "content": "- Hit Points at negative Constitution score or lower, massive damage, or Constitution reduced to 0\n- Can be restored by powerful magic (raise dead, resurrection)",
+              "sections": []
+            }
+          ],
+          "sub_pages": []
+        },
+        {
+          "sub_page_name": "Stable",
+          "content": "The creature is one more step towards recovery and doesn't need to make a Constitution check each round, risking to lose more HPs.",
+          "sections": [],
+          "sub_pages": []
+        }
+      ]
+    }
+  ]
+}

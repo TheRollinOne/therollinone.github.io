@@ -1,0 +1,45 @@
+/* ==========================================================================
+   traits.css: Traits page
+   --------------------------------------------------------------------------
+   Only what differs from the shared .entry-card family in base.css.
+
+   Contents
+     1. Card spacing
+     2. Full-width chip
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Card spacing
+   --------------------------------------------------------------------------
+   The first section (Requirements or Description) sits close under the
+   card heading: only the body's top padding separates them.
+   ========================================================================== */
+.trait-card {
+  --entry-body-pt: 8px;
+}
+
+.trait-card .entry-body > .entry-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+
+
+/* ==========================================================================
+   2. Full-width chip
+   --------------------------------------------------------------------------
+   The Drawbacks chip closes the category grid across both columns, set a
+   little apart from the categories above, 50% taller than a normal chip
+   (padding 5px -> 11.5px) and with a slightly lighter border.
+   ========================================================================== */
+.chip-grid .chip.chip--full {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding-top: 11.5px;
+  padding-bottom: 11.5px;
+}
+
+.chip-grid .chip.chip--full:not(:hover):not(.active) {
+  border-color: color-mix(in srgb, var(--hairline) 75%, var(--parchment-dim));
+}

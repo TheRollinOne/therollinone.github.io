@@ -1,0 +1,11 @@
+/* Overview bullets built by js/conditions.js decorate(). */
+.condition-overview-list {
+  margin: 6px 0 0;
+  padding-left: 22px;
+  color: var(--parchment-dim);
+  line-height: 1.55;
+}
+
+.condition-overview-list li::marker {
+  color: var(--gold);
+}

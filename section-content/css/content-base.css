@@ -1,0 +1,711 @@
+/* Shared content-page layout and main-content styles. */
+
+.app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+  min-width: 0;
+}
+
+.main {
+  min-width: 0;
+  padding: 0 26px 40px 22px;
+  background: var(--ink);
+}
+
+.page-title-desktop {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  margin: 0 -26px 0 -22px;
+  padding: 0 26px 0 22px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--ink);
+}
+
+.page-title-bottom {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.page-title-bottom h1 {
+  margin: 0;
+  color: var(--parchment);
+  font-family: 'Cinzel', serif;
+  font-size: 1.22rem;
+}
+
+.page-title-bottom {
+  position: relative;
+}
+
+.content-page-menu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The current "Content" button stays clickable here: it returns to navigation. */
+.content-page-menu .top-menu-link.current {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.page-title-bottom .theme-toggle {
+  margin-left: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.navigation-page-links {
+  column-width: 280px;
+  column-gap: 24px;
+  padding-top: 12px;
+}
+
+.navigation-page-links--watermark {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 90px);
+}
+
+.navigation-page-links--watermark::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(106.4vw, 1026px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url('../../pictures/d20.png') center / contain no-repeat;
+  opacity: .12;
+  pointer-events: none;
+}
+
+html[data-theme="blue"] .navigation-page-links--watermark::before {
+  background-image: url('../../pictures/d20_blue.png');
+}
+
+html[data-theme="orange"] .navigation-page-links--watermark::before {
+  background-image: url('../../pictures/d20_orange.png');
+}
+
+html[data-theme="green"] .navigation-page-links--watermark::before {
+  background-image: url('../../pictures/d20_green.png');
+}
+
+html[data-theme="red"] .navigation-page-links--watermark::before {
+  background-image: url('../../pictures/d20_red.png');
+}
+
+.navigation-page-group {
+  min-width: 0;
+  margin-bottom: 24px;
+  break-inside: avoid;
+}
+
+.navigation-page-group > .pageheading {
+  margin: 0 0 12px;
+}
+
+.navigation-condition-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.navigation-condition-category {
+  min-width: 0;
+}
+
+.navigation-page-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--toc-rows), auto);
+  grid-auto-flow: column;
+  column-gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation-page-link {
+  display: block;
+  padding: 3px 0;
+  color: var(--parchment-dim);
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.navigation-page-link:hover {
+  color: var(--gold);
+}
+
+.navigation-how-skills-work {
+  position: relative;
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .88rem;
+}
+
+.navigation-how-skills-work::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    var(--gold) 45%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+.navigation-how-skills-work[data-navigation-class-page="class-overview"]::after {
+  display: none;
+}
+
+.navigation-how-skills-work[data-navigation-class-page="class-overview"] {
+  margin-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.desc-table th,
+.desc-table td {
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    padding: 8px 16px 40px;
+  }
+
+  .navigation-page-links--watermark::before {
+    width: min(152vw, 760px);
+  }
+
+  .page-title-desktop {
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+}
+
+/* Navigation page and "Contents" index lists: one column, like the sidebar. */
+.navigation-page-list {
+  display: block;
+}
+
+.content-error {
+  margin: 14px 0 0;
+  color: var(--gold);
+}
+
+/* -------------------------------------------------------------------
+  CONTENT PAGES (shared by every page that uses the template structure)
+--------------------------------------------------------------------*/
+
+.content-page-details {
+  --page-surface: var(--ink-2);
+  --page-text: var(--parchment);
+  --page-muted: var(--parchment-dim);
+  --page-accent: var(--gold);
+  --page-border: var(--hairline);
+  color: var(--page-text);
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.6;
+  width: 100%;
+  margin: 14px 0 0;
+}
+
+.content-page-content {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 160px);
+  padding: 0px 6px 16px 6px;
+ /* Large border on the outer-left of main section
+  border: 1px solid var(--page-border);
+  border-left: 5px solid var(--page-accent);
+  border-radius: 8px;*/
+}
+
+.content-page-content::before {
+  content: "";
+  position: fixed;
+  top: calc(50% + 20px);
+  left: calc(50% + 150px);
+  z-index: -1;
+  width: min(106.4vw, 1026px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url('../../pictures/d20.png') center / contain no-repeat;
+  opacity: .06;
+  pointer-events: none;
+}
+
+html[data-theme="blue"] .content-page-content::before {
+  background-image: url('../../pictures/d20_blue.png');
+}
+
+html[data-theme="orange"] .content-page-content::before {
+  background-image: url('../../pictures/d20_orange.png');
+}
+
+html[data-theme="green"] .content-page-content::before {
+  background-image: url('../../pictures/d20_green.png');
+}
+
+html[data-theme="red"] .content-page-content::before {
+  background-image: url('../../pictures/d20_red.png');
+}
+
+.content-page-title {
+  margin: 0;
+  color: var(--page-accent);
+  font-size: 1.9rem;  
+  font-variant: small-caps;
+  line-height: 1;
+}
+
+.content-page-title::first-letter {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 1.8em;
+  font-weight: bold;
+  padding-right: 0px;
+  margin-right: -2px;
+}
+
+.content-page-description {
+  margin: 12px 0 12px;
+  color: var(--page-muted);
+}
+
+.content-page-rules {
+  display: flex;
+  flex-direction: column;
+}
+
+/* -------------------------------------------------------------------
+  PAGE SUB-SECTIONS 
+--------------------------------------------------------------------*/
+/* DIV: 1st Level Sub-Section */
+.content-page-rule {
+  min-width: 0;
+  margin-top: 10px;
+}
+.content-page-rule-description {
+  margin: 6px 0 0;
+  color: var(--page-muted);
+}
+/* DIV: 2nd Level Sub-Section (NESTED) */
+.content-page-rule--nested {
+  margin: 20px 0 0 6px;
+  padding: 10px 0 10px 16px;
+  border-left: 6px solid var(--page-accent);
+  border-top: 1px solid var(--page-accent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--page-accent) 8%, transparent),
+    transparent 95%
+  );
+}
+/* DIV: 3rd Level Sub-Section (NESTED) */
+.content-page-rule--nested .content-page-rule--nested {
+  border-left: 4px solid var(--page-accent);
+}
+/* DIV: 4th Level Sub-Section (NESTED) */
+.content-page-rule--nested .content-page-rule--nested .content-page-rule--nested {
+  border-left: 2px solid var(--page-accent);
+}
+
+/* TITLE: 1st Level Sub-Section */
+.content-page-rule-title {
+  margin: 0;
+  color: var(--page-accent);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+/* TITLE: every section level — bigger first letter, like .content-page-title */
+.content-page-rule-title::first-letter {
+  font-family: "Cinzel Decorative", "Cinzel", serif;
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-right: -2px;
+}
+/* TITLE: 2nd Level Sub-Section (NESTED) */
+.content-page-rule--nested > .content-page-rule-title {
+  font-size: 1.25rem;
+}
+/* TITLE: 3rd Level Sub-Section (NESTED) */
+.content-page-rule--nested .content-page-rule--nested > .content-page-rule-title {
+  font-size: 1.1rem;
+}
+/* TITLE: 4th Level Sub-Section (NESTED) */
+.content-page-rule--nested .content-page-rule--nested .content-page-rule--nested > .content-page-rule-title {
+  font-size: 0.95rem;
+}
+
+.content-page-status,
+.content-page-error {
+  margin: 0;
+  color: var(--page-muted);
+}
+
+.content-page-error {
+  color: var(--page-accent);
+}
+
+@media (max-width: 600px) {
+  .content-page-details {
+    margin-top: 8px;
+  }
+
+  .content-page-content {
+    padding: 22px 18px;
+  }
+}
+
+/* Page with no content of its own: list of its sub-pages. */
+.content-page-subpages {
+  margin: 16px 0 24px;
+}
+
+.content-page-subpages .categoryheading {
+  margin-bottom: 10px;
+}
+
+/* Section headings that in-page links jump to: clear the sticky title bar. */
+.content-page-rule-title[id] {
+  scroll-margin-top: 74px;
+}
+
+/* "Special Abilities" index tables (format.js equal-columns): four even columns. */
+.desc-table-wrap--equal-columns .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.desc-table-wrap--equal-columns .desc-table th,
+.desc-table-wrap--equal-columns .desc-table td {
+  width: 25%;
+  min-width: 0;
+}
+
+/* -------------------------------------------------------------------
+  CONTENT EMBEDS ("content bubbles"): a section shown from another page
+--------------------------------------------------------------------*/
+.content-embed {
+  margin: 16px 0 8px;
+  padding: 12px 16px 14px;
+  /* Full-strength outline + double left rule: sets bubbles apart from the
+     single-rule nested sub-sections around them. */
+  /* Double left rule = the 2px left border + a 2px inner line painted 6px in
+     (change the 6px to adjust the gap; a CSS "double" border can't space it). */
+  border: 1px solid var(--gold);
+  border-left: 2px solid var(--gold);
+  border-radius: 8px;
+  padding-left: 21px;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 6px 0 / 2px 100% no-repeat,
+    color-mix(in srgb, var(--gold) 6%, var(--ink-2));
+}
+
+.content-embed-source {
+  margin-bottom: 4px;
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.content-embed-source a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.content-embed-source a:hover {
+  text-decoration: underline;
+}
+
+.content-embed-title {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.content-embed-subtitle {
+  margin: 10px 0 4px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.content-embed-text {
+  color: var(--parchment-dim);
+}
+
+.content-embed-section {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+.content-embed--error .content-error {
+  margin: 0;
+}
+
+/* Collapsible bubble (every embed): header always visible, body toggles.
+   Starts collapsed unless the embed has "expanded": true (content-embed--open). */
+.content-embed--collapsible {
+  padding-bottom: 12px;
+}
+
+.content-embed-header {
+  position: relative;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.content-embed-header:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.content-embed-header::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform .15s ease;
+}
+
+.content-embed--open .content-embed-header::after {
+  transform: translateY(-25%) rotate(-135deg);
+}
+
+.content-embed--collapsible:not(.content-embed--open) .content-embed-title {
+  margin-bottom: 0;
+}
+
+.content-embed-header:hover .content-embed-title {
+  color: var(--parchment);
+}
+
+.content-embed-body[hidden] {
+  display: none;
+}
+
+/* Sub-page "summary" text under its link in a Contents index. */
+.content-entry-summary {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--parchment-dim);
+  font-size: .98rem;
+  line-height: 1.35;
+}
+
+/* Pages with "columns": 2 in pages.json: two columns, filled top to bottom. */
+.navigation-page-list.content-entry-list--two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--toc-rows), auto);
+  grid-auto-flow: column;
+  column-gap: 16px;
+}
+
+/* Page index groups (sidebar and navigation page): pinned entries with a
+   stylised line under them, and sub-headings (pinned entries with sub-pages)
+   that break the list. */
+.content-entry-pinned--lined,
+.content-entry-heading {
+  position: relative;
+}
+
+.content-entry-pinned--lined {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+.content-entry-pinned--lined::after,
+.content-entry-heading::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0%,
+    var(--gold) 45%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px color-mix(in srgb, var(--gold) 25%, transparent);
+}
+
+.content-entry-heading {
+  display: block;
+  margin: 10px 0 6px;
+  padding-bottom: .2em;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+
+.content-entry-groups > .content-entry-heading:first-child {
+  margin-top: 0;
+}
+
+.navigation-page-link.content-entry-heading {
+  font-size: 1.05rem;
+}
+
+.rules-sidebar-toc .link.content-entry-heading {
+  padding: 3px 0 .2em;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.content-entry-heading {
+  cursor: pointer;
+}
+
+/* Plain (non-link) sub-heading on the navigation page. */
+.content-entry-heading--static {
+  cursor: default;
+}
+
+.content-entry-heading.selected {
+  color: var(--gold);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+/* Hover: brighter text and a fuller line, so the sub-headings read as links. */
+.navigation-page-link.content-entry-heading:not(.content-entry-heading--static):hover,
+.rules-sidebar-toc .link.content-entry-heading:hover {
+  color: color-mix(in srgb, var(--gold) 60%, #ffffff);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.content-entry-heading:not(.content-entry-heading--static):hover::after {
+  background: var(--gold);
+}
+
+/* Section title bars (navigation page) and sidebar headings: small d20 logo
+   before the title. Upside down on the navigation page and on the selected
+   sidebar heading; upright on the other sidebar headings. */
+.navigation-page-group > .pageheading,
+#contentSidebarNav .pageheading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.navigation-page-group > .pageheading::after,
+#contentSidebarNav .pageheading::after {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: -8px -2px;
+  background: url('../../pictures/d20_logo.png') center / contain no-repeat;
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, .6));
+}
+
+.navigation-page-group > .pageheading::after,
+#contentSidebarNav .pageheading.current::after {
+  transform: rotate(180deg);
+  filter: drop-shadow(-1px -1px 1px rgba(0, 0, 0, .6)); /* rotated with the logo */
+}
+
+/* Logo before the title instead of at the right end. */
+.navigation-page-group > .pageheading,
+#contentSidebarNav .pageheading {
+  justify-content: flex-start;
+}
+
+.navigation-page-group > .pageheading::after,
+#contentSidebarNav .pageheading::after {
+  order: -1;
+  margin: -8px 0 -8px -2px;
+}
+
+html[data-theme="blue"] .navigation-page-group > .pageheading::after,
+html[data-theme="blue"] #contentSidebarNav .pageheading::after {
+  background-image: url('../../pictures/d20_logo_blue.png');
+}
+
+html[data-theme="orange"] .navigation-page-group > .pageheading::after,
+html[data-theme="orange"] #contentSidebarNav .pageheading::after {
+  background-image: url('../../pictures/d20_logo_orange.png');
+}
+
+html[data-theme="green"] .navigation-page-group > .pageheading::after,
+html[data-theme="green"] #contentSidebarNav .pageheading::after {
+  background-image: url('../../pictures/d20_logo_green.png');
+}
+
+html[data-theme="red"] .navigation-page-group > .pageheading::after,
+html[data-theme="red"] #contentSidebarNav .pageheading::after {
+  background-image: url('../../pictures/d20_logo_red.png');
+}
+
+/* Small-caps underlined list heading for ">>Heading" bold lines a page tags
+   in decorate() (Skills: Modifiers, Specializations; Classes: Class Skills). */
+.content-list-heading {
+  color: var(--gold);
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  font-size: 1.1em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Tables with a single header title (content-shell.js mergeSingleHeadings):
+   one merged, centred title cell over equal-width columns. */
+.desc-table-wrap--single-heading .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.desc-table-wrap--single-heading .desc-table thead th {
+  text-align: center;
+}
