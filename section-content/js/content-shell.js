@@ -6,8 +6,10 @@
 // JSON data (CONTENT_PAGE_DATA[id]), and loads js/<id>.js, which registers:
 //
 //   window.CONTENT_PAGE_HANDLERS[id] = {
-//     getEntries(data) -> [{ label, depth? }]   // optional: sub-pages shown in
-//                                               // the sidebar and navigation
+//     getEntries(data) -> [{ label, depth?, note? }]   // optional: sub-pages shown
+//                                     // in the sidebar and navigation; a note
+//                                     // (e.g. a race's RP) is right-aligned
+//                                     // on the entry's line
 //     render(mount, { page, data, entries, selectedIndex })  // optional
 //     decorate(mount, { page, entries, selectedIndex })     // optional: runs after render
 //   }
@@ -62,13 +64,15 @@
           const index = Number.isInteger(entry.index) ? entry.index : position;
           return `
           <li><a
-            class="${linkClass}${entry.depth ? ' content-entry-link--nested' : ''}${index === selectedIndex ? ' selected' : ''}"
+            class="${linkClass}${entry.depth ? ' content-entry-link--nested' : ''}${entry.note ? ' content-entry-link--noted' : ''}${index === selectedIndex ? ' selected' : ''}"
             href="#${id}"
             data-content-page="${id}"
             data-content-entry="${index}"
             ${entry.depth ? `style="margin-left: ${entry.depth * 12}px"` : ''}
             ${index === selectedIndex ? 'aria-current="location"' : ''}
-          >${escapeHtml(entry.label || '')}</a>${showSummary && entry.data && typeof entry.data.summary === 'string' && entry.data.summary.trim()
+          >${entry.note
+            ? `<span class="content-entry-label">${escapeHtml(entry.label || '')}</span><span class="content-entry-note">${escapeHtml(String(entry.note))}</span>`
+            : escapeHtml(entry.label || '')}</a>${showSummary && entry.data && typeof entry.data.summary === 'string' && entry.data.summary.trim()
             ? `<span class="content-entry-summary">${htmlFormatInline(entry.data.summary)}</span>`
             : ''}</li>`;
         }).join('')}
@@ -117,6 +121,83 @@
     });
   }
 
+  // Nodes of the line that starts at `node` (up to, not including, its <br>).
+  function lineNodes(node){
+    const nodes = [];
+    while (node && node.nodeName !== 'BR') { nodes.push(node); node = node.nextSibling; }
+    return { nodes, br: node };
+  }
+
+  // "Class Skills" block: "Skill Ranks per Level: ..." moves onto the heading
+  // line, and the "- Skill (Abl)" lines become an even-column list.
+  function formatClassSkills(heading){
+    let br = heading.nextSibling;
+    if (!br || br.nodeName !== 'BR') return;
+    const ranks = lineNodes(br.nextSibling);
+    if (!ranks.nodes.length || !/^Skill Ranks per Level:/.test(ranks.nodes[0].textContent.trim())) return;
+    br.replaceWith(document.createTextNode(' '));
+    const line = document.createElement('span');
+    line.className = 'class-skill-ranks';
+    ranks.nodes[0].before(line);
+    ranks.nodes.forEach(node => line.appendChild(node));
+
+    const list = document.createElement('ul');
+    list.className = 'class-skill-list';
+    let cursor = ranks.br;
+    while (cursor && cursor.nodeName === 'BR') {
+      const item = lineNodes(cursor.nextSibling);
+      const first = item.nodes[0];
+      if (!first || first.nodeType !== Node.TEXT_NODE || !/^\s*-\s/.test(first.textContent)) break;
+      first.textContent = first.textContent.replace(/^\s*-\s+/, '');
+      const li = document.createElement('li');
+      item.nodes.forEach(node => li.appendChild(node));
+      list.appendChild(li);
+      const next = item.br;
+      cursor.remove();
+      cursor = next;
+    }
+    if (!list.children.length) return;
+    // Alphabetical; the CSS columns then read top to bottom, left to right.
+    Array.from(list.children)
+      .sort((left, right) => left.textContent.trim().localeCompare(right.textContent.trim()))
+      .forEach(li => list.appendChild(li));
+    line.parentNode.insertBefore(list, cursor);
+    // The list is a block, so the <br> that ended the last skill line goes.
+    if (cursor && cursor.nodeName === 'BR') cursor.remove();
+  }
+
+  // Every content page (Classes, the NPC classes): a ">>Class Skills" heading
+  // gets the list-heading style and its skills block is reformatted.
+  function formatClassSkillBlocks(root){
+    root.querySelectorAll('.content-page-content b:not(.format-label)').forEach(bold => {
+      if (bold.textContent.trim() !== 'Class Skills') return;
+      bold.classList.add('content-list-heading');
+      formatClassSkills(bold);
+    });
+  }
+
+  // Theme-highlight a table cell when its value differs from the row above,
+  // per column (Classes and NPC class progression tables).
+  function highlightValueChanges(wrap, firstColumn, lastColumn, { numericOnly = false } = {}){
+    const table = wrap.querySelector('.desc-table');
+    if (!table) return;
+    const rows = Array.from(table.tBodies).flatMap(tbody => Array.from(tbody.rows));
+    if (!rows.length) return;
+    const columnCount = Math.max(...rows.map(row => row.cells.length));
+    const last = Math.min(lastColumn === undefined ? columnCount - 1 : lastColumn, columnCount - 1);
+    for (let column = firstColumn; column <= last; column++) {
+      let previous = null;
+      for (const row of rows) {
+        const cell = row.cells[column];
+        if (!cell) continue;
+        const value = cell.textContent.trim();
+        if (!value || (numericOnly && !/\d/.test(value))) continue;
+        if (value !== previous) cell.classList.add('class-table-value-change');
+        previous = value;
+      }
+    }
+  }
+
   function markBoldLabels(root){
     root.querySelectorAll('b:not(.format-label), strong:not(.format-label)').forEach(bold => {
       if (!/:\s*$/.test(bold.textContent)) return;
@@ -145,6 +226,14 @@
       const isPinned = depth === 0 && entry.data && entry.data.pinned === true;
       const children = depth === 0 ? getChildEntries(entries, index) : [];
 
+      // "hide_in_menu": true keeps an entry and its sub-pages out of the
+      // sidebar and navigation lists; they stay reachable through links
+      // (e.g. the race categories, listed on Races > Complete Races List).
+      if (entry.data && entry.data.hide_in_menu === true) {
+        index += getChildEntries(entries, index).length;
+        continue;
+      }
+
       if (isPinned && children.length) {
         groups.push({ type: 'heading', heading: entry, entries: children });
         current = null;
@@ -161,8 +250,9 @@
         const { heading } = group;
         const selected = heading.index === selectedIndex;
         // With linkEmptyHeadings: false, a sub-heading whose page has no text of
-        // its own (only sub-pages, e.g. Conditions > Negative) is a plain label.
-        if (!linkEmptyHeadings && !hasOwnContent(heading.data)) {
+        // its own (only sub-pages) is a plain label, unless it shows a Contents
+        // index of its sub-pages ("show_index": true, e.g. Conditions > Negative).
+        if (!linkEmptyHeadings && !hasOwnContent(heading.data) && !(heading.data && heading.data.show_index === true)) {
           return `
           <span class="${linkClass} content-entry-heading content-entry-heading--static">${escapeHtml(heading.label || '')}</span>
           ${entryListHtml(id, group.entries, selectedIndex, linkClass, listClass, { columns })}`;
@@ -359,6 +449,7 @@
       handler.render(mount, { page, data: pageData[route], entries, selectedIndex });
       markBoldLabels(mount);
       mergeSingleHeadings(mount);
+      formatClassSkillBlocks(mount);
       mount.querySelectorAll('.content-embed--collapsible[data-embed-id]').forEach(syncEmbedLinks);
       // Optional page-specific touch-ups after rendering (e.g. table styling).
       if (typeof handler.decorate === 'function') handler.decorate(mount, { page, entries, selectedIndex });
@@ -408,7 +499,9 @@
     let scope = main;
     for (const step of steps.slice(2)) {
       const title = scope && Array.from(scope.querySelectorAll('.content-page-rule-title'))
-        .find(heading => slugOf(heading.textContent.split('(')[0]) === step || slugOf(heading.textContent) === step);
+        // data-name: the plain section name when the heading also shows a note.
+        .find(heading => (heading.dataset.name && slugOf(heading.dataset.name) === step)
+          || slugOf(heading.textContent.split('(')[0]) === step || slugOf(heading.textContent) === step);
       if (!title) break;
       target = title;
       scope = title.closest('.content-page-rule');
@@ -500,9 +593,13 @@
     embedsHtml,
     entryListHtml,
     entryIndexHtml,
+    highlightValueChanges,
     navigate
   };
 
   renderSidebar();
-  navigate(getRoute(), { updateHash: false });
+  // A section link in the address (e.g. from a list page:
+  // content.html#game_master/creature-types/…/dragon) opens that section.
+  const startHash = String(location.hash || '');
+  if (!(startHash.includes('/') && followSectionLink(startHash))) navigate(getRoute(), { updateHash: false });
 })();

@@ -45,23 +45,26 @@
   gap: 6px;
 }
 
+/* Unselected and hovered colours follow the top menu (.top-menu-link). */
 .pageheading {
   display: block;
   padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--hairline));
+  border: 1px solid color-mix(in srgb, var(--parchment-dim) 60%, var(--ink-3));
   border-radius: 6px;
-  color: var(--gold);
+  background: var(--ink-3);
+  color: var(--parchment-dim);
   text-decoration: none;
   font-family: 'JetBrains Mono', monospace;
   font-size: .88rem;
   letter-spacing: .04em;
   text-transform: uppercase;
+  transition: border-color .15s, background .15s, color .15s;
 }
 
 .pageheading:hover {
-  color: var(--gold);
-  border-color: color-mix(in srgb, var(--gold) 55%, var(--hairline));
-  background: color-mix(in srgb, var(--gold) 8%, var(--ink-2));
+  color: var(--parchment);
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, var(--ink-3));
 }
 
 .pageheading.current,

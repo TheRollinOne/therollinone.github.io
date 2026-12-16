@@ -261,8 +261,7 @@
 
   function matchesPublisher(monster){
     if(!state.publishers.size) return true;
-    const source = (monster.source || '').toLowerCase();
-    const is3pp = source.includes('3pp');
+    const is3pp = isThirdPartySource(monster.source);
     if(state.publishers.has('paizo') && !is3pp) return true;
     if(state.publishers.has('3pp') && is3pp) return true;
     return false;
@@ -416,6 +415,8 @@
 
   function headerLines(m){
     const lines = [];
+    // Creature type and subtype bubbles: first, right under the name, above XP.
+    const bubbles = bubbleLine(m._type, m.subtypes); if(bubbles) lines.push(bubbles);
     if(m.xp !== null && m.xp !== undefined) lines.push(labeled('XP', formatNumber(m.xp)));
     const rc = raceClassLine(m); if(rc) lines.push(rc);
     const subs = (m.subtypes || []).length ? ` (${m.subtypes.map(formatTitleCase).join(', ')})` : '';
@@ -427,6 +428,9 @@
     if(has(m.auras)) lines.push(labeled('Aura', m.auras.join(', ')));
     return lines;
   }
+
+  // ---- Creature type and subtype bubbles (createCreatureBubbles in base.js) ----
+  const { bubbleLine } = createCreatureBubbles({ meta: META, listId: "monsterList" });
 
   function defenseLines(m){
     const lines = [];
@@ -644,7 +648,7 @@
     const crText = formatChallengeRatingLabel(m.cr);
     const hLines = headerLines(m);
     parts.push({
-      text: [`**${m.name}${crText ? ' ' + crText : ''}**`, ...hLines.map(partsText)].join('\n'),
+      text: [`**${m.name}${crText ? ' ' + crText : ''}**`, ...hLines.filter(l => !l.noCopy).map(partsText)].join('\n'),
       html: `
       <div class="statblock-head">
         <div class="statblock-titlerow">
@@ -697,6 +701,7 @@
           ${subtypeTagHtml}
         </div>
         <div class="entry-right">
+          ${thirdPartyTagHTML(isThirdPartySource(m.source))}
           ${monsterQuickStats(m)}
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>

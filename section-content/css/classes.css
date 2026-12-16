@@ -76,13 +76,6 @@
   padding-left: 6px;
 }
 
-/* Value that changed from the row above. */
-.class-table--spell-slots .desc-table td.class-table-value-change,
-.class-table--level .desc-table td.class-table-value-change {
-  color: var(--gold);
-  font-weight: 700;
-}
-
 /* Character Advancement > Character Level Bonuses table: even columns. */
 .class-rule--character-advancement-level .desc-table {
   width: 100%;
@@ -119,34 +112,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Base Classes / Hybrid Classes index: class name + summary grid,
-   like the Rules class lists (tagged by js/classes.js decorate()). */
-.class-list-index .navigation-page-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  grid-template-rows: none;
-  grid-auto-flow: row;
-  gap: 8px 18px;
-}
-
-.class-list-index .navigation-page-link {
-  display: block;
-  color: var(--gold);
-  font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
-  text-decoration: none;
-}
-
-.class-list-index .navigation-page-link:hover {
-  text-decoration: underline;
-}
-
-.class-list-index .content-entry-summary {
-  margin: 2px 0 0;
-  color: var(--parchment-dim);
-  line-height: 1.4;
-}
-
 /* Hit Dice / Alignment / Starting Gold on one line (js/classes.js decorate()). */
 .class-facts {
   display: flex;
@@ -157,28 +122,6 @@
 .class-fact + .class-fact::before {
   content: "·";
   margin-right: 14px;
-  color: var(--gold);
-}
-
-/* Class Skills (js/classes.js decorate()): skill ranks on the heading line,
-   skills sorted alphabetically in 2–4 equal columns, read top to bottom. */
-.class-skill-ranks {
-  margin-left: 10px;
-}
-
-.class-skill-list {
-  columns: 4 170px; /* up to 4 equal columns, at least 170px wide; filled top to bottom */
-  column-gap: 26px;
-  margin: 4px 0 0;
-  padding: 0 0 0 18px;
-}
-
-.class-skill-list li {
-  break-inside: avoid;
-  padding: 1px 0;
-}
-
-.class-skill-list li::marker {
   color: var(--gold);
 }
 

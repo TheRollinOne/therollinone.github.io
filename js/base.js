@@ -466,6 +466,7 @@ function wireCopyableList(listId, nameClass){
     const el = e.target.closest('.copyable');
     if(!el) return;
     if(el.classList.contains(nameClass)) return;
+    if(e.target.closest('a[href]')) return;   // a link inside copyable text opens; it doesn't copy
     const text = el.dataset.copy;
     if(!text) return;
     navigator.clipboard.writeText(text).then(()=>{
@@ -572,6 +573,150 @@ function createChunkLoader(META, globalPrefix, opts){
   return { loadDetail, hydrate };
 }
 
+// ---- Creature type and subtype bubbles (monster / NPC stat blocks) ----
+// A row of collapsed bubbles under a stat block's name: one for the creature
+// type, then one per subtype that Content > Game Master > Creature Subtypes
+// describes ("augmented humanoid" -> Augmented). Their text comes from
+// data/creature_types.js and data/creature_subtypes.js (creatureBubbleData in
+// build-common.js), each loaded the first time a bubble of that kind opens.
+// meta: the page's <X>_DATA_META (creatureTypes, creatureSubtypes, subtypeKeys).
+// listId: the card list; clicks in a bubble never reach its copy/toggle handlers.
+// Returns { bubbleLine(type, subtypes) }: a stat block line (kept out of the
+// copied text, noCopy) or null when there is nothing to show.
+const CREATURE_TYPE_NAMES = ['Aberration', 'Animal', 'Construct', 'Dragon', 'Fey', 'Humanoid', 'Magical Beast', 'Monstrous Humanoid', 'Ooze', 'Outsider', 'Plant', 'Undead', 'Vermin'];
+function createCreatureBubbles({ meta, listId }){
+  const BUBBLE_TYPES = new Set(CREATURE_TYPE_NAMES);
+  const SUBTYPE_KEYS = new Set((meta && meta.subtypeKeys) || []);
+  const CONTENT_URL = '../../section-content/includes/content.html';
+  const slugOf = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const KINDS = {
+    type: {
+      kicker: 'Creature Type', page: 'Creature Types', metaKey: 'creatureTypes', varName: 'CREATURE_TYPES_DATA',
+      href: key => `${CONTENT_URL}#game_master/creature-types/creature-types-description/${slugOf(key)}`
+    },
+    subtype: {
+      kicker: 'Subtype', page: 'Creature Subtypes', metaKey: 'creatureSubtypes', varName: 'CREATURE_SUBTYPES_DATA',
+      href: key => `${CONTENT_URL}#game_master/creature-subtypes/creature-subtypes-description/${slugOf(key)}`
+    }
+  };
+
+  // The data key of a subtype, or '' when it has no description.
+  function subtypeKey(subtype){
+    const s = String(subtype || '').trim().toLowerCase();
+    if(SUBTYPE_KEYS.has(s)) return s;
+    if(s.startsWith('augmented ') && SUBTYPE_KEYS.has('augmented')) return 'augmented';
+    return '';
+  }
+
+  function bubbleHtml(kind, key, label){
+    return `
+      <div class="type-bubble" data-kind="${kind}" data-key="${escapeHtml(key)}" data-label="${escapeHtml(label)}">
+        <button class="type-bubble-header" type="button" aria-expanded="false">
+          <span class="type-bubble-kicker">${escapeHtml(KINDS[kind].kicker)}</span>
+          <span class="type-bubble-title">${escapeHtml(label)}</span>
+        </button>
+        <div class="type-bubble-body" hidden></div>
+      </div>`;
+  }
+
+  function bubbleLine(type, subtypes){
+    const bubbles = [];
+    const typeName = formatTitleCase(String(type || '').trim());
+    if(BUBBLE_TYPES.has(typeName)) bubbles.push(bubbleHtml('type', typeName, typeName));
+    (subtypes || []).forEach(sub => {
+      if(typeof sub !== 'string') return;
+      const key = subtypeKey(sub);
+      if(key) bubbles.push(bubbleHtml('subtype', key, formatTitleCase(sub.trim())));
+    });
+    if(!bubbles.length) return null;
+    const line = [{raw: `<div class="type-bubble-row">${bubbles.join('')}</div>`}];
+    line.noCopy = true;
+    return line;
+  }
+
+  const loading = {};   // kind -> Promise of { key: entry }
+  function loadData(kind){
+    const { metaKey, varName } = KINDS[kind];
+    if(window[varName]) return Promise.resolve(window[varName]);
+    if(!meta || !meta[metaKey]) return Promise.reject(new Error('no data for ' + kind));
+    return loading[kind] || (loading[kind] = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = meta[metaKey];
+      s.onload = () => res(window[varName]);
+      s.onerror = () => { delete loading[kind]; s.remove(); rej(new Error(kind)); };
+      document.head.appendChild(s);
+    }));
+  }
+
+  // Formatted text with runs of "- item" lines shown as a bulleted list.
+  function bubbleText(text){
+    const out = [];
+    let items = null;
+    for(const line of htmlFormatDescription(text).split(/<br\s*\/?>/i)){
+      const trimmed = line.trim();
+      if(trimmed.startsWith('- ')){
+        if(!items){ items = []; out.push(items); }
+        items.push(trimmed.slice(2).trim());
+      } else {
+        items = null;
+        out.push(line);
+      }
+    }
+    return out.map(part => Array.isArray(part)
+      ? `<ul class="type-bubble-list">${part.map(item => `<li>${item}</li>`).join('')}</ul>`
+      : part)
+      .join('<br>')
+      .replace(/(?:<br>)+(<ul class="type-bubble-list">)/g, '$1')
+      .replace(/(<\/ul>)(?:<br>)+/g, '$1');
+  }
+
+  function bubbleBody(kind, entry){
+    const sectionHtml = s => `
+      <div class="type-bubble-section">
+        ${s.name ? `<div class="type-bubble-subtitle">${escapeHtml(s.name)}</div>` : ''}
+        ${s.content ? `<div class="type-bubble-text">${bubbleText(s.content)}</div>` : ''}
+        ${(s.sections || []).map(sectionHtml).join('')}
+      </div>`;
+    const { href, page } = KINDS[kind];
+    return `
+      ${entry.content ? `<div class="type-bubble-text">${bubbleText(entry.content)}</div>` : ''}
+      ${(entry.sections || []).map(sectionHtml).join('')}
+      <a class="content-link type-bubble-link" href="${escapeHtml(href(entry.name))}">Open ${escapeHtml(entry.name)} in ${escapeHtml(page)} ↗</a>`;
+  }
+
+  function toggle(bubble){
+    const header = bubble.querySelector('.type-bubble-header');
+    const body = bubble.querySelector('.type-bubble-body');
+    const open = !bubble.classList.contains('type-bubble--open');
+    bubble.classList.toggle('type-bubble--open', open);
+    header.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+    if(!open || body.dataset.ready) return;
+    const { kind, key, label } = bubble.dataset;
+    body.innerHTML = '<div class="type-bubble-text">Loading…</div>';
+    loadData(kind)
+      .then(data => {
+        const entry = data && data[key];
+        body.innerHTML = entry ? bubbleBody(kind, entry)
+          : `<div class="type-bubble-text">No description for ${escapeHtml(label)}.</div>`;
+        if(entry) body.dataset.ready = '1';
+      })
+      .catch(() => { body.innerHTML = '<div class="type-bubble-text">Could not load the description.</div>'; });
+  }
+
+  // Capture phase, so a click in a bubble never reaches the stat block's
+  // click-to-copy handler or the card toggle. Links inside still open.
+  const list = document.getElementById(listId);
+  if(list) list.addEventListener('click', e => {
+    const bubble = e.target.closest('.type-bubble');
+    if(!bubble) return;
+    e.stopPropagation();
+    if(e.target.closest('.type-bubble-header')) toggle(bubble);
+  }, true);
+
+  return { bubbleLine };
+}
+
 // ---- Empty / status states ----
 function emptyStateHTML(title, msg = 'Try a different search term or clear a filter.'){
   return `<div class="empty-state"><span class="big">${escapeHtml(title)}</span>${escapeHtml(msg)}</div>`;
@@ -599,6 +744,17 @@ function setListTitle(n, singular, plural = singular + 's'){
 function parseLeadingNumber(str){
   const n = parseFloat(str);
   return Number.isNaN(n) ? -1 : n;
+}
+
+// Third-party content: its source contains "3pp" (as the monster Publishers
+// filter and build-monsters.js decide it).
+function isThirdPartySource(source){
+  return String(source || '').toLowerCase().includes('3pp');
+}
+
+// Small dimmed "3pp" tag for a card head, placed before its quick stats.
+function thirdPartyTagHTML(isThirdParty){
+  return isThirdParty ? '<span class="entry-3pp-tag" title="Third-party publisher">3pp</span>' : '';
 }
 
 // Header quick-stat boxes. boxes: [[label, value, extraClass?], ...]

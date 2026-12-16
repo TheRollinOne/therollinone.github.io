@@ -89,9 +89,16 @@ body {
 .content-link:visited,
 .content-link:hover,
 .content-link:active {
+  /* The theme colour made lighter and more vivid, so links pop without
+     turning white. Older browsers without relative colours use the plain
+     theme colour on the line above. */
   color: var(--gold);
-  font-style: normal;
-  text-decoration: underline;
+  color: oklch(from var(--gold) calc(l + 0.07) calc(c * 1.35) h);
+  font-family: 'Crimson Pro', serif;
+  font-size: 1.1em;
+  font-style: italic;
+  font-weight: 400;
+  text-decoration: none;
 }
 
 .format-label {
@@ -1154,6 +1161,144 @@ select.select-filter:disabled {
 }
 
 /* 10.3 Header quick-stats (armor, weapon, monster, NPC) */
+/* Creature type and subtype bubbles under a monster / NPC name
+   (createCreatureBubbles in base.js): collapsed by default, styled like the Content page's content
+   bubbles, side by side on one row that wraps when they don't fit. */
+.type-bubble-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+
+.type-bubble {
+  /* Just wide enough for its content (title + arrow when closed), at most
+     the whole stat block. */
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 14px 8px 19px;
+  /* Edges take the card's own colour (--cardc, set per monster type). */
+  --bubble-edge: var(--cardc, var(--gold));
+  border: 1px solid var(--bubble-edge);
+  border-left: 2px solid var(--bubble-edge);
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--bubble-edge), var(--bubble-edge)) 5px 0 / 2px 100% no-repeat,
+    color-mix(in srgb, var(--bubble-edge) 6%, var(--ink-2));
+  cursor: auto;
+}
+
+.type-bubble-header {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 0 28px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.type-bubble-header:focus-visible {
+  outline: 2px solid var(--bubble-edge);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.type-bubble-header::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--bubble-edge);
+  border-bottom: 2px solid var(--bubble-edge);
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform .15s ease;
+}
+
+.type-bubble--open .type-bubble-header::after {
+  transform: translateY(-25%) rotate(-135deg);
+}
+
+.type-bubble-kicker {
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.type-bubble-title {
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.type-bubble-header:hover .type-bubble-title {
+  color: var(--parchment);
+}
+
+.type-bubble-body {
+  margin-top: 8px;
+}
+
+.type-bubble-body[hidden] {
+  display: none;
+}
+
+.type-bubble-text {
+  color: var(--parchment-dim);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.type-bubble-section {
+  margin-top: 8px;
+}
+
+.type-bubble-subtitle {
+  margin-bottom: 2px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.type-bubble-list {
+  margin: 4px 0 6px;
+  padding-left: 22px;
+}
+
+.type-bubble-list li::marker {
+  color: var(--gold);
+}
+
+/* Colour comes from the shared .content-link style (base.css). */
+.type-bubble-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: .95rem;
+}
+
+/* "3pp" tag before a card's quick stats (thirdPartyTagHTML in base.js). */
+.entry-3pp-tag {
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .9rem;
+  line-height: 1.4;
+  letter-spacing: .04em;
+}
+
 .entry-qstats {
   display: flex;
   gap: 6px;

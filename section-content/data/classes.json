@@ -99,6 +99,7 @@
     {
       "page_name": "Base Classes",
       "pinned": true,
+      "show_index": true,
       "content": "These classes have a full 20 level progression that doesn't have prerequisites for entry. You must pick one of these options at 1st level and as you gain levels, you can decide to keep gaining levels in that class, to multiclass or to take a Prestige class.",
       "sections": [],
       "sub_pages": [
@@ -3375,6 +3376,7 @@
     {
       "page_name": "Hybrid Classes",
       "pinned": true,
+      "show_index": true,
       "content": "Most heroes progress along a single path, choosing to become a fearsome fighter, pious cleric or mighty wizard, but some are drawn to many roads. Hybrid classes solve this dilemma by blending features from two classes, adding rules to make them work seamlessly together.\n\nWhile a character can multiclass with these parent classes, this usually results in redundant abilities. Such abilities don't stack unless specified. If a class feature allows the character to make a one-time choice (such as a bloodline), that choice must match similar choices made by the parent classes and vice-versa (such as the same bloodline).\n\nThe hybrid classes are generally stronger than many base classes and you should consult your GM to see if they are allowed in your campaign.",
       "sections": [],
       "sub_pages": [

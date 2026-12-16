@@ -14,8 +14,11 @@
     if (!rule || typeof rule !== 'object') return '';
 
     const headingLevel = Math.min(depth + 2, 6);
+    // Third-party entries ("third_party": true) get a note after their name;
+    // data-name keeps the plain name for section links (content-shell.js).
+    const thirdParty = rule.third_party === true;
     const heading = typeof rule.name === 'string' && rule.name.trim()
-      ? `<h${headingLevel} class="content-page-rule-title"${anchorPrefix && depth === 0 ? ` id="${anchorId(anchorPrefix, rule.name)}"` : ''}>${escapeHtml(rule.name)}</h${headingLevel}>`
+      ? `<h${headingLevel} class="content-page-rule-title"${anchorPrefix && depth === 0 ? ` id="${anchorId(anchorPrefix, rule.name)}"` : ''}${thirdParty ? ` data-name="${escapeHtml(rule.name)}" data-third-party="true"` : ''}>${escapeHtml(rule.name)}${thirdParty ? '<span class="game-master-3pp-note">— Third Party Publisher</span>' : ''}</h${headingLevel}>`
       : '';
     const description = typeof rule.content === 'string' && rule.content.trim()
       ? `<div class="content-page-rule-description">${htmlFormatDescription(rule.content)}</div>`
@@ -99,6 +102,99 @@
       </article>`;
   }
 
+  // Pages whose runs of "- item" lines are shown as bulleted lists.
+  const BULLET_PAGES = new Set(['Creature Types', 'Creature Subtypes',
+    'Adept', 'Aristocrat', 'Commoner', 'Expert', 'Warrior']);   // NPC classes (Creating a NPC sub-pages)
+
+  // Runs of "- item" lines in a text block become a bulleted list.
+  function bulletRuns(text){
+    const out = [];
+    let items = null;
+    for (const line of text.innerHTML.split(/<br\s*\/?>/i)) {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('- ')) {
+        if (!items) { items = []; out.push(items); }
+        items.push(trimmed.slice(2).trim());
+      } else {
+        items = null;
+        out.push(line);
+      }
+    }
+    if (!out.some(Array.isArray)) return;
+    text.innerHTML = out.map(part => Array.isArray(part)
+      ? `<ul class="game-master-bullets">${part.map(item => `<li>${item}</li>`).join('')}</ul>`
+      : part)
+      .join('<br>')
+      .replace(/(?:<br>)+(<ul class="game-master-bullets">)/g, '$1')
+      .replace(/(<\/ul>)(?:<br>)+/g, '$1');
+  }
+
+  // Table links (e.g. Creature Subtypes List) to a third-party section on the
+  // page get a small "3pp" tag after the link, outside it.
+  function tagThirdPartyLinks(mount){
+    const slugOf = text => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const thirdParty = new Set(Array.from(mount.querySelectorAll('.content-page-rule-title[data-third-party]'))
+      .map(heading => slugOf(heading.dataset.name)));
+    if (!thirdParty.size) return;
+    mount.querySelectorAll('.desc-table a.content-link').forEach(link => {
+      const step = (link.getAttribute('href') || '').split('/').pop();
+      if (!thirdParty.has(step) || link.nextElementSibling?.classList.contains('game-master-3pp-tag')) return;
+      link.insertAdjacentHTML('afterend', '<span class="game-master-3pp-tag">3pp</span>');
+    });
+  }
+
+  // Tables whose column headings are split over two lines at their last space
+  // ("Melee Basic" -> "Melee" / "Basic"), keeping many narrow columns readable.
+  const TWO_LINE_HEADER_TABLES = new Set(['NPC Ability Scores', 'Adept Spell Slots Progression']);
+  function twoLineHeaders(mount){
+    mount.querySelectorAll('.desc-table-wrap').forEach(wrap => {
+      const title = wrap.previousElementSibling;
+      if (!title || !title.matches('.entry-section-title') || !TWO_LINE_HEADER_TABLES.has(title.textContent.trim())) return;
+      wrap.querySelectorAll('thead th').forEach(th => {
+        const text = th.textContent.trim();
+        const at = text.lastIndexOf(' ');
+        if (at > 0) th.innerHTML = `${escapeHtml(text.slice(0, at))}<br>${escapeHtml(text.slice(at + 1))}`;
+      });
+    });
+  }
+
+  // Tables whose columns after the first are a little narrower than usual.
+  const NARROW_COLUMN_TABLES = new Set(['NPC Ability Scores', 'Racial Ability Adjustments']);
+  function narrowColumns(mount){
+    mount.querySelectorAll('.desc-table-wrap').forEach(wrap => {
+      const title = wrap.previousElementSibling;
+      if (title && title.matches('.entry-section-title') && NARROW_COLUMN_TABLES.has(title.textContent.trim())) {
+        wrap.classList.add('game-master-narrow-columns');
+      }
+    });
+  }
+
+  // NPC class "<Class> Level Progression" (BAB and saves) and "<Class> Spell
+  // Slots Progression" tables: laid out like the Classes page tables, with
+  // each changed value theme-coloured.
+  function levelProgressionTables(mount){
+    mount.querySelectorAll('.desc-table-wrap').forEach(wrap => {
+      const title = wrap.previousElementSibling;
+      if (!title || !title.matches('.entry-section-title')) return;
+      const text = title.textContent.trim();
+      const lastColumn = /Level Progression$/i.test(text) ? 4
+        : /Spell Slots Progression$/i.test(text) ? undefined : null;
+      if (lastColumn === null) return;
+      wrap.classList.add('game-master-level-table');
+      window.ContentShell.highlightValueChanges(wrap, 1, lastColumn, { numericOnly: true });
+    });
+  }
+
+  function decorate(mount){
+    twoLineHeaders(mount);
+    levelProgressionTables(mount);
+    narrowColumns(mount);
+    const pageTitle = mount.querySelector('.content-page-title');
+    if (!pageTitle || !BULLET_PAGES.has(pageTitle.textContent.trim())) return;
+    mount.querySelectorAll('.content-page-description, .content-page-rule-description').forEach(bulletRuns);
+    tagThirdPartyLinks(mount);
+  }
+
   window.CONTENT_PAGE_HANDLERS = window.CONTENT_PAGE_HANDLERS || {};
-  window.CONTENT_PAGE_HANDLERS[PAGE_ID] = { getEntries, render };
+  window.CONTENT_PAGE_HANDLERS[PAGE_ID] = { getEntries, render, decorate };
 })();

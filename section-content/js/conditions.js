@@ -101,8 +101,30 @@
   }
 
   window.CONTENT_PAGE_HANDLERS = window.CONTENT_PAGE_HANDLERS || {};
+  // Group entries (Negative, Positive, Death): the Contents index of their
+  // conditions is laid out like the Classes lists (name, then a short
+  // description). The description is the condition's Overview section, as a
+  // bulleted list without its heading.
+  function overviewIndex(mount, entries){
+    const index = mount.querySelector('.content-page-subpages');
+    if (!index) return;
+    index.classList.add('content-index-grid');
+    index.querySelectorAll('a[data-content-entry]').forEach(link => {
+      const entry = entries[Number(link.dataset.contentEntry)];
+      const sections = entry && entry.data && Array.isArray(entry.data.sections) ? entry.data.sections : [];
+      const overview = sections.find(section => section && section.name === 'Overview');
+      if (!overview || typeof overview.content !== 'string') return;
+      const items = overview.content.split('\n').map(line => line.trim())
+        .filter(line => line.startsWith('- ')).map(line => line.slice(2).trim());
+      if (!items.length) return;
+      link.insertAdjacentHTML('afterend', `<ul class="condition-overview-list condition-index-overview">${
+        items.map(item => `<li>${htmlFormatInline(item)}</li>`).join('')}</ul>`);
+    });
+  }
+
   // "- item" lines of an Overview section become a bulleted list.
-  function decorate(mount){
+  function decorate(mount, { entries } = {}){
+    overviewIndex(mount, entries || []);
     mount.querySelectorAll('.content-page-rule').forEach(section => {
       const title = section.querySelector(':scope > .content-page-rule-title');
       const text = section.querySelector(':scope > .content-page-rule-description');

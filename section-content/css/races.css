@@ -1,0 +1,195 @@
+/* Races page (js/races.js). The page uses the shared content-page-* styles
+   from css/base.css; race-only styles go here. */
+
+/* Ability score modifier tags ("ability_modifiers" in data/races.json):
+   large tags above Racial Traits, bonuses in the theme colour, maluses dimmed. */
+.race-ability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 12px;
+}
+
+.race-ability-tag {
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .04em;
+}
+
+.race-ability-tag--bonus {
+  color: var(--gold);
+}
+
+.race-ability-tag--malus {
+  color: var(--parchment-dim);
+  border-style: dashed;
+}
+
+/* Races Ability Scores table (js/races.js abilityScoreTable()): even
+   ability columns, values centred. */
+.race-ability-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.race-ability-table th:not(:first-child),
+.race-ability-table td:not(:first-child) {
+  text-align: center;
+}
+
+.race-ability-table td.race-ability-bonus {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.race-ability-table th.race-ability-column--sorted {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Races Ability Scores: one button per ability beside the title; the
+   selected one sorts every table by that ability. */
+.race-ability-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  /* Room for the buttons, which hang below the title line. */
+  margin-bottom: 26px;
+}
+
+/* "Sort ability scores by" heading centred above the buttons. The block is
+   moved down so the heading sits level with the middle of the title and the
+   buttons hang below it. */
+.race-ability-sort-block {
+  position: relative;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.race-ability-sort-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .94rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--parchment-dim);
+}
+
+.race-ability-sort {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.race-ability-sort-button {
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--parchment-dim) 60%, var(--ink-3));
+  border-radius: 7px;
+  background: var(--ink-3);
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+
+/* Clear: a bin icon centred in a button as tall as the others. */
+.race-ability-sort-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+}
+
+/* Hover and selected states match the top menu (.top-menu-link). */
+.race-ability-sort-button:hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, var(--ink-3));
+  color: var(--parchment);
+}
+
+.race-ability-sort-button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 85%, var(--ink-2));
+  color: #ffffff;
+  text-shadow: 3px 3px 2px #000;
+}
+
+/* Complete Races List: each category's races in four columns (three, two,
+   then one on narrower screens), read top to bottom then left to right, each
+   with its RP on the right. */
+.race-list {
+  columns: 4;
+  column-gap: 28px;
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.race-list li {
+  break-inside: avoid;
+  margin-bottom: 4px;
+}
+
+.race-list-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
+  color: var(--parchment);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.race-list-link:hover {
+  color: var(--gold);
+}
+
+.race-list-range {
+  margin-left: 10px;
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-variant: normal;
+  letter-spacing: .04em;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+.race-list-rp {
+  flex: none;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1300px) {
+  .race-list {
+    columns: 3;
+  }
+}
+
+@media (max-width: 1000px) {
+  .race-list {
+    columns: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .race-list {
+    columns: 1;
+  }
+}

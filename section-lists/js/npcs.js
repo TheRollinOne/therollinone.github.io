@@ -354,6 +354,7 @@
       if(p.b !== undefined) return `<b>${escapeHtml(p.b)}</b>`;
       if(p.i !== undefined) return `<i>${escapeHtml(p.i)}</i>`;
       if(p.sup !== undefined) return `<sup>${escapeHtml(p.sup)}</sup>`;
+      if(p.raw !== undefined) return p.raw;   // pre-built, already-escaped HTML (e.g. the creature bubbles)
       return '';
     }).join('');
   }
@@ -363,6 +364,7 @@
       if(p.b !== undefined) return `**${p.b}**`;
       if(p.i !== undefined) return `*${p.i}*`;
       if(p.sup !== undefined) return p.sup;
+      if(p.raw !== undefined) return p.text ?? '';   // raw HTML part: plain text for the clipboard
       return '';
     }).join('');
   }
@@ -417,17 +419,61 @@
     return gap([{b: `${lead} (${inner.join('; ')})`}]);
   }
 
+  // ---- Class links ----
+  // A class named in the race/class line ("fighter", "cleric of Orcus",
+  // "ex-paladin", "unchained summoner") links to that class on the Content
+  // Classes page; wizard specialists link to Wizard. NPC classes (adept,
+  // aristocrat, commoner, expert, warrior) link to their Game Master page
+  // under "Creating a NPC". Prestige classes whose name contains a class name
+  // are left alone, as are classes Content lacks (eldritch knight, ...).
+  const CLASS_NAMES = (META && META.classNames) || [];
+  const NPC_CLASS_NAMES = (META && META.npcClassNames) || [];
+  const CLASS_ALIASES = { necromancer: 'Wizard', evoker: 'Wizard', conjurer: 'Wizard', transmuter: 'Wizard',
+    illusionist: 'Wizard', diviner: 'Wizard', enchanter: 'Wizard', abjurer: 'Wizard', universalist: 'Wizard' };
+  const NOT_CLASS_LINKS = new Set(['winter witch', 'magaambyan arcanist', 'blackfire adept']);
+  const classSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // lower-case name -> Content route ("classes/fighter", "game_master/adept")
+  const classRoutes = new Map(CLASS_NAMES.map(n => [n.toLowerCase(), `classes/${classSlug(n)}`]));
+  Object.entries(CLASS_ALIASES).forEach(([alias, name]) => {
+    const route = classRoutes.get(name.toLowerCase());
+    if(route) classRoutes.set(alias, route);
+  });
+  NPC_CLASS_NAMES.forEach(n => { if(!classRoutes.has(n.toLowerCase())) classRoutes.set(n.toLowerCase(), `game_master/${classSlug(n)}`); });
+  const classWordRe = classRoutes.size ? new RegExp(`(^|[^a-z])(${Array.from(classRoutes.keys())
+    .sort((a, b) => b.length - a.length).join('|')})(?![a-z])`, 'i') : null;
+  const classHref = word => `../../section-content/includes/content.html#${classRoutes.get(word.toLowerCase())}`;
+
+  // Parts for one class name: the matched class word becomes a link.
+  function classNameParts(text){
+    const m = classWordRe && !NOT_CLASS_LINKS.has(text.trim().toLowerCase()) ? text.match(classWordRe) : null;
+    if(!m) return [text];
+    const start = m.index + m[1].length, word = m[2];
+    return [text.slice(0, start),
+      {raw: `<a class="content-link npc-class-link" href="${escapeHtml(classHref(word))}">${escapeHtml(word)}</a>`, text: word},
+      text.slice(start + word.length)].filter(p => p !== '');
+  }
+
   function raceClassLine(m){
     if(!has(m.classes)) return null;
-    const cls = m.classes.map(c => typeof c === 'string' ? c
-      : [c.class ?? c.name ?? '',
-         has(c.archetype) ? `(${Array.isArray(c.archetype) ? c.archetype.join(', ') : c.archetype})` : '',
-         c.level ?? ''].filter(x => x !== '').join(' ')).join('/');
-    return [[m.gender ? formatCapitalize(m.gender) + ' ' : '', m.race ? formatCapitalize(m.race) + ' ' : '', cls].join('')];
+    const parts = [[m.gender ? formatCapitalize(m.gender) + ' ' : '', m.race ? formatCapitalize(m.race) + ' ' : ''].join('')];
+    m.classes.forEach((c, i) => {
+      if(i) parts.push('/');
+      if(typeof c === 'string'){ parts.push(...classNameParts(c)); return; }
+      const rest = [has(c.archetype) ? `(${Array.isArray(c.archetype) ? c.archetype.join(', ') : c.archetype})` : '',
+        c.level ?? ''].filter(x => x !== '').join(' ');
+      parts.push(...classNameParts(String(c.class ?? c.name ?? '')));
+      if(rest) parts.push(' ' + rest);
+    });
+    return parts.filter(p => p !== '');
   }
+
+  // ---- Creature type and subtype bubbles (createCreatureBubbles in base.js) ----
+  const { bubbleLine } = createCreatureBubbles({ meta: META, listId: "npcList" });
 
   function headerLines(m){
     const lines = [];
+    // Creature type and subtype bubbles: first, right under the name, above XP.
+    const bubbles = bubbleLine(m._type, m.sub_types); if(bubbles) lines.push(bubbles);
     lines.push(labeled('XP', (m.xp !== null && m.xp !== undefined) ? Number(m.xp).toLocaleString('en-US') : '-'));
     const rc = raceClassLine(m); if(rc) lines.push(rc);
     const subs = (m.sub_types || []).length ? ` (${m.sub_types.join(', ')})` : '';
@@ -679,7 +725,7 @@
     const crText = formatChallengeRatingLabel(m.cr, '-');
     const hLines = headerLines(m);
     parts.push({
-      text: [`**${m.name}${crText ? ' ' + crText : ''}**`, ...hLines.map(partsText)].join('\n'),
+      text: [`**${m.name}${crText ? ' ' + crText : ''}**`, ...hLines.filter(l => !l.noCopy).map(partsText)].join('\n'),
       html: `
       <div class="statblock-head">
         <div class="statblock-titlerow">
@@ -728,6 +774,7 @@
           ${subtypeTagHtml}
         </div>
         <div class="entry-right">
+          ${thirdPartyTagHTML(m.tp === true)}
           ${npcQuickStats(m)}
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>

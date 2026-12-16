@@ -2924,7 +2924,7 @@
           "sections": []
         },
         {
-          "name": "Masterpiece descriptions",
+          "name": "Masterpiece Descriptions",
           "content": "Masterpiece descriptions follow these guidelines:\n\nMasterpiece Name: The name of the masterpiece and which Perform skill or skills the masterpiece relies upon.\n\nPrerequisites: The prerequisites required in order to learn them. Only bards may learn masterpieces.\n\nCost: The associated cost to learn it. Typically, a bard must spend one of his bard spells known of a specific spell level or select it in place of a feat. The bard can spend a bard spell known of a level higher than the listed level to learn a masterpiece.\n\nEffect: A brief description of what occurs when a bard performs the masterpiece. Unless otherwise stated, a masterpiece's effects are supernatural. Unwilling creatures may attempt a Will save against the effect of a masterpiece; the save DC for masterpieces is equal to 10 + 1/2 the bard's level + the bard's Charisma modifier. Masterpieces that duplicate spells use the bard's caster level for the spell's caster level.\n\nUse: How many bardic performance rounds the bard must use to activate the masterpiece. The bard expends them when he starts performing the masterpiece; if he is interrupted, the attempt fails and the spent performance rounds are lost.\n\nAction: This line indicates the type of action required to initiate the masterpiece. If it only requires 2 actions to activate, being able to activate a bardic performance more quickly (at 9th level, activation is 1 action) applies to the masterpiece as well. Unless otherwise stated, effects or feats that extend the duration of bardic performance (such as the Lingering Performance feat) don't apply to masterpieces.",
           "sections": [
             {
@@ -3217,7 +3217,7 @@
       "content": "A warpriest chooses blessings from among those tied to his deity's domains. A warpriest can also select an alignment blessing (Chaos, Evil, Good or Law) only if his alignment matches that domain. If a warpriest is not devoted to a particular deity, he still selects two blessings to represent his spiritual inclinations and abilities, subject to GM approval. The restriction on alignment domains still applies.\n\nUsing a blessing requires 2 actions unless specified otherwise. The save DC for these blessings is equal to 10 + 1/2 the warpriest's level + the warpriest's Wisdom modifier.\n\nIf a warpriest also has levels in a class that grants cleric domains, the blessings chosen must match the domains selected by that class. Subject to GM discretion, the warpriest can change his former blessings or domains to make them conform.\n\n>>Blessings List\nAir | Destruction | Liberation | Scalykind\nAnimal | Earth | Luck | Strength\nArtifice | Evil | Madness | Sun\nBlood | Fire | Magic | Travel\nChaos | Glory | Nobility | Trickery\nCharm | Good | Plant | Void\nCommunity | Healing | Protection | War\nDarkness | Knowledge | Repose | Water\nDeath | Law | Rune | Weather",
       "sections": [
         {
-          "name": "Blessings descriptions",
+          "name": "Blessings Descriptions",
           "content": "",
           "sections": [
             {
@@ -3801,7 +3801,7 @@
       "content": "When a bloodrager enters a bloodrage, he often takes on a physical transformation influenced by his bloodline and powered by the magic that roils within him. Unless otherwise specified, he gains the effects of his bloodline powers only while in a bloodrage; once the bloodrage ends, all powers from his bloodline immediately cease and any physical changes the bloodrager underwent revert, restoring him to normal.\n\n>>Bloodrager Bloodlines List\nAberrant | Destined | Kyton | Shapechanger\nAbyssal | Draconic | Martyred | Sphinx\nAquatic | Elemental | Medusa | Undead\nArcane | Fey | Phoenix | Verdant\nBlack Blood | Hag | Salamander\nCelestial | Infernal | Shadow",
       "sections": [
         {
-          "name": "Bloodrager Bloodlines descriptions",
+          "name": "Bloodrager Bloodlines Descriptions",
           "content": "",
           "sections": [
             {

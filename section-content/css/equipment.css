@@ -1,0 +1,33 @@
+/* Equipment page: an item's stats (price, weight, craft DC, ...) or its
+   variants table, shown above the item's text (js/equipment.js itemStatsHtml()). */
+.equipment-item-stats {
+  margin: 6px 0 10px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  line-height: 1.5;
+}
+
+.equipment-item-stats .desc-table-wrap {
+  margin: 4px 0;
+}
+
+/* A variants table (Pellet Grenade, Horse, ...) gets no gold line beside it. */
+.equipment-item-stats:has(.desc-table-wrap) {
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Table group rows ("Ranged Weapons", "Land Transport"): one merged cell
+   (js/equipment.js decorate()). */
+.desc-table td.equipment-table-group {
+  text-align: left;
+  font-variant: small-caps;
+  letter-spacing: .03em;
+}
+
+/* Narrower columns in weapon variant tables (js/equipment.js decorate()):
+   about 70% of the shared 150px minimum. */
+.desc-table th.equipment-narrow-column,
+.desc-table td.equipment-narrow-column {
+  min-width: 105px;
+}

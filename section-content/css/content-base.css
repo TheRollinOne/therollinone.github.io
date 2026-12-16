@@ -362,11 +362,11 @@ html[data-theme="red"] .content-page-content::before {
 }
 /* TITLE: 3rd Level Sub-Section (NESTED) */
 .content-page-rule--nested .content-page-rule--nested > .content-page-rule-title {
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 /* TITLE: 4th Level Sub-Section (NESTED) */
 .content-page-rule--nested .content-page-rule--nested .content-page-rule--nested > .content-page-rule-title {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
 }
 
 .content-page-status,
@@ -527,6 +527,21 @@ html[data-theme="red"] .content-page-content::before {
 }
 
 /* Sub-page "summary" text under its link in a Contents index. */
+/* An entry with a note (e.g. a race's RP) shows it right-aligned on its line. */
+.rules-sidebar-toc a.content-entry-link--noted,
+.navigation-page-links a.content-entry-link--noted {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.content-entry-note {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
 .content-entry-summary {
   display: block;
   margin: 0 0 8px;
@@ -699,6 +714,28 @@ html[data-theme="red"] #contentSidebarNav .pageheading::after {
   text-underline-offset: 3px;
 }
 
+/* Class Skills (js/content-shell.js formatClassSkillBlocks(), Classes and NPC classes): skill ranks on the heading line,
+   skills sorted alphabetically in 2–4 equal columns, read top to bottom. */
+.class-skill-ranks {
+  margin-left: 10px;
+}
+
+.class-skill-list {
+  columns: 4 170px; /* up to 4 equal columns, at least 170px wide; filled top to bottom */
+  column-gap: 26px;
+  margin: 4px 0 0;
+  padding: 0 0 0 18px;
+}
+
+.class-skill-list li {
+  break-inside: avoid;
+  padding: 1px 0;
+}
+
+.class-skill-list li::marker {
+  color: var(--gold);
+}
+
 /* Tables with a single header title (content-shell.js mergeSingleHeadings):
    one merged, centred title cell over equal-width columns. */
 .desc-table-wrap--single-heading .desc-table {
@@ -708,4 +745,39 @@ html[data-theme="red"] #contentSidebarNav .pageheading::after {
 
 .desc-table-wrap--single-heading .desc-table thead th {
   text-align: center;
+}
+
+/* Table value that changed from the row above (ContentShell.highlightValueChanges). */
+.desc-table td.class-table-value-change {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* "Contents" index as a grid of names (+ summaries): Classes > Base Classes /
+   Hybrid Classes and Conditions > Negative / Positive / Death (tagged by
+   each page's decorate()). */
+.content-index-grid .navigation-page-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-rows: none;
+  grid-auto-flow: row;
+  gap: 8px 18px;
+}
+
+.content-index-grid .navigation-page-link {
+  display: block;
+  color: var(--gold);
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.content-index-grid .navigation-page-link:hover {
+  text-decoration: underline;
+}
+
+.content-index-grid .content-entry-summary {
+  margin: 2px 0 0;
+  color: var(--parchment-dim);
+  line-height: 1.4;
 }

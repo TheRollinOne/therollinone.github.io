@@ -303,14 +303,14 @@ body {
 .nav-btn .btn-main {
   font-family: 'Cinzel', serif;
   font-weight: 800;
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   letter-spacing: .1em;
   color: var(--gold);
 }
 
 .nav-btn .btn-sub {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1rem;
+  font-size: 0.9rem;
   letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--parchment-dim);

@@ -1,0 +1,61 @@
+/* "- item" runs turned into bullets by js/game_master.js decorate(). */
+.game-master-bullets {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+  line-height: 1.55;
+}
+
+.game-master-bullets li + li {
+  margin-top: 4px;
+}
+
+.game-master-bullets li::marker {
+  color: var(--gold);
+}
+
+/* Third-party entries ("third_party": true), see js/game_master.js. */
+.game-master-3pp-note {
+  margin-left: .5em;
+  color: var(--parchment-dim);
+  font-size: .7em;
+  font-style: italic;
+  font-weight: normal;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.game-master-3pp-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--parchment-dim);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+
+/* Columns after the first, narrower than the usual 150px (js/game_master.js
+   narrowColumns: NPC Ability Scores, Racial Ability Adjustments). */
+.game-master-narrow-columns .desc-table th:not(:first-child),
+.game-master-narrow-columns .desc-table td:not(:first-child) {
+  min-width: 110px;
+}
+
+/* NPC class level progression tables (js/game_master.js levelProgressionTables),
+   laid out like the Classes page tables. */
+.game-master-level-table .desc-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.game-master-level-table .desc-table th,
+.game-master-level-table .desc-table td {
+  text-align: center;
+  vertical-align: middle;
+  padding-right: 6px;
+  padding-left: 6px;
+}

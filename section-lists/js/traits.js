@@ -93,14 +93,12 @@
     const cardStyle = t._cardColor ? ` style="--cardc:${t._cardColor}"` : '';
 
     const reqHtml = t.requirements ? `
-      <div class="entry-section copyable" data-copy="${escapeHtml(t.requirements)}">
-        <div class="entry-section-title">Requirements</div>
-        <div class="entry-desc"><div>${htmlFormatText(t.requirements)}</div></div>
+      <div class="entry-section copyable" data-copy="${escapeHtml('Requirements: ' + t.requirements)}">
+        <div class="entry-desc"><div><b class="format-label">Requirements:</b> ${htmlFormatText(t.requirements)}</div></div>
       </div>` : '';
 
     const descHtml = t.description ? `
       <div class="entry-section copyable" data-copy="${escapeHtml(clipboardFormatText(t.description))}">
-        <div class="entry-section-title">Description</div>
         <div class="entry-desc"><div>${htmlFormatDescription(t.description)}</div></div>
       </div>` : '';
 

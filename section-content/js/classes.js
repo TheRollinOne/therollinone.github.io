@@ -119,26 +119,7 @@
     });
   }
 
-  // Gold-highlight a cell when its value differs from the row above, per column.
-  function highlightValueChanges(wrap, firstColumn, lastColumn, { numericOnly = false } = {}){
-    const table = wrap.querySelector('.desc-table');
-    if (!table) return;
-    const rows = Array.from(table.tBodies).flatMap(tbody => Array.from(tbody.rows));
-    if (!rows.length) return;
-    const columnCount = Math.max(...rows.map(row => row.cells.length));
-    const last = Math.min(lastColumn === undefined ? columnCount - 1 : lastColumn, columnCount - 1);
-    for (let column = firstColumn; column <= last; column++) {
-      let previous = null;
-      for (const row of rows) {
-        const cell = row.cells[column];
-        if (!cell) continue;
-        const value = cell.textContent.trim();
-        if (!value || (numericOnly && !/\d/.test(value))) continue;
-        if (value !== previous) cell.classList.add('class-table-value-change');
-        previous = value;
-      }
-    }
-  }
+  const highlightValueChanges = (...args) => window.ContentShell.highlightValueChanges(...args);
 
   // Hit Dice / Alignment / Starting Gold lines -> one line of facts with "·"
   // separators (like the Rules class facts).
@@ -162,51 +143,6 @@
       facts.appendChild(fact);
       if (node) { const next = node.nextSibling; node.remove(); node = next; } // the line's <br>
     }
-  }
-
-  // Nodes of the line that starts at `node` (up to, not including, its <br>).
-  function lineNodes(node){
-    const nodes = [];
-    while (node && node.nodeName !== 'BR') { nodes.push(node); node = node.nextSibling; }
-    return { nodes, br: node };
-  }
-
-  // "Class Skills" block: "Skill Ranks per Level: ..." moves onto the heading
-  // line, and the "- Skill (Abl)" lines become an even-column list.
-  function formatClassSkills(heading){
-    let br = heading.nextSibling;
-    if (!br || br.nodeName !== 'BR') return;
-    const ranks = lineNodes(br.nextSibling);
-    if (!ranks.nodes.length || !/^Skill Ranks per Level:/.test(ranks.nodes[0].textContent.trim())) return;
-    br.replaceWith(document.createTextNode(' '));
-    const line = document.createElement('span');
-    line.className = 'class-skill-ranks';
-    ranks.nodes[0].before(line);
-    ranks.nodes.forEach(node => line.appendChild(node));
-
-    const list = document.createElement('ul');
-    list.className = 'class-skill-list';
-    let cursor = ranks.br;
-    while (cursor && cursor.nodeName === 'BR') {
-      const item = lineNodes(cursor.nextSibling);
-      const first = item.nodes[0];
-      if (!first || first.nodeType !== Node.TEXT_NODE || !/^\s*-\s/.test(first.textContent)) break;
-      first.textContent = first.textContent.replace(/^\s*-\s+/, '');
-      const li = document.createElement('li');
-      item.nodes.forEach(node => li.appendChild(node));
-      list.appendChild(li);
-      const next = item.br;
-      cursor.remove();
-      cursor = next;
-    }
-    if (!list.children.length) return;
-    // Alphabetical; the CSS columns then read top to bottom, left to right.
-    Array.from(list.children)
-      .sort((left, right) => left.textContent.trim().localeCompare(right.textContent.trim()))
-      .forEach(li => list.appendChild(li));
-    line.parentNode.insertBefore(list, cursor);
-    // The list is a block, so the <br> that ended the last skill line goes.
-    if (cursor && cursor.nodeName === 'BR') cursor.remove();
   }
 
   // ---- Level progression "Special" links ----
@@ -318,17 +254,12 @@
 
   function decorate(mount){
     joinClassFacts(mount);
-    mount.querySelectorAll('.content-page-content b:not(.format-label)').forEach(bold => {
-      if (bold.textContent.trim() !== 'Class Skills') return;
-      bold.classList.add('content-list-heading');
-      formatClassSkills(bold);
-    });
     // Class lists (Base Classes, Hybrid Classes): the Contents index
     // shows each class name with its summary, like the Rules class lists.
     const title = mount.querySelector('.content-page-title');
     const index = mount.querySelector('.content-page-subpages');
     if (title && index && /^(Base Classes|Hybrid Classes)$/.test(title.textContent.trim())) {
-      index.classList.add('class-list-index');
+      index.classList.add('content-index-grid');
     }
     tablesTitled(mount, /Level Progression$/i).forEach(wrap => {
       wrap.classList.add('class-table--level');
