@@ -1,0 +1,113 @@
+/* ==========================================================================
+   monster_templates.css: Monster Templates page
+   --------------------------------------------------------------------------
+   Only what differs from the shared .entry-card family in base.css.
+
+   Contents
+     1. Card header
+     2. Card body
+     3. Filter chip with a long label
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Card header
+   --------------------------------------------------------------------------
+   Wider quick-stat boxes: "+1/+2/+3", "Not Construct or Ooze", "Magical Beast".
+   ========================================================================== */
+.template-cr {
+  --qs-w: 80px;
+}
+
+.template-applies {
+  --qs-w: 200px;
+}
+
+.template-becomes {
+  --qs-w: 120px;
+}
+
+@media (max-width: 900px) {
+  .template-applies,
+  .template-becomes {
+    display: none;
+  }
+}
+
+/* Long names and tags ("Standard · Acquired · Inherited") wrap instead of
+   widening the page. */
+@media (max-width: 1250px) {
+  .template-name,
+  .template-card .entry-tag {
+    white-space: normal;
+  }
+}
+
+
+/* ==========================================================================
+   2. Card body
+   ========================================================================== */
+.template-card {
+  --entry-body-pt: 8px;
+}
+
+.template-card .entry-body > .entry-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.template-text {
+  margin-bottom: 10px;
+}
+
+.template-fact {
+  margin-bottom: 2px;
+}
+
+/* An ability granted by the change above it */
+.template-ability {
+  margin-left: 4px;
+  padding-left: 16px;
+  border-left: 2px solid color-mix(in srgb, var(--cardc, var(--gold)) 45%, var(--ink-2));
+}
+
+/* Spells, one line per number of uses, spell level or Hit Dice */
+.template-spells {
+  margin: 4px 0 10px 4px;
+  padding-left: 16px;
+  border-left: 2px solid color-mix(in srgb, var(--cardc, var(--gold)) 45%, var(--ink-2));
+}
+
+.template-spells:last-child {
+  margin-bottom: 0;
+}
+
+.template-spells > div {
+  padding-left: 1.2em;
+  text-indent: -1.2em;   /* a wrapped list stays under its own text */
+}
+
+.template-subsection {
+  margin-top: 14px;
+}
+
+.template-subtitle {
+  margin-bottom: 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--parchment);
+}
+
+
+/* ==========================================================================
+   3. Filter chip with a long label
+   --------------------------------------------------------------------------
+   "Monstrous Humanoid" is slightly too wide for half the sidebar.
+   ========================================================================== */
+#baseTypeChips .chip[data-base-type="Monstrous Humanoid"] {
+  gap: 5px;
+  padding-right: 3px;
+  font-size: .66rem;
+  letter-spacing: -.04em;
+}

@@ -421,8 +421,8 @@
 
   // ---- Class links ----
   // A class named in the race/class line ("fighter", "cleric of Orcus",
-  // "ex-paladin", "unchained summoner") links to that class on the Content
-  // Classes page; wizard specialists link to Wizard. NPC classes (adept,
+  // "ex-paladin", "unchained summoner") links to that class on the Classes
+  // page; wizard specialists link to Wizard. NPC classes (adept,
   // aristocrat, commoner, expert, warrior) link to their Game Master page
   // under "Creating a NPC". Prestige classes whose name contains a class name
   // are left alone, as are classes Content lacks (eldritch knight, ...).
@@ -432,7 +432,7 @@
     illusionist: 'Wizard', diviner: 'Wizard', enchanter: 'Wizard', abjurer: 'Wizard', universalist: 'Wizard' };
   const NOT_CLASS_LINKS = new Set(['winter witch', 'magaambyan arcanist', 'blackfire adept']);
   const classSlug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  // lower-case name -> Content route ("classes/fighter", "game_master/adept")
+  // lower-case name -> route: "classes/fighter" (Classes), "game_master/adept" (Content)
   const classRoutes = new Map(CLASS_NAMES.map(n => [n.toLowerCase(), `classes/${classSlug(n)}`]));
   Object.entries(CLASS_ALIASES).forEach(([alias, name]) => {
     const route = classRoutes.get(name.toLowerCase());
@@ -441,7 +441,11 @@
   NPC_CLASS_NAMES.forEach(n => { if(!classRoutes.has(n.toLowerCase())) classRoutes.set(n.toLowerCase(), `game_master/${classSlug(n)}`); });
   const classWordRe = classRoutes.size ? new RegExp(`(^|[^a-z])(${Array.from(classRoutes.keys())
     .sort((a, b) => b.length - a.length).join('|')})(?![a-z])`, 'i') : null;
-  const classHref = word => `../../section-content/includes/content.html#${classRoutes.get(word.toLowerCase())}`;
+  const classHref = word => {
+    const route = classRoutes.get(word.toLowerCase());
+    const file = route.startsWith('classes/') ? 'section-classes/includes/classes.html' : 'section-content/includes/content.html';
+    return `../../${file}#${route}`;
+  };
 
   // Parts for one class name: the matched class word becomes a link.
   function classNameParts(text){

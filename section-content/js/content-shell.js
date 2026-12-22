@@ -22,9 +22,18 @@
   const NAVIGATION_ROUTE = 'navigation';
   // Pages show in data/pages.json order in the sidebar and on the navigation page.
   const pageList = Array.isArray(window.CONTENT_PAGE_LIST) ? window.CONTENT_PAGE_LIST : [];
+  // Landing page: the navigation page, unless a page has "landing": true in
+  // pages.json; #navigation addresses and links then open that page.
+  const LANDING_ROUTE = (pageList.find(page => page.landing) || {}).id || NAVIGATION_ROUTE;
+  const resolveRoute = route => (route === NAVIGATION_ROUTE ? LANDING_ROUTE : route);
   const templates = window.CONTENT_PAGE_TEMPLATES || {};
   const pageData = window.CONTENT_PAGE_DATA || {};
   const handlers = window.CONTENT_PAGE_HANDLERS || {};
+
+  // The pages of every section, for the sidebar: [{ id, title, url? }]. url is
+  // set for a page that only another section has: the address of that section.
+  const allPages = Array.isArray(window.CONTENT_ALL_PAGES) ? window.CONTENT_ALL_PAGES : pageList;
+  const pagesElsewhere = Object.fromEntries(allPages.filter(page => page.url).map(page => [page.id, page.url]));
 
   const pagesById = new Map(pageList.map(page => [page.id, page]));
   const entryCache = new Map();
@@ -209,7 +218,25 @@
     });
   }
 
-  function entryIndexHtml(id, entries, selectedIndex, linkClass, listClass = '', { columns = 1, pinnedColumns = columns, linkEmptyHeadings = true } = {}){
+  // An entry kept out of the sidebar and navigation lists, with its sub-pages:
+  // "hide_in_menu": true in its data (e.g. the race categories, listed on
+  // Races > Complete Races List), or hideInMenu: true set by the page's
+  // getEntries (e.g. Class Archetypes hides each class's archetypes). Hidden
+  // entries stay reachable through links.
+  function isHiddenInMenu(entry){
+    return Boolean(entry && (entry.hideInMenu === true || (entry.data && entry.data.hide_in_menu === true)));
+  }
+
+  // The navigation page shows an entry's shorter "nav_label" when its data has
+  // one; the sidebar and the entry's page title keep the full name.
+  function menuEntries(entries){
+    return entries.map(entry => {
+      const navLabel = entry.data && typeof entry.data.nav_label === 'string' ? entry.data.nav_label.trim() : '';
+      return navLabel ? Object.assign({}, entry, { label: navLabel }) : entry;
+    });
+  }
+
+  function entryIndexHtml(id, allEntries, selectedIndex, linkClass, listClass = '', { columns = 1, pinnedColumns = columns, linkEmptyHeadings = true } = {}){
     const groups = [];
     let current = null;
     function push(type, entry){
@@ -220,24 +247,36 @@
       current.entries.push(entry);
     }
 
-    for (let index = 0; index < entries.length; index++) {
-      const entry = Object.assign({}, entries[index], { index });
-      const depth = entry.depth || 0;
-      const isPinned = depth === 0 && entry.data && entry.data.pinned === true;
-      const children = depth === 0 ? getChildEntries(entries, index) : [];
-
-      // "hide_in_menu": true keeps an entry and its sub-pages out of the
-      // sidebar and navigation lists; they stay reachable through links
-      // (e.g. the race categories, listed on Races > Complete Races List).
-      if (entry.data && entry.data.hide_in_menu === true) {
-        index += getChildEntries(entries, index).length;
+    // Visible entries only; each keeps its index in the full list.
+    const entries = [];
+    for (let index = 0; index < allEntries.length; index++) {
+      if (isHiddenInMenu(allEntries[index])) {
+        index += getChildEntries(allEntries, index).length;
         continue;
       }
+      entries.push(Object.assign({}, allEntries[index], { index }));
+    }
+    // When the open entry is hidden, its nearest visible parent is marked instead.
+    if (selectedIndex >= 0 && !entries.some(entry => entry.index === selectedIndex)) {
+      let depth = (allEntries[selectedIndex] && allEntries[selectedIndex].depth) || 0;
+      for (let index = selectedIndex - 1; index >= 0; index--) {
+        const candidateDepth = allEntries[index].depth || 0;
+        if (candidateDepth >= depth) continue;
+        depth = candidateDepth;
+        if (entries.some(entry => entry.index === index)) { selectedIndex = index; break; }
+      }
+    }
+
+    for (let position = 0; position < entries.length; position++) {
+      const entry = entries[position];
+      const depth = entry.depth || 0;
+      const isPinned = depth === 0 && entry.data && entry.data.pinned === true;
+      const children = depth === 0 ? getChildEntries(entries, position) : [];
 
       if (isPinned && children.length) {
         groups.push({ type: 'heading', heading: entry, entries: children });
         current = null;
-        index += children.length;
+        position += children.length;
       } else if (isPinned) {
         push('pinned', entry);
       } else {
@@ -270,7 +309,7 @@
         const lined = position < groups.length - 1 && groups[position + 1].type !== 'heading';
         return `<div class="content-entry-pinned${lined ? ' content-entry-pinned--lined' : ''}">
           ${entryListHtml(id, group.entries, selectedIndex, linkClass, listClass, {
-            // A single pinned entry (e.g. How Skills Work) takes the full width.
+            // A single pinned entry takes the full width.
             columns: group.entries.length > 1 ? pinnedColumns : 1
           })}
         </div>`;
@@ -280,14 +319,16 @@
   }
 
   // All entries nested under entries[parentIndex] (they follow it with a
-  // greater depth), with depth made relative to the parent's children.
+  // greater depth), with depth made relative to the parent's children. An entry
+  // that already carries an `index` (from a filtered list) keeps it.
   function getChildEntries(entries, parentIndex){
     const parentDepth = entries[parentIndex].depth || 0;
     const children = [];
     for (let index = parentIndex + 1; index < entries.length; index++) {
       const depth = entries[index].depth || 0;
       if (depth <= parentDepth) break;
-      children.push(Object.assign({}, entries[index], { index, depth: depth - parentDepth - 1 }));
+      const ownIndex = Number.isInteger(entries[index].index) ? entries[index].index : index;
+      children.push(Object.assign({}, entries[index], { index: ownIndex, depth: depth - parentDepth - 1 }));
     }
     return children;
   }
@@ -327,6 +368,58 @@
         : ''}
       ${(node.sections || []).map(child => embedSectionHtml(child, depth + 1)).join('')}
     </section>`;
+  }
+
+  // Grid of entry links (the shared .content-link-grid styles in css/base.css),
+  // e.g. Races > Complete Races List. items: [{ label, entry, note?, children? }]:
+  // entry is the entry's index on page pageId; note (e.g. a count) shows on the
+  // right; children (same shape) are indented under their item and kept in the
+  // same column.
+  function linkGridHtml(pageId, items){
+    const itemHtml = item => `<li><a class="content-link-grid-link" href="#${pageId}" data-content-page="${pageId}" data-content-entry="${item.entry}">
+        <span class="content-link-grid-name">${escapeHtml(String(item.label || ''))}</span>${item.note !== undefined && item.note !== null && item.note !== '' ? `<span class="content-link-grid-note">${escapeHtml(String(item.note))}</span>` : ''}
+      </a>${Array.isArray(item.children) && item.children.length
+        ? `<ul class="content-link-grid-children">${item.children.map(itemHtml).join('')}</ul>`
+        : ''}</li>`;
+    return `<ul class="content-link-grid">${(items || []).map(itemHtml).join('')}</ul>`;
+  }
+
+  // linkGridHtml items for a page's whole entry list, in its order: top-level
+  // entries, each with its sub-entries as children. Entries for which
+  // skip(entry) is true (e.g. the "Complete List" page itself) are left out.
+  function entryGridItems(entries, skip = () => false){
+    function itemsAt(list){
+      const items = [];
+      for (let position = 0; position < list.length; position++) {
+        const entry = list[position];
+        if (entry.depth || skip(entry)) continue;
+        items.push({
+          label: entry.label,
+          entry: Number.isInteger(entry.index) ? entry.index : position,
+          children: itemsAt(getChildEntries(list, position))
+        });
+      }
+      return items;
+    }
+    return itemsAt(entries);
+  }
+
+  // Breadcrumb trail for any page, placed above its <h1>. steps: [{ label,
+  // page?, entry? }] from the top down. A step with a page id is a link to that
+  // page (and to its entry at that index, if given); the last step is the
+  // current page, shown as plain text.
+  function breadcrumbHtml(steps){
+    const items = (steps || []).filter(step => step && step.label);
+    if (!items.length) return '';
+    const html = items.map((step, position) => {
+      const label = escapeHtml(String(step.label));
+      if (position === items.length - 1) return `<span aria-current="page">${label}</span>`;
+      if (!step.page) return label;
+      const entry = Number.isInteger(step.entry) ? ` data-content-entry="${step.entry}"` : '';
+      const route = Number.isInteger(step.entry) ? `data-content-page="${step.page}"` : `data-rules-route="${step.page}"`;
+      return `<a href="#${step.page}" ${route}${entry}>${label}</a>`;
+    });
+    return `<nav class="content-breadcrumb" aria-label="Breadcrumb">${html.join('<span class="content-breadcrumb-separator" aria-hidden="true">›</span>')}</nav>`;
   }
 
   let embedBodyCount = 0; // unique body ids for bubbles without an "id"
@@ -398,7 +491,10 @@
   function renderSidebar(){
     const nav = document.getElementById('contentSidebarNav');
     if (!nav) throw new Error('The content sidebar is missing.');
-    nav.innerHTML = pageList.map(page => `
+    // Pages with "in_sidebar": false in pages.json get no button.
+    nav.innerHTML = allPages.filter(page => page.inSidebar !== false).map(page => page.url ? `
+      <a class="pageheading" href="${page.url}#${page.id}">${escapeHtml(page.title)}</a>
+    ` : `
       <a class="pageheading" href="#${page.id}" data-rules-route="${page.id}">${escapeHtml(page.title)}</a>
       <nav class="rules-sidebar-toc" data-rules-toc="${page.id}" aria-label="${escapeHtml(page.title)} sections" hidden></nav>
     `).join('');
@@ -435,6 +531,22 @@
 
   // ---- Main content ----------------------------------------------------------
 
+  // Address of a "#<page>" or "#<page>/…" link whose page is in another section
+  // (e.g. #magic in Classes), or '' when the link stays in this one.
+  function elsewhereUrl(hash){
+    const id = String(hash || '').replace(/^#/, '').split('/')[0];
+    return Object.hasOwn(pagesElsewhere, id) ? `${pagesElsewhere[id]}#${String(hash).replace(/^#/, '')}` : '';
+  }
+
+  function pointLinksElsewhere(root){
+    root.querySelectorAll('a[href^="#"]').forEach(link => {
+      const url = elsewhereUrl(link.getAttribute('href'));
+      if (!url) return;
+      link.setAttribute('href', url);
+      link.removeAttribute('data-rules-route');
+    });
+  }
+
   function renderMain(route){
     const mount = document.getElementById('contentRouteContent');
     if (!mount) return;
@@ -453,6 +565,7 @@
       mount.querySelectorAll('.content-embed--collapsible[data-embed-id]').forEach(syncEmbedLinks);
       // Optional page-specific touch-ups after rendering (e.g. table styling).
       if (typeof handler.decorate === 'function') handler.decorate(mount, { page, entries, selectedIndex });
+      pointLinksElsewhere(mount);
     } catch (error) {
       mount.innerHTML = `<p class="content-error">${escapeHtml(error.message || `Could not load ${page.title}.`)}</p>`;
       console.error(`Unable to render content page "${route}":`, error);
@@ -462,11 +575,12 @@
   // ---- Routing ---------------------------------------------------------------
 
   function getRoute(){
-    const route = String(location.hash || '').replace(/^#/, '').trim();
-    return getPage(route) ? route : NAVIGATION_ROUTE;
+    const route = resolveRoute(String(location.hash || '').replace(/^#/, '').trim());
+    return getPage(route) ? route : LANDING_ROUTE;
   }
 
   function navigate(route, { entry, updateHash = true } = {}){
+    route = resolveRoute(route);
     const page = getPage(route);
     if (!page) return;
     if (entry !== undefined) selectedEntry.set(route, Number(entry) || 0);
@@ -487,10 +601,16 @@
 
   function followSectionLink(href){
     const steps = decodeURIComponent(href.replace(/^#/, '')).split('/').map(step => step.trim()).filter(Boolean);
-    if (steps.length < 2 || !getPage(steps[0]) || steps[0] === NAVIGATION_ROUTE) return false;
+    if (steps.length < 2 || !getPage(steps[0]) || steps[0] === NAVIGATION_ROUTE || steps[0] === LANDING_ROUTE) return false;
     let entries = [];
     try { entries = getEntries(steps[0]); } catch (error) { return false; }
-    const entryIndex = entries.findIndex(entry => slugOf(entry.label) === steps[1]);
+    // When several entries share the name, the highest-level one wins (e.g. the
+    // Brawler class over the fighter's Brawler archetype).
+    let entryIndex = -1;
+    entries.forEach((entry, index) => {
+      if (slugOf(entry.label) !== steps[1]) return;
+      if (entryIndex < 0 || (entry.depth || 0) < (entries[entryIndex].depth || 0)) entryIndex = index;
+    });
     if (entryIndex < 0) return false;
     navigate(steps[0], { entry: entryIndex });
 
@@ -567,7 +687,7 @@
     // Clicking the heading of the page already open returns to navigation.
     const isOpenHeading = routeLink.classList.contains('pageheading') &&
       routeLink.closest('#contentSidebarNav') && route === getRoute();
-    navigate(isOpenHeading ? NAVIGATION_ROUTE : route);
+    navigate(isOpenHeading ? LANDING_ROUTE : route);
   });
 
   document.addEventListener('keydown', (event) => {
@@ -579,8 +699,9 @@
   });
 
   window.addEventListener('hashchange', () => {
-    const route = String(location.hash || '').replace(/^#/, '').trim();
+    const route = resolveRoute(String(location.hash || '').replace(/^#/, '').trim());
     if (getPage(route)) navigate(route, { updateHash: false });
+    else if (elsewhereUrl(route)) location.replace(elsewhereUrl(route));
   });
 
   // Read-only API for the navigation page (and any page that needs it).
@@ -588,6 +709,10 @@
     pages: () => pageList.slice(),
     getEntries,
     getChildEntries,
+    menuEntries,
+    breadcrumbHtml,
+    linkGridHtml,
+    entryGridItems,
     subPageIndexHtml,
     embedHtml,
     embedsHtml,
@@ -600,6 +725,8 @@
   renderSidebar();
   // A section link in the address (e.g. from a list page:
   // content.html#game_master/creature-types/…/dragon) opens that section.
+  // One for a page that only another section has goes there.
   const startHash = String(location.hash || '');
-  if (!(startHash.includes('/') && followSectionLink(startHash))) navigate(getRoute(), { updateHash: false });
+  if (elsewhereUrl(startHash)) location.replace(elsewhereUrl(startHash));
+  else if (!(startHash.includes('/') && followSectionLink(startHash))) navigate(getRoute(), { updateHash: false });
 })();

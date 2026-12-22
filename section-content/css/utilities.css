@@ -1,0 +1,224 @@
+/* Utilities page (js/utilities.js). Tables use the shared .desc-table styles. */
+
+/* Ability Scores Calculator: the calculator tables one under the other, with the
+   two tables of score costs to the right of the first, stretched to its height.
+   With no room on the right, the costs go last. */
+.ability-calculator-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 24px 32px; /* on top of the tables' own 14px margins */
+  margin-top: 20px;
+}
+
+.ability-calculator-layout > .desc-table-wrap {
+  grid-column: 1;
+}
+
+.ability-calculator-layout > .ability-cost-tables {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  gap: 12px;
+}
+
+@media (max-width: 1350px) {
+  .ability-calculator-layout {
+    grid-template-columns: minmax(0, max-content);
+  }
+
+  .ability-calculator-layout > .ability-cost-tables {
+    grid-row: auto;
+    grid-column: 1;
+  }
+}
+
+.ability-cost-table th,
+.ability-cost-table td {
+  min-width: 76px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ability-cost-table td {
+  font-size: 1.19rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* - / + buttons around each score. */
+.ability-calculator th,
+.ability-calculator td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ability-calculator tbody th {
+  font-size: 1rem;
+}
+
+.ability-calculator td {
+  font-size: 1.32rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ability-calculator-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ability-calculator-score {
+  min-width: 2.2em;
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.ability-calculator-button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--parchment-dim) 60%, var(--ink-3));
+  border-radius: 7px;
+  background: var(--ink-3);
+  color: var(--parchment);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+
+.ability-calculator-button:not([aria-disabled="true"]):hover {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 8%, var(--ink-3));
+}
+
+/* At the lowest or highest score. */
+.ability-calculator-button[aria-disabled="true"] {
+  opacity: .35;
+  cursor: default;
+}
+
+.ability-calculator tfoot th,
+.ability-calculator tfoot td {
+  border: 1px solid var(--table-edge);
+  background: color-mix(in srgb, var(--gold) 18%, var(--ink-2));
+  color: var(--parchment);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ability-calculator tfoot td {
+  font-size: 1.52rem;
+}
+
+/* Narrow screens: let the four columns fit without scrolling. */
+@media (max-width: 700px) {
+  .ability-calculator th,
+  .ability-calculator td {
+    min-width: 0;
+    padding: 6px;
+  }
+}
+
+/* Class Features Combiner: selectable class and archetype tags (shared .chip),
+   with a clear button beside each heading. */
+.class-features-combiner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.class-features-combiner .chip-row {
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.class-features-combiner .chip {
+  justify-content: center;
+  padding: 7px 10px;
+  font-size: .85rem;
+}
+
+.class-features-combiner-clear {
+  padding: 6px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 7px;
+  background: var(--ink-3);
+  color: var(--gold);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+
+.class-features-combiner-clear:not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--gold) 15%, var(--ink-3));
+}
+
+/* Nothing selected. */
+.class-features-combiner-clear[aria-disabled="true"] {
+  opacity: .4;
+  cursor: default;
+}
+
+.class-features-combiner-results .content-page-status {
+  margin: 10px 0;
+}
+
+/* Archetypes and modified features: 4 columns of equal width, fewer on smaller
+   screens; the features get a fifth on very wide ones. A name too long for its
+   column wraps. */
+.class-features-combiner-results .chip-row {
+  display: grid;
+  grid-template-columns: repeat(var(--combiner-cols, 4), minmax(0, 1fr));
+}
+
+.class-features-combiner-results .chip {
+  width: auto;
+  white-space: normal;
+}
+
+@media (min-width: 2200px) {
+  .class-features-combiner-results .class-features-combiner-features { --combiner-cols: 5; }
+}
+
+@media (max-width: 1580px) {
+  .class-features-combiner-results { --combiner-cols: 3; }
+}
+
+@media (max-width: 1250px) {
+  .class-features-combiner-results { --combiner-cols: 2; }
+}
+
+@media (max-width: 650px) {
+  .class-features-combiner-results { --combiner-cols: 1; }
+}
+
+/* Archetype that can't be combined with the selected ones. */
+.class-features-combiner .chip:disabled {
+  border-color: var(--hairline);
+  background: var(--ink-2);
+  color: var(--parchment-dim);
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* Altered Class Features: not clickable. */
+.class-features-combiner-features {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.class-features-combiner-features .chip {
+  cursor: default;
+}
+
+.class-features-combiner-features .chip:hover {
+  border-color: var(--hairline);
+  color: var(--parchment-dim);
+}

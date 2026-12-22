@@ -1,13 +1,6 @@
 {
   "pages": [
     {
-      "page_name": "How Magic Works",
-      "pinned": true,
-      "content": "Spells are one-time magical effect that possess tremendous power ranging from hurling elemental attacks, granting the ability to fly or breath underwater to healing your allies. Their effects vary widely and their power increase as you gain new levels. There are two distinct types of spells; arcane and divine.\n\nArcane magic is a form of mystic power derived from arcane studies, ancient tomes and intricate spellcasting techniques. It taps into the raw energy of the multiverse, granting spellcasters great versatility and control over reality, but often requiring rigorous study and discipline. Bards, sorcerers and wizards are arcane spellcasters.\n\nDivine magic draws its strength from deities and divine beings. It flows through devoted clerics and paladins who channel the will of their patron entities. Divine magic emphasizes faith, prayer and devotion, granting healing abilities, divine blessings and potent spells that can smite enemies or protect allies. Clerics, druids, oracles, paladins and rangers are divine spellcasters.\n\nThere are two distinct categories of spellcasters; prepared and spontaneous. Bards, oracles and sorcerers are spontaneous spellcasters. While, clerics, druids, paladins, rangers and wizards are prepared spellcasters. The differences between both are described below.",
-      "sections": [],
-      "sub_pages": []
-    },
-    {
       "page_name": "Spell Preparation",
       "content": "",
       "sections": [

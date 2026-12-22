@@ -75,6 +75,22 @@
     return entries;
   }
 
+  // "conditions_list": true (Conditions Complete List): each group (Negative,
+  // Positive, Death) as a section listing its conditions in a grid of links,
+  // in the sidebar's order.
+  function conditionsListHtml(pageId, entries){
+    const shell = window.ContentShell;
+    return entries.map((entry, index) => {
+      if (entry.depth || entry.data.conditions_list === true) return '';
+      const conditions = shell.getChildEntries(entries, index);
+      if (!conditions.length) return '';
+      return `<section class="content-page-rule">
+        <h2 class="content-page-rule-title">${escapeHtml(entry.label)}</h2>
+        ${shell.linkGridHtml(pageId, conditions.filter(child => child.depth === 0).map(child => ({ label: child.label, entry: child.index })))}
+      </section>`;
+    }).join('');
+  }
+
   function render(mount, { page, entries, selectedIndex }){
     const target = mount.querySelector('.content-page-details');
     if (!target) throw new Error('The page content container is missing.');
@@ -94,6 +110,7 @@
         ${description}
         ${window.ContentShell.embedsHtml(pageData.embeds)}
         ${subPageIndex}
+        ${pageData.conditions_list === true ? conditionsListHtml(page.id, entries) : ''}
         <div class="content-page-rules">
           ${subSections.map(rule => renderRule(rule, 0, pageData.anchor_prefix)).join('')}
         </div>

@@ -1,0 +1,14 @@
+/* Game Mechanics page: "- item" lines as bulleted lists (js/game_mechanics.js decorate()). */
+.game-mechanics-bullets {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+  line-height: 1.55;
+}
+
+.game-mechanics-bullets li + li {
+  margin-top: 4px;
+}
+
+.game-mechanics-bullets li::marker {
+  color: var(--gold);
+}

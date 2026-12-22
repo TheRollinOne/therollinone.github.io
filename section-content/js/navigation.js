@@ -1,7 +1,7 @@
 // Navigation landing page: one group per page in data/pages.json, listing the
 // entries that page's handler returns from getEntries(). An entry with a
-// "nav_label" in its data is shown under that shorter label here only; its
-// page title and sidebar link keep the full name.
+// "nav_label" in its data is shown under that shorter label here only
+// (ContentShell.menuEntries); its page title and sidebar link keep the full name.
 (function(){
   window.CONTENT_PAGE_HANDLERS = window.CONTENT_PAGE_HANDLERS || {};
   window.CONTENT_PAGE_HANDLERS.navigation = {
@@ -10,13 +10,11 @@
       if (!navigation) return;
       const shell = window.ContentShell;
 
-      navigation.innerHTML = shell.pages().map((page) => {
+      // Pages with "in_navigation": false in pages.json are left out.
+      navigation.innerHTML = shell.pages().filter(page => page.inNavigation !== false).map((page) => {
         let body;
         try {
-          const entries = shell.getEntries(page.id).map(entry => {
-            const navLabel = entry.data && typeof entry.data.nav_label === 'string' ? entry.data.nav_label.trim() : '';
-            return navLabel ? Object.assign({}, entry, { label: navLabel }) : entry;
-          });
+          const entries = shell.menuEntries(shell.getEntries(page.id));
           body = entries.length
             ? shell.entryIndexHtml(page.id, entries, -1, 'navigation-page-link', 'navigation-page-list', { columns: page.columns, linkEmptyHeadings: false })
             : '';

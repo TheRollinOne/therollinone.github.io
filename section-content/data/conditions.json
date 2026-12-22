@@ -1,6 +1,14 @@
 {
   "pages": [
     {
+      "page_name": "Conditions Complete List",
+      "pinned": true,
+      "hide_in_menu": true,
+      "conditions_list": true,
+      "content": "Every condition, grouped by kind.",
+      "sections": []
+    },
+    {
       "page_name": "Negative",
       "show_index": true,
       "pinned": true,

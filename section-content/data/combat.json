@@ -1,36 +1,6 @@
 {
   "pages": [
     {
-      "page_name": "How Combat Works",
-      "pinned": true,
-      "content": "In the untamed regions of the world, where monstrous creatures reign supreme, a sharp sword and a sturdy shield speak louder than words. Combat plays a significant role in the game and the rules below outline this process.\n\nIn the game, combat is structured into a series of rounds and turns. Each round corresponds to approximately 6 seconds in the game world. Within a round, every participant involved in the battle gets a chance to take a turn. The order of these turns is established at the start of a combat encounter when everyone rolls for initiative. After each participant has had their turn, the battle proceeds to the next round until a side has emerged victorious.",
-      "sections": [
-        {
-          "name": "Initiative",
-          "content": "At the start of a combat, each combatant makes an Initiative check. They roll a d20 and apply their initiative bonus to the roll. Characters act in order, from the highest to the lowest result. In every round that follows, the characters act in the same order. Each combatant begins combat Flat-Footed until they act for the first time.\n\nIf two or more combatants have the same Initiative check result, the combatants who are tied act in order of total initiative modifier. If there is still a tie, the tied characters should roll to determine which one goes first.\n\nEven if you can't take actions, you retain your initiative score for the duration of the encounter.",
-          "sections": [
-            {
-              "name": "Special Initiative Actions",
-              "content": "You can use the Delay action or the Ready action to change your initiative (see Combat Actions).",
-              "sections": []
-            },
-            {
-              "name": "The Surprise Round",
-              "content": "When a combat starts, if some but not all of the combatants are aware of their opponents, a surprise round happens before regular rounds begin.",
-              "sections": [
-                {
-                  "name": "Determining Awareness",
-                  "content": "To determine awareness of each creature, roll opposed checks. In most cases, like for an ambush, it is a Perception vs Stealth skill check. The check could also be Sense Motive vs Deception to properly access that the opposing group is about to become hostile. Other checks are possible depending on the situation.\n\nIn initiative order, combatants who started the battle aware of their opponents each take 2 actions and free actions during the surprise round. Combatants who are unaware at the start of battle don't get to act in the surprise round.",
-                  "sections": []
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "sub_pages": []
-    },
-    {
       "page_name": "Combat Statistics",
       "content": "This section summarizes the statistics that determine success in combat, then details how to use them.",
       "sections": [

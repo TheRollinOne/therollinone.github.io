@@ -1,0 +1,21 @@
+/* Class Archetypes page: "- item" lines as bulleted lists (js/class_archetypes.js decorate()). */
+.class-archetypes-bullets {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+  line-height: 1.55;
+}
+
+.class-archetypes-bullets li + li {
+  margin-top: 4px;
+}
+
+.class-archetypes-bullets li::marker {
+  color: var(--gold);
+}
+
+/* Archetype (or option) list on a class or archetype entry
+   (js/class_archetypes.js subPageListHtml()). The list itself uses the shared
+   .content-link-grid styles in css/base.css. */
+.class-archetypes-index {
+  margin: 18px 0 8px;
+}

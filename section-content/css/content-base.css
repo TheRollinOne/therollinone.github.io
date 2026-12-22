@@ -64,6 +64,28 @@
   margin-left: auto;
 }
 
+/* Narrow title bar: the menu gets its own row instead of covering the title. */
+@media (max-width: 760px), (min-width: 901px) and (max-width: 1180px) {
+  .page-title-bottom {
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+
+  .content-page-menu {
+    position: static;
+    transform: none;
+    order: 1;
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .content-page-menu .top-menu-link {
+    flex: 0 1 96px;
+    min-width: 0;
+  }
+}
+
 .list {
   display: flex;
   flex-direction: column;
@@ -436,6 +458,13 @@ html[data-theme="red"] .content-page-content::before {
 
 .content-embed-source {
   margin-bottom: 4px;
+}
+
+/* Breadcrumb trail: small uppercase mono text, gold links, dim current step.
+   Build it with ContentShell.breadcrumbHtml(steps) (js/content-shell.js) and
+   place it just above a page's <h1>. Embed "From …" lines share the look. */
+.content-breadcrumb,
+.content-embed-source {
   color: var(--parchment-dim);
   font-family: 'JetBrains Mono', monospace;
   font-size: .72rem;
@@ -443,13 +472,23 @@ html[data-theme="red"] .content-page-content::before {
   text-transform: uppercase;
 }
 
+.content-breadcrumb {
+  margin-bottom: 14px;
+}
+
+.content-breadcrumb a,
 .content-embed-source a {
   color: var(--gold);
   text-decoration: none;
 }
 
+.content-breadcrumb a:hover,
 .content-embed-source a:hover {
   text-decoration: underline;
+}
+
+.content-breadcrumb-separator {
+  margin: 0 .35em;
 }
 
 .content-embed-title {
@@ -603,6 +642,13 @@ html[data-theme="red"] .content-page-content::before {
 
 .content-entry-groups > .content-entry-heading:first-child {
   margin-top: 0;
+}
+
+/* In the sidebar, a sub-heading right under the page heading (e.g. Class
+   Archetypes > Base Classes, Conditions > Negative) gets room above it;
+   later sub-headings keep their usual gap. */
+.rules-sidebar-toc .content-entry-groups > .content-entry-heading:first-child {
+  margin-top: 12px;
 }
 
 .navigation-page-link.content-entry-heading {
@@ -780,4 +826,75 @@ html[data-theme="red"] #contentSidebarNav .pageheading::after {
   margin: 2px 0 0;
   color: var(--parchment-dim);
   line-height: 1.4;
+}
+
+/* Grid of entry links, e.g. Races > Complete Races List (js/races.js) and a
+   class's archetype list (js/class_archetypes.js): names flow down 4 columns
+   (fewer on narrow screens), each on a faint gold rule, with an optional
+   value (.content-link-grid-note) on the right. Names look like the other
+   Content links (.content-link in Section_shared/css/base.css). */
+.content-link-grid {
+  columns: 4;
+  column-gap: 28px;
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.content-link-grid li {
+  break-inside: avoid;
+  margin-bottom: 4px;
+}
+
+.content-link-grid-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
+  color: var(--parchment);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+/* Sub-entries under a grid item (linkGridHtml children), indented. */
+.content-link-grid-children {
+  margin: 4px 0 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+}
+
+.content-link-grid-children li {
+  margin-bottom: 4px;
+}
+
+.content-link-grid-name {
+  color: var(--gold);
+  color: oklch(from var(--gold) calc(l + 0.07) calc(c * 1.35) h);
+  font-style: italic;
+}
+
+.content-link-grid-note {
+  flex: none;
+  color: var(--parchment);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1300px) {
+  .content-link-grid {
+    columns: 3;
+  }
+}
+
+@media (max-width: 1000px) {
+  .content-link-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .content-link-grid {
+    columns: 1;
+  }
 }

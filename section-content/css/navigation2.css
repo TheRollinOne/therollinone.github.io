@@ -1,0 +1,50 @@
+/* Navigation 2 (test page): only what differs from the navigation page.
+   Delete this file with the rest of the test (see js/navigation2.js). */
+
+/* Rules section only (js/navigation2.js adds navigation2-links--wide there):
+   page groups 50% wider (280px -> 420px), so two take the room of three. */
+.navigation2-links--wide {
+  column-width: 420px;
+}
+
+/* Rules section only: entry lists in three columns instead of two, so each
+   column keeps the width it had before. */
+.navigation2-links--wide .navigation-page-list.navigation2-list--three-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Page headings: title centred between two d20 logos, the left one (from
+   base.css, ::after) and a copy of it on the right (::before). Both logos
+   have the same width, so space-between keeps the title in the middle. */
+.navigation2-links .navigation-page-group > .pageheading {
+  justify-content: space-between;
+  text-align: center;
+}
+
+.navigation2-links .navigation-page-group > .pageheading::before {
+  content: "";
+  flex: none;
+  order: 1;
+  width: 30px;
+  height: 30px;
+  margin: -8px -2px -8px 0;
+  background: url('../../pictures/d20_logo.png') center / contain no-repeat;
+  transform: rotate(180deg);
+  filter: drop-shadow(-1px -1px 1px rgba(0, 0, 0, .6)); /* rotated with the logo */
+}
+
+html[data-theme="blue"] .navigation2-links .navigation-page-group > .pageheading::before {
+  background-image: url('../../pictures/d20_logo_blue.png');
+}
+
+html[data-theme="orange"] .navigation2-links .navigation-page-group > .pageheading::before {
+  background-image: url('../../pictures/d20_logo_orange.png');
+}
+
+html[data-theme="green"] .navigation2-links .navigation-page-group > .pageheading::before {
+  background-image: url('../../pictures/d20_logo_green.png');
+}
+
+html[data-theme="red"] .navigation2-links .navigation-page-group > .pageheading::before {
+  background-image: url('../../pictures/d20_logo_red.png');
+}

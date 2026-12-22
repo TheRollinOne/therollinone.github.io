@@ -112,11 +112,7 @@
       const range = typeof entry.data.race_points_range === 'string' ? entry.data.race_points_range.trim() : '';
       return `<section class="content-page-rule race-list-group">
         <h2 class="content-page-rule-title">${escapeHtml(entry.label)}${range ? ` <span class="race-list-range">${escapeHtml(range)} RP</span>` : ''}</h2>
-        <ul class="race-list">
-          ${races.map(race => `<li><a class="race-list-link" href="#${pageId}" data-content-page="${pageId}" data-content-entry="${race.index}">
-            <span class="race-list-name">${escapeHtml(race.label)}</span>${race.note ? `<span class="race-list-rp">${escapeHtml(race.note)}</span>` : ''}
-          </a></li>`).join('')}
-        </ul>
+        ${shell.linkGridHtml(pageId, races.map(race => ({ label: race.label, entry: race.index, note: race.note })))}
       </section>`;
     }).join('');
   }

@@ -99,8 +99,8 @@ html[data-theme="red"]    .sidebar-art { background-image: url('../../pictures/d
 }
 
 .rules-sidebar-toc {
-  margin: -4px 0 4px 12px;
-  padding-left: 12px;
+  margin: -4px 0 4px 4px;
+  padding-left: 8px;
   border-left: 1px solid var(--hairline);
 }
 
@@ -190,4 +190,12 @@ html[data-theme="red"]    .sidebar-art { background-image: url('../../pictures/d
   grid-template-rows: repeat(var(--toc-rows), auto);
   grid-auto-flow: column;
   column-gap: 10px;
+}
+
+/* Two-column lists whose entries show a note (e.g. Class Archetypes' counts):
+   each column is at least as wide as its widest name and note, so a long
+   name ("Swashbuckler 20") never runs past the sidebar's edge. */
+.rules-sidebar-toc ul.content-entry-list--two-columns:has(.content-entry-link--noted) {
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  column-gap: 14px;
 }

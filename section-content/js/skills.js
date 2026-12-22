@@ -90,6 +90,14 @@
     return entries;
   }
 
+  // "skills_list": true (Skills Complete List): every skill as a grid of links,
+  // in the sidebar's order. Pinned pages (such as this list) are left
+  // out.
+  function skillsListHtml(pageId, entries){
+    const shell = window.ContentShell;
+    return shell.linkGridHtml(pageId, shell.entryGridItems(entries, entry => entry.data.pinned === true));
+  }
+
   function render(mount, { page, entries, selectedIndex }){
     const target = mount.querySelector('.content-page-details');
     if (!target) throw new Error('The page content container is missing.');
@@ -109,6 +117,7 @@
         ${description}
         ${window.ContentShell.embedsHtml(pageData.embeds)}
         ${subPageIndex}
+        ${pageData.skills_list === true ? skillsListHtml(page.id, entries) : ''}
         <div class="content-page-rules">
           ${subSections.map(rule => renderRule(rule, 0, pageData.anchor_prefix)).join('')}
         </div>

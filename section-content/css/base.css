@@ -766,6 +766,47 @@ select.select-filter:disabled {
   }
 }
 
+/* Two links joined into one button (Monsters | Templates): each half opens
+   its own page. The halves share one middle border. */
+.top-menu-pair {
+  display: flex;
+}
+
+.top-menu-pair .top-menu-link {
+  position: relative;
+}
+
+.top-menu-pair .top-menu-link:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.top-menu-pair .top-menu-link:last-child {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.top-menu-pair .top-menu-link:hover,
+.top-menu-pair .top-menu-link.current {
+  z-index: 1;
+}
+
+/* Laptop widths: slightly tighter, so the list menu stays on one row. */
+@media (min-width: 901px) and (max-width: 1710px) {
+  .top-menu-nav:has(.top-menu-pair) {
+    gap: 8px 4px;
+  }
+
+  .top-menu-nav:has(.top-menu-pair) .top-menu-link {
+    flex-basis: 86px;
+    width: 86px;
+    padding: 7px 2px;
+    font-size: .72rem;
+    letter-spacing: .03em;
+  }
+}
+
 /* 7.3 Sort bar (shared)
    "SORT BY: [btn] [btn] ..." group that sits inside .page-title-bottom,
    between the item-count heading and the theme toggle. flex:1 lets it take

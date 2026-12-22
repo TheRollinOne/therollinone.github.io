@@ -1,0 +1,166 @@
+{
+  "pages": [
+    {
+      "page_name": "Traits",
+      "content": "Character traits are abilities that are not tied to your character’s race or class. They can enhance your character’s skills, racial abilities, class abilities, or other statistics, enabling you to further customize him. At its core, a character trait is approximately equal in power to half a feat, so two character traits are roughly equivalent to a bonus feat. Yet a character trait isn’t just another kind of power you can add on to your character—it’s a way to quantify (and encourage) building a character background that fits into your campaign world. Think of character traits as “story seeds” for your background; after you pick your two traits, you’ll have a point of inspiration from which to build your character’s personality and history. Alternatively, if you’ve already got a background in your head or written down for your character, you can view picking his traits as a way to quantify that background, just as picking race and class and ability scores quantifies his other strengths and weaknesses.\n\nMany traits grant a new type of bonus: a “trait” bonus. Trait bonuses do not stack—they’re intended to give player characters a slight edge, not a secret backdoor way to focus all of a character’s traits on one type of bonus and thus gain an unseemly advantage. It’s certainly possible, for example, that somewhere down the line, a “Courageous” trait might be on the list of dwarf race traits, but just because this trait is on both the dwarf race traits list and the combat traits list doesn’t mean you’re any more brave if you choose both versions than if you choose only one.\n\nCharacter traits are only for player characters. If you want an NPC to have traits, that NPC must “buy” them with the Additional Traits feat. Player characters are special; they’re the stars of the game, after all, and it makes sense that they have an advantage over the NPCs of the world in this way.",
+      "sections": [
+        {
+          "name": "Gaining Traits",
+          "content": "When you create your character for a campaign, ask your GM how many traits you can select. In most cases, a new PC should gain two traits, effectively gaining what amounts to a bonus feat at character creation. Some GMs may wish to adjust this number somewhat, depending upon their style of play; you may only be able to pick one trait, or your GM might allow three or more. Even if your GM normally doesn’t allow bonus traits, you might still be able to pick up some with the Additional Traits feat.",
+          "sections": []
+        },
+        {
+          "name": "Types of Traits",
+          "content": "There are five types of character traits to choose from:\n- **Combat:** Combat traits focus on the martial and physical aspects of your character’s background, including military service, weapon training, combat experience, and physical conditioning.\n- **Faith:** Faith traits focus on your character’s religious beliefs, spiritual convictions, philosophical leanings, and relationship with a deity or higher power.\n- **Magic:** Magic traits focus on magical events, supernatural experiences, arcane studies, and magical training that have shaped your character’s past.\n- **Social:** Social traits focus on your character’s upbringing, social class, family ties, education, occupation, and interactions with society.\n- **Campaign:** Campaign traits are specifically tailored to give new characters an instant hook into a new campaign. Campaign traits tailored to a specific Pathfinder Adventure Path can always be found in that Adventure Path’s Player’s Guide.\n- **Race:** Race traits are keyed to specific races or ethnicities, which your character must belong to in order to select the trait. If your race or ethnicity changes at some later point (perhaps as a result of polymorph magic or a *reincarnation* spell), the benefits gained by your race trait persist—only if your mind and memories change as well do you lose the benefits of a race trait.\n- **Regional:** Regional traits are keyed to specific regions, be they large (such as a nation or geographic region) or small (such as a city or a specific mountain). In order to select a regional trait, your PC must have spent at least a year living in that region. At 1st level, you can only select one regional trait (typically the one tied to your character’s place of birth or homeland), despite the number of regions you might wish to write into your character’s background.\n- **Religion:** Religion traits indicate that your character has an established faith in a specific deity; you need not be a member of a class that can wield divine magic to pick a religion trait, but you do have to have a patron deity and have some amount of religion in your background to justify this trait. Unlike the other categories of traits, religion traits can go away if you abandon your religion, as detailed below under [Restrictions on Trait Selection](#game_mechanics/traits/restrictions-on-trait-selection).",
+          "sections": []
+        },
+        {
+          "name": "Restrictions on Trait Selection",
+          "content": "There are a few rules governing trait selection. To begin with, your GM controls how many bonus traits a PC begins with; the default assumption is two traits. When selecting traits, you may not select more than one from the same list of traits. Certain types of traits may have additional requirements.\n\nRemember also that traits are intended to model events that were formative in your character’s development, either events from before he became an adventurer, or ones that happened while adventuring. Even if your character becomes a hermit and abandons society, he’ll still retain his legacy of growing up an aristocrat if he took the relevant social trait. The one exception to this is religion traits. Since these traits require continued faith in a specific deity, your character can indeed lose the benefits of these traits if he switches religions. In this case, consult your GM for your options. She may simply rule that your character loses that trait, or she might allow him to pick a new religion trait tied to his new deity. Another option is that if your character abandons a religion, he loses the associated religion trait until he gains an experience level, at which point he may replace a lost religion trait with a faith trait.",
+          "sections": []
+        },
+        {
+          "name": "Gaining Additional Traits",
+          "content": "New traits follow the same restrictions as traits gained normally.",
+          "sections": [
+            {
+              "name": "Drawbacks",
+              "content": "Drawbacks are traits in reverse. Instead of granting you a boon, they grant you a negative effect, typically in particular circumstances. If you choose to take a drawback, you can take a third trait that you have access to. You are not required to take a drawback.",
+              "sections": []
+            },
+            {
+              "name": "Feat",
+              "content": "You can gain 2 additional traits with the Additional Traits feat.",
+              "sections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_name": "Choosing a Race",
+      "content": "Although race is a crucial component of a character’s identity, it is often overlooked. Most people are aware of the basics, such as dwarves’ short stature, elves’ lengthy lifespans and gnomes’ curious nature. Half-orcs are commonly thought of as unattractive, while humans are, well, just human. For some players, selecting a race boils down to which race features align with their chosen class.\n\nHowever, race encompasses so much more than just physical traits and modifiers. Dwarves sing mournful ballads about the heroes of old from their cavernous halls beneath mountains, instilling dreams of self-sacrifice to defend their stronghold in their youth. Elves, in their forest cities’ spires, connect with nature and find kinship with the great trees, which are some of the few friends who won’t age and perish before their eyes. By delving into a character’s race’s customs and traditions, we can immerse ourselves in the campaign world.\n\nA summary of the seven core races is presented in this document, but if you a complete description or the details about other races, visit **d20pfsrd.com: Races**. The information found might require some modifications to come in line with this system. Refer to the ***Conversion Guidelines***.",
+      "sections": []
+    },
+    {
+      "page_name": "Gear",
+      "content": "There’s more to adventuring than just weapons and armor, and this chapter breaks down the rest of the necessities. First comes the adventuring gear—a smorgasbord of mundane items used every day by adventurers of all stripes. Whether it’s simple things like a backpack or crowbar, or more esoteric items like a scabbard with hidden compartments or fake shoes for laying down false footprints, this chapter has everything you need to stock your pack, baggage train, or general store.\n\nAfter this comes specialized gear, including tools and kits to help you with all manner of skills and professions. This is followed by mounts and transportation, ranging from carriages to barding for your riding bat. Next comes the clothing section, which in addition to keeping your character from running naked into battle contains useful items such as skis, masks, and wigs. Entertainment items offers such things are marked cards and loaded dice, and trade goods details the livestock, foodstuffs, and other items you can sell to pay off any resulting gambling debts. The food and drink section and the lodging and services section present viands to feast on and places to stay when you return from your adventures, as well as rates for folks like doctors and lawyers.\n\nAfter that, things get more exotic. Alchemical remedies offer more than just antitoxins—who wants to go adventuring without troll oil or vermin repellent? Alchemical tools range from glues and solvents to defoliants, smoke pellets, and glowing ink. Alchemical weapons include bottled lightning, fireworks, grenades, and more, and the chapter finishes of with a wide selection of poisons.",
+      "sections": []
+    },
+    {
+      "page_name": "How Poison Works",
+      "content": "A poison is a substance that interferes with the natural functions of a living creature’s body, causing injury or death, typically requiring only a very small amount. The target of a poison may resist with a successful saving throw. Poisons can be delayed or cured with spells such as delay poison and neutralize poison. Poisons have four categories, based on how they reach the target: contact, ingested, inhaled, or injury.\n\nContact: These poisons are delivered the moment a creature touches the poison with its bare skin. Such poisons can be used as injury poisons. Contact poisons usually have an onset time of 1 minute and a frequency of 1 minute.\n\nIngested: These poisons are delivered when a creature eats or drinks the poison. Ingested poisons usually have an onset time of 10 minutes and a frequency of 1 minute.\n\nInhaled: These poisons are delivered the moment a creature enters an area containing such poisons and do not usually have an onset time. For most inhaled poisons, 1 dose fills a volume equal to a 10-foot cube. A creature can attempt to hold its breath while inside the area to avoid inhaling the toxin. A creature holding its breath receives a 50% chance of not having to make a Fortitude save each round. See the rules for holding your breath and suffocation (Core Rulebook 445). If a creature is holding its breath and fails the Constitution check to continue doing so, rather than suffocating it begins to breathe normally again (and is subject to the effects of the inhaled poison if still in the area).\n\nInjury: These poisons are primarily delivered through the attacks of certain creatures and through weapons coated in the toxin. Injury poisons do not usually have an onset time and have a frequency of 1 round.",
+      "sections": [
+        {
+          "name": "Applying Poison",
+          "content": "One dose of poison smeared on a weapon or some other object affects just a single target. A poisoned weapon or object retains its poison until the weapon scores a hit or the object is touched (unless the poison is wiped off before a target comes in contact with it).\n\nApplying poison to a weapon or single piece of ammunition is a standard action. Whenever you apply or ready a poison for use, there is a 5% chance that you expose yourself to the poison and must save against the poison as normal. This does not consume the dose of poison. Whenever you attack with a poisoned weapon, if the attack roll results in a natural 1, you expose yourself to the poison. This consumes the poison on the weapon. If you have the poison use class feature (such as from the assassin prestige class or the alchemist base class in the Advanced Player’s Guide), you do not risk accidentally poisoning yourself when applying poison.",
+          "sections": []
+        },
+        {
+          "name": "Multiple Doses of Poison",
+          "content": "Unlike other afflictions, multiple doses of the same poison “stack,” meaning that successive doses combine to increase the poison’s DC and duration.\n\nMaking your initial saving throw against a poison means stacking does not occur—the poison did not affect you and any later doses are treated independently. Likewise, if a poison has been cured or run its course (by you either making the saves or outlasting the poison’s duration), stacking does not occur. However, if there is still poison active in you when you are attacked with that type of poison again, and you fail your initial save against the new dose, the doses stack. This has two effects, which last until the poisons run their course.\n\nIncreased Duration: Increase the duration of the poison by 1/2 the amount listed in its frequency entry.\n\nIncreased DC: Increase the poison’s DC by +2.\n\nThese increases are cumulative (a third dose adds another 1/2 of the frequency to the duration and +2 to the DC, and so on). When affected by multiple doses of the same poison, you only make one saving throw at this higher DC when required by the frequency, rather than one saving throw against each dose of the poison.\n\nMultiple doses do not alter the Cure condition of the Poison, and meeting that Cure condition ends all doses of the poison.\n\nApplied contact poisons and injury poisons cannot inflict more than one dose of poison per weapon at a time (because the poison on the weapon only lasts for one successful attack before it wears off). Inhaled and ingested poisons can inflict multiple doses at once.\n\nDoses from different poisons (such as an assassin with greenblood oil on his dagger and Medium spider venom on his short sword) do not stack—the effects of each are tracked separately.\n\nExample: A fighter is facing three Medium spiders (which inject Medium spider venom on a successful bite). Medium spider venom normally has a frequency of 4 rounds and a DC of 14. On the first round, all three spiders bite him and he fails all three saves. The second and third doses each increase the total duration by 2 rounds (half of the 4 round frequency) and the save DC by +2, for a total duration of 8 rounds (4 + 2 + 2) and DC 18 (14 + 2 + 2). Fortunately, Medium spider venom is cured after just one successful save, even though the fighter is battling three doses at once.\n\nExample: This time, the fighter makes two of his initial saves against the spider venom, so he only has one dose active in his body. He fails his save on his turn. On the spiders’s turn, two of them bite him, and he fails both saves, which increases the duration to 8 rounds and the DC to 18, just as if he had failed all three saves in the same round.",
+          "sections": []
+        },
+        {
+          "name": "Crafting Poison",
+          "content": "You can make poison with the Craft (alchemy) skill. The DC to make a poison is equal to its Fortitude save DC. Rolling a natural 1 on a Craft skill check while making a poison exposes you to the poison. This does not consume the poison. If you have the poison use class feature, you do not risk accidentally poisoning yourself when applying poison.",
+          "sections": []
+        }
+      ]
+    },
+    {
+      "page_name": "How Combat Works",
+      "content": "In the untamed regions of the world, where monstrous creatures reign supreme, a sharp sword and a sturdy shield speak louder than words. Combat plays a significant role in the game and the rules below outline this process.\n\nIn the game, combat is structured into a series of rounds and turns. Each round corresponds to approximately 6 seconds in the game world. Within a round, every participant involved in the battle gets a chance to take a turn. The order of these turns is established at the start of a combat encounter when everyone rolls for initiative. After each participant has had their turn, the battle proceeds to the next round until a side has emerged victorious.",
+      "sections": [
+        {
+          "name": "Initiative",
+          "content": "At the start of a combat, each combatant makes an Initiative check. They roll a d20 and apply their initiative bonus to the roll. Characters act in order, from the highest to the lowest result. In every round that follows, the characters act in the same order. Each combatant begins combat Flat-Footed until they act for the first time.\n\nIf two or more combatants have the same Initiative check result, the combatants who are tied act in order of total initiative modifier. If there is still a tie, the tied characters should roll to determine which one goes first.\n\nEven if you can't take actions, you retain your initiative score for the duration of the encounter.",
+          "sections": [
+            {
+              "name": "Special Initiative Actions",
+              "content": "You can use the Delay action or the Ready action to change your initiative (see Combat Actions).",
+              "sections": []
+            },
+            {
+              "name": "The Surprise Round",
+              "content": "When a combat starts, if some but not all of the combatants are aware of their opponents, a surprise round happens before regular rounds begin.",
+              "sections": [
+                {
+                  "name": "Determining Awareness",
+                  "content": "To determine awareness of each creature, roll opposed checks. In most cases, like for an ambush, it is a Perception vs Stealth skill check. The check could also be Sense Motive vs Deception to properly access that the opposing group is about to become hostile. Other checks are possible depending on the situation.\n\nIn initiative order, combatants who started the battle aware of their opponents each take 2 actions and free actions during the surprise round. Combatants who are unaware at the start of battle don't get to act in the surprise round.",
+                  "sections": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "sub_pages": []
+    },
+    {
+      "page_name": "How Magic Works",
+      "content": "Spells are one-time magical effect that possess tremendous power ranging from hurling elemental attacks, granting the ability to fly or breath underwater to healing your allies. Their effects vary widely and their power increase as you gain new levels. There are two distinct types of spells; arcane and divine.\n\nArcane magic is a form of mystic power derived from arcane studies, ancient tomes and intricate spellcasting techniques. It taps into the raw energy of the multiverse, granting spellcasters great versatility and control over reality, but often requiring rigorous study and discipline. Bards, sorcerers and wizards are arcane spellcasters.\n\nDivine magic draws its strength from deities and divine beings. It flows through devoted clerics and paladins who channel the will of their patron entities. Divine magic emphasizes faith, prayer and devotion, granting healing abilities, divine blessings and potent spells that can smite enemies or protect allies. Clerics, druids, oracles, paladins and rangers are divine spellcasters.\n\nThere are two distinct categories of spellcasters; prepared and spontaneous. Bards, oracles and sorcerers are spontaneous spellcasters. While, clerics, druids, paladins, rangers and wizards are prepared spellcasters. The differences between both are described below.",
+      "sections": [],
+      "sub_pages": []
+    },
+    {
+      "page_name": "How Skills Work",
+      "content": "Skills represent some of the most basic and yet most fundamental abilities your character possesses. As your character gains new levels, it can gain new skills and significantly enhance existing ones. This section describes each skill, including common uses and typical modifiers. Characters can sometimes use skills for purposes other than those noted here, at the GM's discretion.",
+      "sections": [
+        {
+          "name": "Acquiring Skills",
+          "content": "Each level, your character gains a number of skill ranks dependent upon your class plus your Intelligence modifier (humans gain 1 additional skill rank per class level). Investing a rank in a skill represents a measure of training in that skill. You can never have more ranks in a skill than your total number of Hit Dice.",
+          "sections": [
+            {
+              "name": "Class Skills",
+              "content": "Each class has a number of favored skills, called class skills. It is easier for your character to become more proficient in these skills, as they represent part of his professional training and constant practice. You gain a +3 bonus on all class skills that you put ranks into. If you have more than one class and both grant you a class skill bonus, these bonuses don't stack. If you select a level in a new class, all of its class skills are automatically added to your list of class skills and you gain a +3 bonus on these skills if you already have ranks in them.",
+              "sections": []
+            }
+          ]
+        },
+        {
+          "name": "Skill Checks",
+          "content": "When your character uses a skill, he is not guaranteed success. In order to determine success, whenever you attempt to use a skill, you must make a skill check. When you make a skill check, you roll 1d20 and then add your ranks and the appropriate ability score modifier to the result of this check. You also add +3 if the skill is a class skill and you have at least one rank in it. Skills can be further modified by a wide variety of sources like your race, class ability, equipment, spell effects, magic items and so on. If you are not trained in the skill (and if the skill may be used untrained), you may still attempt the skill.\n\nIf the result of your skill check is equal to or greater than the difficulty class (DC) of the task you are attempting to accomplish, you succeed. If it is less than the DC, you fail. Some tasks have varying levels of success and failure depending on how much your check is above or below the required DC. Some skill checks are opposed by the target's skill check. When making an opposed skill check, the attempt is successful if your check result exceeds the result of the target.",
+          "sections": []
+        },
+        {
+          "name": "Take 10 and Take 20",
+          "content": "A skill check represents an attempt to accomplish some goal, usually while under some sort of time pressure or distraction. Sometimes, a character can use a skill under favorable conditions, increasing the odds of success.",
+          "sections": [
+            {
+              "name": "Taking 10",
+              "content": "When your character is not in immediate danger or distracted, you may choose to take 10. Instead of rolling 1d20 for the skill check, calculate your result as if you had rolled a 10. For many routine tasks, taking 10 makes them automatically successful. Distractions or threats (such as combat) make it impossible for a character to take 10. In most cases, taking 10 is purely a safety measure, you know or expect that an average roll will succeed but fear that a poor roll might fail. Taking 10 is especially useful in situations where a particularly high roll wouldn't help.",
+              "sections": []
+            },
+            {
+              "name": "Taking 20",
+              "content": "When you have plenty of time, you are faced with no threats or distractions and the skill being attempted carries no penalties for failure, you can take 20. In other words, if you a d20 roll enough times, eventually you will get a 20. Instead of rolling 1d20 for the skill check, just calculate your result as if you had rolled a 20.\n\nTaking 20 means you are trying until you get it right and it assumes that you fail many times before succeeding. Taking 20 takes 20 times as long as making a single check would take (usually 2 minutes for a skill that takes 1 round or less to perform).\n\nSince taking 20 assumes that your character will fail many times before succeeding, your character would automatically incur any penalties for failure before he or he could complete the task (hence why it is generally not allowed with skills that carry such penalties). Common \"take 20\" skills include Disable Device (when used to open locks), Escape Artist and Perception (to find traps).",
+              "sections": []
+            }
+          ]
+        },
+        {
+          "name": "Critical Failure",
+          "content": "Rolling a 1 on a skill check is an automatic critical failure. This can take many forms, you break your thieves' tools while trying to unlock a door, your rope has a weakness and snaps as you are climbing a cliff or you slip on a patch of ice while balancing on a ledge. The circumstances should be described by the GM according to the situation and incur a minor to a major setback at his discretion.",
+          "sections": []
+        },
+        {
+          "name": "Passive Skill Checks",
+          "content": "A passive check is a special kind of skill check that doesn't involve any die roll. Such a check can represent the average result for a task done repeatedly, such as searching for secret doors over and over again or can be used when the GM wants to secretly determine whether your character succeed at something without rolling dice, such as noticing a hidden monster. Your character's Passive Skill Check equals 10 + your skill modifier + all other modifiers that apply to the check, the same as if you would Take 10 on a roll. If you have Advantage on that check, you gain a +5 bonus and a -5 if you have Disadvantage.",
+          "sections": []
+        },
+        {
+          "name": "Aid Another",
+          "content": "The DC to aid another is equal to 10 + your Character Level. If you succeed, the creature you helped gains +2 Conviction on its next check to perform the task you provided aid for before the beginning of your next turn. On a critical failure, the creature suffers -4 Conviction on its roll instead. A maximum of one character can help on a single check. In some circumstances it might be impossible to convey help, at the GM's discretion.",
+          "sections": []
+        },
+        {
+          "name": "Skill Summary",
+          "content": ">>Skill / Ability Score / Use Untrained / Skill Uses\nAcrobatics | Dex | Yes | Balance, reduce fall damage, squeeze, tumble through\nAthletics | Str | Yes | Climb, jump, swim\nCraft/Profession | Int | No | Making something (masterwork, alchemical, poison, etc.), earn a living\nDeception | Cha | Yes | Convey secret message, deceive or lie, disguise, feign harmlessness, feint\nDiplomacy | Cha | Yes | Gather information, etiquette, influence attitude, make request\nDisable Device | Dex | No | Arm/disarm explosive, disarm trap or device, open lock, sabotage\nFly | Dex | Yes | Avoid falling after being attacked or collision, negate falling damage\nIntimidate | Cha | Yes | Coerce, demoralize, influence attitude\nInvestigate | Int | Yes | Research information, find hidden contraption\nLinguistics | Int | No | Learn a language, create or detect a forgery, decipher script\nMedicine | Wis | Yes | Identify harmful effects, provide first aid, treat disease/poison/wounds\nPerception | Wis | Yes | Notice someone or something\nPerform | Cha | Yes | Earn money as a performer\nRide | Dex | Yes | Use special mounted actions (guide with knees, cover, soft fall, leap, etc.)\nSense Motive | Wis | Yes | Hunch, sense enchantment, discern secret message\nSleight of Hand | Dex | No | Draw hidden weapon, entertain, hide object, palm weapon, tie up someone\nSpellcraft | Int | No | Craft magic items, identify spells being cast, learn/prepare spell from spellbook\nStealth | Dex | Yes | Hide, hide behind creatures, sniping,\nSurvival | Wis | Yes | Avoid getting lost/natural hazards, follow tracks, survive in the wilderness\nUse Magic Device | Cha | No | Activate magic item, cause mishap, read spell, emulate characteristics\nKnowledges | — | — | — Monster lore, recall knowledge —\nArcana | Int | No | Identify auras using detect magic, spell effects in place, magical creatures\nCulture | Int | No | Know details about customs, laws, rumors, traditions, local personalities\nDungeoneering | Int | No | Identify mineral, stone, metal, underground hazards and creatures\nEngineering | Int | No | Identify technological object and creatures\nNature | Wis | No | Handle animal (push an animal, teach an animal a trick, rear a wild animal)\nPlanes | Int | No | Identify a plane name, planar origins and outsiders\nReligion | Wis | No | Know common mythology tenets, recognize common and obscure deities\nTactics | Int | No | Recognize military strategies and tactics, mass combat\nUnderworld | Int | No | Appraise the value of items, illicit activities and organizations\n\n**Armor Check Penalty: All skills based on Strength or Dexterity suffer from armor check penalty.*",
+          "sections": []
+        }
+      ],
+      "sub_pages": []
+    }
+  ]
+}

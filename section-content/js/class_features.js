@@ -74,6 +74,14 @@
     return entries;
   }
 
+  // "features_list": true (Class Features Complete List): every other page as a
+  // grid of links, in the sidebar's order (pages alphabetically, each followed
+  // by its sub-pages, indented).
+  function featuresListHtml(pageId, entries){
+    const shell = window.ContentShell;
+    return shell.linkGridHtml(pageId, shell.entryGridItems(entries, entry => entry.data.features_list === true));
+  }
+
   function render(mount, { page, entries, selectedIndex }){
     const target = mount.querySelector('.content-page-details');
     if (!target) throw new Error('The page content container is missing.');
@@ -93,6 +101,7 @@
         ${description}
         ${window.ContentShell.embedsHtml(pageData.embeds)}
         ${subPageIndex}
+        ${pageData.features_list === true ? featuresListHtml(page.id, entries) : ''}
         <div class="content-page-rules">
           ${subSections.map(rule => renderRule(rule, 0, pageData.anchor_prefix)).join('')}
         </div>

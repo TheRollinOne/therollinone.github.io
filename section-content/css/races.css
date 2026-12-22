@@ -127,38 +127,6 @@
   text-shadow: 3px 3px 2px #000;
 }
 
-/* Complete Races List: each category's races in four columns (three, two,
-   then one on narrower screens), read top to bottom then left to right, each
-   with its RP on the right. */
-.race-list {
-  columns: 4;
-  column-gap: 28px;
-  margin: 8px 0 20px;
-  padding: 0;
-  list-style: none;
-}
-
-.race-list li {
-  break-inside: avoid;
-  margin-bottom: 4px;
-}
-
-.race-list-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  padding: 3px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
-  color: var(--parchment);
-  font-size: 1.1rem;
-  text-decoration: none;
-}
-
-.race-list-link:hover {
-  color: var(--gold);
-}
-
 .race-list-range {
   margin-left: 10px;
   color: var(--parchment-dim);
@@ -168,28 +136,4 @@
   letter-spacing: .04em;
   text-transform: none;
   vertical-align: middle;
-}
-
-.race-list-rp {
-  flex: none;
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 1300px) {
-  .race-list {
-    columns: 3;
-  }
-}
-
-@media (max-width: 1000px) {
-  .race-list {
-    columns: 2;
-  }
-}
-
-@media (max-width: 600px) {
-  .race-list {
-    columns: 1;
-  }
 }

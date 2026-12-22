@@ -1,0 +1,38 @@
+{
+  "pages": [
+    {
+      "page_name": "Ability Scores Calculator",
+      "tool": "ability_score_calculator",
+      "content": "",
+      "abilities": ["STR", "DEX", "CON", "INT", "WIS", "CHA"],
+      "starting_score": 10,
+      "point_costs": {
+        "7": -4,
+        "8": -2,
+        "9": -1,
+        "10": 0,
+        "11": 1,
+        "12": 2,
+        "13": 3,
+        "14": 5,
+        "15": 7,
+        "16": 10,
+        "17": 13,
+        "18": 17
+      },
+      "sections": [],
+      "sub_pages": []
+    },
+    {
+      "page_name": "Class Features Combiner",
+      "tool": "class_features_combiner",
+      "content": "",
+      "class_groups": [
+        { "title": "Core Classes", "classes_page": "Base Classes" },
+        { "title": "Hybrid Classes", "classes_page": "Hybrid Classes" }
+      ],
+      "sections": [],
+      "sub_pages": []
+    }
+  ]
+}
